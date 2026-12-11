@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 6-11: las copias de evidencias no van a la copia de seguridad de
+     Google (son material de un procedimiento y solo deben salir del móvil
+     cuando el usuario comparte el paquete). -->
+<full-backup-content>
+    <exclude domain="file" path="evidencias/" />
+</full-backup-content>

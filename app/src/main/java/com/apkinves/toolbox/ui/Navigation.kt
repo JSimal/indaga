@@ -84,6 +84,7 @@ object Routes {
     const val HOME = "home"
     const val UNIFIED = "unified"
     const val DIRECTORY = "directory"
+    const val EVIDENCE = "evidence"
     const val BATCH_QUERY = "batch_query"
     const val TRACEROUTE = "traceroute"
     const val CIDR = "cidr"
@@ -168,6 +169,7 @@ val CATEGORIAS = listOf(
 val TOOLS = listOf(
     ToolEntry(Routes.UNIFIED, "Info Dominios Web", "WHOIS, DNS, hosting, puertos, SSL, subdominios, tecnologías, email, listas negras, dominios parecidos, fraude/scam, dorks y más", CAT_GENERAL),
     ToolEntry(Routes.DIRECTORY, "¿A quién requerir?", "Canal, plazos de conservación y requisitos de plataformas, exchanges, operadoras y bancos + petición de conservación lista para enviar", CAT_GENERAL),
+    ToolEntry(Routes.EVIDENCE, "Captura de evidencias", "Fotos, capturas y archivos con su huella SHA-256 y hora, acta en PDF y paquete ZIP para adjuntar a las diligencias", CAT_GENERAL),
     ToolEntry(Routes.HISTORY, "Historial / Caso", "Consultas guardadas, exportación PDF/JSON/CSV con hash de custodia", CAT_GENERAL),
     ToolEntry(Routes.CASE_GRAPH, "Correlación de casos", "IPs y dominios que se repiten entre distintas consultas guardadas", CAT_GENERAL),
     ToolEntry(Routes.WATCHLIST, "Vigilancia", "Avisos si cambia una web o aparecen subdominios nuevos", CAT_GENERAL),
@@ -328,6 +330,7 @@ private fun ToolboxNavigation() {
             composable(Routes.HOME) { HomeScreen(navController) }
             composable(Routes.UNIFIED) { UnifiedQueryScreen(navController) }
             composable(Routes.DIRECTORY) { DirectoryScreen() }
+            composable(Routes.EVIDENCE) { com.apkinves.toolbox.features.evidence.EvidenceScreen() }
             composable(Routes.BATCH_QUERY) { BatchQueryScreen() }
             composable(Routes.SERVICE_HEALTH) { ServiceHealthScreen() }
             composable(Routes.TRACEROUTE) { TracerouteScreen() }

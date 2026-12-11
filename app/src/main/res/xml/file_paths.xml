@@ -4,4 +4,7 @@
     <cache-path name="updates" path="updates/" />
     <!-- Informes exportados (PDF/JSON/CSV) para compartir por Intent.EXTRA_STREAM. -->
     <cache-path name="exports" path="exports/" />
+    <!-- Fotos de «Captura de evidencias»: la cámara del sistema escribe
+         directamente en la carpeta privada del acta. -->
+    <files-path name="evidencias" path="evidencias/" />
 </paths>
