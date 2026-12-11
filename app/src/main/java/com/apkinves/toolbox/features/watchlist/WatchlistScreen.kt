@@ -64,7 +64,6 @@ fun WatchlistScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Vigilancia", style = MaterialTheme.typography.headlineSmall)
         Text(
             "Añade una web (para detectar cambios de contenido) o un dominio " +
                 "(para detectar subdominios nuevos vía Certificate Transparency). " +

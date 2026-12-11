@@ -96,7 +96,7 @@ fun PasswordScreen() {
                             if (it.timesSeen > 0) "⚠ Esta contraseña ha aparecido en filtraciones conocidas ${it.timesSeen} veces. No la uses."
                             else "✓ No aparece en las filtraciones conocidas por Have I Been Pwned."
                         },
-                        onFailure = { "Error: ${it.message}" },
+                        onFailure = { com.apkinves.toolbox.core.util.MensajesError.de(it) },
                     )
                     pwnedLoading = false
                 }

@@ -35,7 +35,6 @@ fun ReverseImageScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Búsqueda inversa de imágenes", style = MaterialTheme.typography.headlineSmall)
         Text(
             "Pega la URL de una imagen (no un archivo local) y ábrela en el " +
                 "buscador de imágenes que prefieras.",

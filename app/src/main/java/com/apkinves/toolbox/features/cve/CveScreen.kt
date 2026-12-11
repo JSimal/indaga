@@ -33,6 +33,7 @@ import com.apkinves.toolbox.core.util.NavPrefill
 import com.apkinves.toolbox.ui.theme.CyberColors
 import kotlinx.coroutines.launch
 
+@androidx.compose.runtime.Composable
 private fun severityColor(severity: String?): Color = when (severity?.uppercase()) {
     "CRITICAL" -> CyberColors.NeonRed
     "HIGH" -> CyberColors.NeonOrange
@@ -57,7 +58,6 @@ fun CveScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Vulnerabilidades (CVE)", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text(
             "Busca por tecnología, producto o versión (ej. \"apache 2.4.49\", " +
                 "\"log4j\", \"wordpress 6.0\") en la base de datos oficial NVD del NIST.",
@@ -79,7 +79,7 @@ fun CveScreen() {
                     val r = CveClient.search(keyword)
                     r.fold(
                         onSuccess = { results = it },
-                        onFailure = { error = it.message ?: "Error desconocido" },
+                        onFailure = { error = com.apkinves.toolbox.core.util.MensajesError.de(it) },
                     )
                     loading = false
                 }

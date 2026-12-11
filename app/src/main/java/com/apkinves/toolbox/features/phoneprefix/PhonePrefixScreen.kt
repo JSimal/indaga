@@ -11,7 +11,7 @@ import com.apkinves.toolbox.ui.common.ToolScreenScaffold
 
 @Composable
 fun PhonePrefixScreen() {
-    var input by remember { mutableStateOf("") }
+    var input by remember { mutableStateOf(com.apkinves.toolbox.core.util.NavPrefill.tomar("phone_prefix") ?: "") }
     var result by remember { mutableStateOf("") }
 
     ToolScreenScaffold(

@@ -98,7 +98,6 @@ fun NameGeneratorScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Generador de nombres", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text(
             "Sugiere una palabra por temática (o de cualquiera) y tradúcela a un idioma poco habitual: el " +
                 "resultado suele ser un nombre corto, legible y llamativo. Se filtran los resultados con " +

@@ -30,7 +30,6 @@ fun TextExtractorScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Extractor de enlaces/emails/teléfonos", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text(
             "Pega un artículo, una captura de texto o el contenido de una página y saca todos los enlaces, correos y teléfonos que contenga.",
             style = MaterialTheme.typography.bodySmall,

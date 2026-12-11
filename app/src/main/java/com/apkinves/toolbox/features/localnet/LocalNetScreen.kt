@@ -34,7 +34,6 @@ fun LocalNetScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Dispositivos en tu red WiFi", style = MaterialTheme.typography.headlineSmall)
         Text(
             "Comprueba qué IPs responden en tu subred local (barrido de " +
                 "conectividad, no necesita permisos especiales). Puede tardar " +

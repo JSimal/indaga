@@ -35,7 +35,7 @@ fun UnifiedSummaryCards(
     fun openUrl(url: String) {
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
     }
-    InfoCard(title = "📌 Resumen rápido") {
+    InfoCard(title = "Resumen rápido") {
         val hostingLabel = r.hostingPattern
             ?: r.ipInfo?.org?.ifBlank { r.ipInfo.isp }?.ifBlank { null }
         InfoRow("Hosting", hostingLabel ?: "Sin datos")
@@ -49,7 +49,7 @@ fun UnifiedSummaryCards(
         InfoRow("Proveedor DNS", dnsProvider ?: "Sin datos")
     }
 
-    InfoCard(title = "📋 Registro del dominio/IP") {
+    InfoCard(title = "Registro del dominio/IP") {
         val rdap = r.rdap
         if (rdap == null) {
             Text("No se pudo obtener información estructurada (puede seguir disponible en el WHOIS en crudo).", style = MaterialTheme.typography.bodySmall)
@@ -65,7 +65,7 @@ fun UnifiedSummaryCards(
         }
     }
 
-    InfoCard(title = "🖥️ Hosting y red") {
+    InfoCard(title = "Hosting y red") {
         val info = r.ipInfo
         if (info == null) {
             Text(
@@ -106,7 +106,7 @@ fun UnifiedSummaryCards(
     }
 
     r.internetDb?.let { db ->
-        InfoCard(title = "🛰️ Shodan InternetDB") {
+        InfoCard(title = "Shodan InternetDB") {
             Text(
                 "Puertos y servicios vistos en escaneos pasivos de Shodan (puede incluir cosas que ya no estén activas).",
                 style = MaterialTheme.typography.bodySmall,
@@ -130,14 +130,14 @@ fun UnifiedSummaryCards(
     }
 
     if (r.dnsRecords.isNotEmpty()) {
-        InfoCard(title = "🌐 Registros DNS") {
+        InfoCard(title = "Registros DNS") {
             r.dnsRecords.forEach { (type, records) ->
                 InfoRow(type.name, if (records.isEmpty()) "(sin registros)" else records.joinToString("\n") { it.value })
             }
         }
     }
 
-    InfoCard(title = "🔓 Puertos comunes") {
+    InfoCard(title = "Puertos comunes") {
         val open = r.openPorts.filter { it.open }
         if (open.isEmpty()) {
             Text("Ninguno de los puertos comunes está abierto.", style = MaterialTheme.typography.bodySmall)
@@ -152,7 +152,7 @@ fun UnifiedSummaryCards(
         }
     }
 
-    InfoCard(title = "🛡️ Reputación y certificado") {
+    InfoCard(title = "Reputación y certificado") {
         when (r.phishingMatch) {
             true -> Text("⚠ Este dominio aparece en el feed de phishing activo de OpenPhish.", style = MaterialTheme.typography.bodySmall, color = CyberColors.NeonRed, fontWeight = FontWeight.Bold)
             false -> Text("No aparece en el feed de phishing de OpenPhish (no garantiza que sea seguro).", style = MaterialTheme.typography.bodySmall, color = CyberColors.NeonGreen)
@@ -198,7 +198,7 @@ fun UnifiedSummaryCards(
     }
 
     if (r.subdomains.isNotEmpty() || r.techReport != null) {
-        InfoCard(title = "🧩 Subdominios y tecnologías") {
+        InfoCard(title = "Subdominios y tecnologías") {
             if (r.subdomains.isNotEmpty()) InfoRow("Subdominios (${r.subdomains.size})", r.subdomains.take(20).joinToString("\n"))
             r.techReport?.let { tech ->
                 InfoRow("Servidor", tech.server)
@@ -208,7 +208,7 @@ fun UnifiedSummaryCards(
     }
 
     if (r.emailSecurity != null || r.robotsTxt != null || r.sitemapFound != null) {
-        InfoCard(title = "📧 Email y ficheros públicos") {
+        InfoCard(title = "Email y ficheros públicos") {
             r.emailSecurity?.let { email ->
                 Text("Nota de seguridad de email: ${email.grade}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
                 InfoRow("SPF", email.spfRecord)
@@ -221,7 +221,7 @@ fun UnifiedSummaryCards(
 
     r.metaReport?.let { meta ->
         if (meta.title != null || meta.tags.isNotEmpty()) {
-            InfoCard(title = "🏷️ Meta tags / Open Graph") {
+            InfoCard(title = "Meta tags / Open Graph") {
                 InfoRow("Título", meta.title)
                 meta.tags.forEach { (k, v) -> InfoRow(k, v) }
             }
@@ -229,20 +229,20 @@ fun UnifiedSummaryCards(
     }
 
     if (r.redirectHops.size > 1) {
-        InfoCard(title = "↪️ Redirecciones") {
+        InfoCard(title = "Redirecciones") {
             Text(r.redirectHops.joinToString("\n") { "[${it.statusCode}] ${it.url}" }, style = MaterialTheme.typography.bodySmall)
         }
     }
 
     r.waybackSnapshot?.let {
-        InfoCard(title = "🕰️ Wayback Machine") {
+        InfoCard(title = "Wayback Machine") {
             InfoRow("Copia archivada más cercana", it.timestamp)
             InfoRow("Estado HTTP original", it.status)
         }
     }
 
     if (r.kind == com.apkinves.toolbox.core.unified.InputKind.DOMAIN) {
-        InfoCard(title = "🎭 Dominios parecidos (typosquatting)") {
+        InfoCard(title = "Dominios parecidos (typosquatting)") {
             if (r.typosquatRegistered.isEmpty()) {
                 Text("Ninguna variante evidente del nombre está registrada (buena señal).", style = MaterialTheme.typography.bodySmall, color = CyberColors.NeonGreen)
             } else {
@@ -251,7 +251,7 @@ fun UnifiedSummaryCards(
             }
         }
 
-        InfoCard(title = "🕵️ Verificar fraude/scam") {
+        InfoCard(title = "Verificar fraude/scam") {
             Text(
                 "Ninguno tiene API gratuita: se abren en el navegador con el dominio ya puesto.",
                 style = MaterialTheme.typography.bodySmall,
@@ -264,7 +264,7 @@ fun UnifiedSummaryCards(
         }
 
         r.securityHeaders?.let { headers ->
-            InfoCard(title = "🧱 Cabeceras de seguridad HTTP") {
+            InfoCard(title = "Cabeceras de seguridad HTTP") {
                 Text("${headers.presentCount}/6 presentes", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
                 InfoRow("Strict-Transport-Security", headers.hsts ?: "ausente")
                 InfoRow("Content-Security-Policy", headers.csp ?: "ausente")
@@ -276,7 +276,7 @@ fun UnifiedSummaryCards(
         }
 
         if (r.domainAvailability.isNotEmpty()) {
-            InfoCard(title = "🏷️ Disponibilidad en otros TLD") {
+            InfoCard(title = "Disponibilidad en otros TLD") {
                 r.domainAvailability.forEach { tld ->
                     val (label, color) = when (tld.status) {
                         DomainAvailabilityChecker.Status.REGISTRADO -> "registrado" to CyberColors.NeonAmber
@@ -288,7 +288,7 @@ fun UnifiedSummaryCards(
             }
         }
 
-        InfoCard(title = "🔍 Búsquedas avanzadas (Dorks)") {
+        InfoCard(title = "Búsquedas avanzadas (Dorks)") {
             Text("Reconocimiento pasivo, ordenado de mayor a menor interés investigativo.", style = MaterialTheme.typography.bodySmall)
             DorkGenerator.forDomain(r.target).take(6).forEach { dork ->
                 Column(modifier = Modifier.padding(vertical = 4.dp)) {
@@ -302,7 +302,7 @@ fun UnifiedSummaryCards(
         }
 
         if (onOpenRss != null || onOpenCve != null) {
-            InfoCard(title = "➡️ Seguir investigando") {
+            InfoCard(title = "Seguir investigando") {
                 if (onOpenRss != null) {
                     Button(onClick = { NavPrefill.rssUrl = r.target; onOpenRss() }, modifier = Modifier.fillMaxWidth()) {
                         Text("Ver feeds RSS/Atom de este sitio")

@@ -34,7 +34,6 @@ fun PrivacyCheckScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Qué expone tu conexión", style = MaterialTheme.typography.headlineSmall)
         Text(
             "Comprueba tu IP pública, tu operador/ISP y los servidores DNS que " +
                 "usa tu conexión actual.",

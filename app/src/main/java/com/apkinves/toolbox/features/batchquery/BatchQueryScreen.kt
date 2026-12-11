@@ -47,7 +47,6 @@ fun BatchQueryScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Consulta por lotes", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text(
             "Pega varios dominios o IPs, uno por línea. Se consultan uno a " +
                 "uno (no en paralelo entre sí, para no saturar la red) y puedes " +

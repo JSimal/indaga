@@ -30,10 +30,10 @@ object ThemePreference {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_MODE, mode.name).apply()
     }
 
-    fun icon(): String = when (mode) {
-        ThemeMode.SYSTEM -> "🔄"
-        ThemeMode.DARK -> "🌙"
-        ThemeMode.LIGHT -> "☀️"
+    fun icon(): Int = when (mode) {
+        ThemeMode.SYSTEM -> com.apkinves.toolbox.R.drawable.ic_tema_auto
+        ThemeMode.DARK -> com.apkinves.toolbox.R.drawable.ic_tema_oscuro
+        ThemeMode.LIGHT -> com.apkinves.toolbox.R.drawable.ic_tema_claro
     }
 
     fun label(): String = when (mode) {

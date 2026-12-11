@@ -33,7 +33,6 @@ fun WifiRangeScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Calculadora de alcance WiFi", style = MaterialTheme.typography.headlineSmall)
         Text(
             "Estimación teórica en espacio libre (sin paredes ni obstáculos). " +
                 "El alcance real en interiores suele ser bastante menor.",

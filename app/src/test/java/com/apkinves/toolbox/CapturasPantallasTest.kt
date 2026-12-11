@@ -1,0 +1,63 @@
+package com.apkinves.toolbox
+
+import android.graphics.Bitmap
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import com.apkinves.toolbox.core.util.NavPrefill
+import com.apkinves.toolbox.features.cidr.CidrScreen
+import com.apkinves.toolbox.features.encoder.EncoderScreen
+import com.apkinves.toolbox.features.geoutils.GeoUtilsScreen
+import com.apkinves.toolbox.features.iban.ValidatorsScreen
+import com.apkinves.toolbox.features.password.PasswordScreen
+import com.apkinves.toolbox.features.settings.SettingsScreen
+import com.apkinves.toolbox.features.unified.UnifiedQueryScreen
+import com.apkinves.toolbox.features.username.UsernameCheckScreen
+import com.apkinves.toolbox.features.watchlist.WatchlistScreen
+import com.apkinves.toolbox.ui.theme.ToolboxThemeFijo
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/** Capturas de pantallas sueltas para revisar el tema en todas (salida en app/build/capturas/). */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w400dp-h1500dp-xhdpi")
+class CapturasPantallasTest {
+
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private fun capturar(nombre: String, oscuro: Boolean = true, pantalla: @Composable () -> Unit) {
+        compose.setContent {
+            ToolboxThemeFijo(oscuro) {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { pantalla() }
+            }
+        }
+        compose.mainClock.advanceTimeBy(800)
+        compose.waitForIdle()
+        val vista = compose.activity.window.decorView
+        val bmp = Bitmap.createBitmap(vista.width, vista.height, Bitmap.Config.ARGB_8888)
+        vista.draw(android.graphics.Canvas(bmp))
+        val dir = File("build/capturas").apply { mkdirs() }
+        File(dir, "$nombre.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test fun infoDominios() { NavPrefill.dejar("unified", "ejemplo.es"); capturar("p_info_dominios") { UnifiedQueryScreen() } }
+    @Test fun validadores() { NavPrefill.dejar("validators", "ES9121000418450200051332"); capturar("p_validadores", oscuro = false) { ValidatorsScreen() } }
+    @Test fun ajustes() = capturar("p_ajustes") { SettingsScreen() }
+    @Test fun contrasenas() = capturar("p_contrasenas") { PasswordScreen() }
+    @Test fun encoder() = capturar("p_encoder", oscuro = false) { EncoderScreen() }
+    @Test fun geo() = capturar("p_geo") { GeoUtilsScreen() }
+    @Test fun usuario() = capturar("p_usuario") { UsernameCheckScreen() }
+    @Test fun cidr() = capturar("p_cidr") { CidrScreen() }
+    @Test fun vigilancia() = capturar("p_vigilancia") { WatchlistScreen() }
+}

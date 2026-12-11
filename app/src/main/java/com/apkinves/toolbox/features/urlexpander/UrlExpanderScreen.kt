@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun UrlExpanderScreen() {
-    var url by remember { mutableStateOf("") }
+    var url by remember { mutableStateOf(com.apkinves.toolbox.core.util.NavPrefill.tomar("url_expander") ?: "") }
     var result by remember { mutableStateOf("") }
     var loading by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()

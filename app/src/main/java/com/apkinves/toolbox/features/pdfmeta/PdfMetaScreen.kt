@@ -39,7 +39,7 @@ fun PdfMetaScreen() {
                     if (it.fields.isEmpty()) "No se encontraron metadatos legibles (puede que el PDF esté comprimido internamente)."
                     else it.fields.entries.joinToString("\n") { (k, v) -> "$k: $v" }
                 },
-                onFailure = { "Error: ${it.message}" },
+                onFailure = { com.apkinves.toolbox.core.util.MensajesError.de(it) },
             )
         }
     }
@@ -48,7 +48,6 @@ fun PdfMetaScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Metadatos de PDF", style = MaterialTheme.typography.headlineSmall)
         Text(
             "Extrae autor, creador y fechas ocultas del documento (extracción " +
                 "básica, puede no funcionar con PDFs con streams comprimidos).",

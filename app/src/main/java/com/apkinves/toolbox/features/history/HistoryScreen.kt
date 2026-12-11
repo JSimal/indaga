@@ -51,7 +51,6 @@ fun HistoryScreen() {
     }
 
     Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Historial / Caso de investigación", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text("${entries.size} consultas guardadas (máx. 200)", style = MaterialTheme.typography.bodySmall)
 
         Button(

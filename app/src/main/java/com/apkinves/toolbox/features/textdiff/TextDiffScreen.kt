@@ -33,7 +33,6 @@ fun TextDiffScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Comparador de textos", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text("Compara dos versiones de un mensaje o documento línea a línea.", style = MaterialTheme.typography.bodySmall)
 
         OutlinedTextField(value = oldText, onValueChange = { oldText = it }, label = { Text("Texto original") }, modifier = Modifier.fillMaxWidth().height(140.dp))

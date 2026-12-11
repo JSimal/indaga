@@ -26,7 +26,6 @@ fun NfcScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Lector NFC", style = MaterialTheme.typography.headlineSmall)
         Text(
             "Con esta pantalla abierta, acerca un tag/tarjeta NFC a la parte " +
                 "trasera del móvil.",

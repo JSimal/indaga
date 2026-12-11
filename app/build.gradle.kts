@@ -22,8 +22,8 @@ android {
         applicationId = "com.apkinves.toolbox"
         minSdk = 26
         targetSdk = 34
-        versionCode = 37
-        versionName = "0.3.17"
+        versionCode = 38
+        versionName = "0.4.0"
 
         // La app solo tiene textos en español; esto descarta los recursos de
         // idioma que las librerías (Compose/Material3/Navigation) incluyen
@@ -69,6 +69,15 @@ android {
         kotlinCompilerExtensionVersion = "1.5.14"
     }
 
+    // Capturas de pantalla en la JVM (Robolectric) para revisar el diseño sin
+    // emulador: ./gradlew :app:testDebugUnitTest --tests "*Capturas*"
+    // Las imágenes quedan en app/build/capturas/. Nada de esto va en el APK.
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+        }
+    }
+
     packaging {
         resources {
             excludes += setOf(
@@ -106,6 +115,12 @@ dependencies {
     // CameraX ni el modelo de ML Kit en nuestro APK (los usa desde Play
     // Services), y no necesitamos declarar permiso de cámara nosotros mismos.
     implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
+
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.12.2")
+    testImplementation(platform("androidx.compose:compose-bom:2024.06.00"))
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-tooling-preview")

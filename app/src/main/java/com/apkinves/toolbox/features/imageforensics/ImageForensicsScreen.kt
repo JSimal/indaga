@@ -63,7 +63,6 @@ fun ImageForensicsScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Análisis de manipulación (ELA)", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text(
             "Recomprime la imagen en JPEG y compara con el original: las zonas editadas o pegadas suelen recomprimirse de forma distinta y quedan resaltadas. Es una heurística, no una prueba concluyente.",
             style = MaterialTheme.typography.bodySmall,

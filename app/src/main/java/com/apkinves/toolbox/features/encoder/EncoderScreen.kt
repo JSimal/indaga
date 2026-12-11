@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -29,7 +29,6 @@ fun EncoderScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Encoder / Decoder", style = MaterialTheme.typography.headlineSmall)
         OutlinedTextField(
             value = input,
             onValueChange = { input = it },
@@ -39,27 +38,27 @@ fun EncoderScreen() {
 
         Text("Base64", style = MaterialTheme.typography.titleSmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { result = EncoderUtils.base64Encode(input) }) { Text("Codificar") }
-            Button(onClick = { result = EncoderUtils.base64Decode(input).getOrElse { "Error: ${it.message}" } }) { Text("Decodificar") }
+            FilledTonalButton(onClick = { result = EncoderUtils.base64Encode(input) }) { Text("Codificar") }
+            FilledTonalButton(onClick = { result = EncoderUtils.base64Decode(input).getOrElse { com.apkinves.toolbox.core.util.MensajesError.de(it) } }) { Text("Decodificar") }
         }
 
         Text("Hexadecimal", style = MaterialTheme.typography.titleSmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { result = EncoderUtils.hexEncode(input) }) { Text("Codificar") }
-            Button(onClick = { result = EncoderUtils.hexDecode(input).getOrElse { "Error: ${it.message}" } }) { Text("Decodificar") }
+            FilledTonalButton(onClick = { result = EncoderUtils.hexEncode(input) }) { Text("Codificar") }
+            FilledTonalButton(onClick = { result = EncoderUtils.hexDecode(input).getOrElse { com.apkinves.toolbox.core.util.MensajesError.de(it) } }) { Text("Decodificar") }
         }
 
         Text("URL", style = MaterialTheme.typography.titleSmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { result = EncoderUtils.urlEncode(input) }) { Text("Codificar") }
-            Button(onClick = { result = EncoderUtils.urlDecode(input).getOrElse { "Error: ${it.message}" } }) { Text("Decodificar") }
+            FilledTonalButton(onClick = { result = EncoderUtils.urlEncode(input) }) { Text("Codificar") }
+            FilledTonalButton(onClick = { result = EncoderUtils.urlDecode(input).getOrElse { com.apkinves.toolbox.core.util.MensajesError.de(it) } }) { Text("Decodificar") }
         }
 
         Text("JWT", style = MaterialTheme.typography.titleSmall)
-        Button(onClick = {
+        FilledTonalButton(onClick = {
             result = EncoderUtils.jwtDecode(input).fold(
                 onSuccess = { "Header:\n${it.header}\n\nPayload:\n${it.payload}\n\nFirma (sin verificar):\n${it.signature}" },
-                onFailure = { e -> "Error: ${e.message}" },
+                onFailure = { e -> com.apkinves.toolbox.core.util.MensajesError.de(e) },
             )
         }) { Text("Decodificar JWT") }
 

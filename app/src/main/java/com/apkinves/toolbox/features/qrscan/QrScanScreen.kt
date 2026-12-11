@@ -33,7 +33,6 @@ fun QrScanScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Escáner de QR / código de barras", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text(
             "Usa el escáner gestionado de Google Play Services: la cámara la " +
                 "abre su propia pantalla, no la nuestra, así que esta app no " +

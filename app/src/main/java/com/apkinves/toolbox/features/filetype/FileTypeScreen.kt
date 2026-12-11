@@ -44,7 +44,7 @@ fun FileTypeScreen() {
                         appendLine("Cabecera (hex): ${it.headerHex}")
                     }
                 },
-                onFailure = { "Error: ${it.message}" },
+                onFailure = { com.apkinves.toolbox.core.util.MensajesError.de(it) },
             )
         }
     }
@@ -53,7 +53,6 @@ fun FileTypeScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Identificador de tipo de archivo", style = MaterialTheme.typography.headlineSmall)
         Text(
             "Comprueba el tipo real de un archivo por su cabecera binaria " +
                 "(magic bytes), aunque le hayan cambiado la extensión.",

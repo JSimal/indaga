@@ -46,7 +46,7 @@ fun StegoScreen() {
                         )
                     }
                 },
-                onFailure = { "Error: ${it.message}" },
+                onFailure = { com.apkinves.toolbox.core.util.MensajesError.de(it) },
             )
         }
     }
@@ -55,7 +55,6 @@ fun StegoScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Detector de esteganografía (básico)", style = MaterialTheme.typography.headlineSmall)
         Text(
             "Heurística simple sobre el bit menos significativo de la imagen. " +
                 "No sustituye a herramientas de esteganálisis profesionales.",

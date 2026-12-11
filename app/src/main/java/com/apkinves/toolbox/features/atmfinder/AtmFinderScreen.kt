@@ -70,7 +70,7 @@ fun AtmFinderScreen() {
                     mapController.setCenter(lat, lon)
                     mapController.setAtms(Json.encodeToString(it.map { a -> AtmJson(a.name, a.lat, a.lon, a.distanceKm) }))
                 },
-                onFailure = { error = "Error: ${it.message}" },
+                onFailure = { error = com.apkinves.toolbox.core.util.MensajesError.de(it) },
             )
             loading = false
         }
@@ -80,7 +80,6 @@ fun AtmFinderScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Cajeros automáticos cercanos", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text(
             "Datos de OpenStreetMap (comunidad, gratis, sin registro). Puedes " +
                 "explorar el mapa y pulsar \"Buscar en esta zona\" para repetir la " +

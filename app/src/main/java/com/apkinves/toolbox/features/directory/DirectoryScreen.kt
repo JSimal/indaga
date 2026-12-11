@@ -3,6 +3,10 @@ package com.apkinves.toolbox.features.directory
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
+import com.apkinves.toolbox.ui.theme.Radar
+import androidx.compose.ui.draw.rotate
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -44,8 +48,8 @@ fun DirectoryScreen() {
     val context = LocalContext.current
     val repo = remember { DirectoryRepository(context) }
     var directorio by remember { mutableStateOf(repo.cargarLocal()) }
-    var estadoRed by remember { mutableStateOf("Buscando fichas actualizadas…") }
-    var busqueda by remember { mutableStateOf("") }
+    var estadoRed by remember { mutableStateOf("") }
+    var busqueda by remember { mutableStateOf(com.apkinves.toolbox.core.util.NavPrefill.tomar("directory") ?: "") }
     var tipoFiltro by remember { mutableStateOf<String?>(null) }
     var abierta by remember { mutableStateOf<String?>(null) }
     var peticionPara by remember { mutableStateOf<DirectoryEntry?>(null) }
@@ -54,7 +58,7 @@ fun DirectoryScreen() {
         val nuevo = repo.actualizarDesdeRed(directorio)
         estadoRed = if (nuevo != null) {
             directorio = nuevo
-            "✓ Fichas actualizadas desde el repositorio"
+            "Fichas actualizadas desde el repositorio."
         } else {
             ""
         }
@@ -73,7 +77,6 @@ fun DirectoryScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("¿A quién requerir?", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text(
             "Canal, entidad, plazos de conservación y qué piden plataformas, exchanges, operadoras y bancos. " +
                 "Fichas actualizadas a ${directorio.actualizado.ifBlank { "—" }}.",
@@ -89,7 +92,7 @@ fun DirectoryScreen() {
         OutlinedTextField(
             value = busqueda,
             onValueChange = { busqueda = it },
-            label = { Text("Buscar (ej: instagram, gmail, binance, vodafone, iban…)") },
+            placeholder = { Text("Plataforma, banco, operadora…") },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
         )
@@ -102,7 +105,7 @@ fun DirectoryScreen() {
 
         if (visibles.isEmpty()) {
             Text(
-                "No hay ficha para eso todavía. Si sabes cómo se requiere, propónla con el botón de abajo.",
+                "No hay ficha para «${busqueda.trim()}» todavía. Si sabes cómo se requiere, propónla con «Proponer ficha nueva o corrección», al final de la lista.",
                 style = MaterialTheme.typography.bodySmall,
             )
         }
@@ -127,19 +130,25 @@ fun DirectoryScreen() {
 private fun EntryCard(entrada: DirectoryEntry, expandida: Boolean, onClick: () -> Unit, onPeticion: () -> Unit) {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
-    Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)) {
-        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(entrada.nombre, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-            val estado = if (entrada.verificado.isNotBlank()) {
-                "✓ Comprobada el ${entrada.verificado}"
-            } else {
-                "⚠ Sin comprobar: verifica en la guía oficial antes de usarla"
+    Card(
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
+        colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        border = androidx.compose.foundation.BorderStroke(1.dp, if (expandida) Radar.senal.copy(alpha = 0.5f) else Radar.linea),
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(entrada.nombre, style = MaterialTheme.typography.titleMedium)
+                    Text(entrada.tipo, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                androidx.compose.material3.Icon(
+                    androidx.compose.ui.res.painterResource(com.apkinves.toolbox.R.drawable.ic_chevron),
+                    contentDescription = if (expandida) "Plegar ficha" else "Ver ficha",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.rotate(if (expandida) 180f else 0f),
+                )
             }
-            Text(
-                "${entrada.tipo} · $estado",
-                style = MaterialTheme.typography.labelSmall,
-                color = if (entrada.verificado.isNotBlank()) CyberColors.NeonGreen else CyberColors.NeonAmber,
-            )
+            EstadoFicha(entrada.verificado)
 
             if (expandida) {
                 Campo("Entidad a la que dirigirse", entrada.entidad)
@@ -161,10 +170,23 @@ private fun EntryCard(entrada: DirectoryEntry, expandida: Boolean, onClick: () -
                     }
                 }
                 Button(onClick = onPeticion, modifier = Modifier.fillMaxWidth()) { Text("Preparar petición de conservación") }
-            } else {
-                Text("Toca para ver canal, plazos y requisitos", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+    }
+}
+
+@Composable
+private fun EstadoFicha(verificado: String) {
+    val (texto, color) = if (verificado.isNotBlank()) {
+        "Comprobada el ${verificado.split("-").reversed().joinToString("/")}" to Radar.ok
+    } else {
+        "Sin comprobar: verifícala en la guía oficial" to Radar.aviso
+    }
+    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        androidx.compose.foundation.layout.Box(
+            Modifier.size(8.dp).background(color, androidx.compose.foundation.shape.CircleShape),
+        )
+        Text(texto, style = MaterialTheme.typography.labelMedium, color = color)
     }
 }
 
@@ -204,7 +226,7 @@ private fun PreservationRequestPanel(entrada: DirectoryEntry, onVolver: () -> Un
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         TextButton(onClick = onVolver) { Text("← Volver al directorio") }
-        Text("Petición de conservación", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+        Text("Petición de conservación", style = MaterialTheme.typography.headlineSmall)
         Text(entrada.nombre, style = MaterialTheme.typography.titleSmall)
         if (entrada.conservacion.isNotBlank()) {
             Text(entrada.conservacion, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

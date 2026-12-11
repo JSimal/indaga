@@ -28,7 +28,6 @@ fun QCodesScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Código Q (radioaficionado)", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text(
             "Los códigos Q más usados en radiotelegrafía/radioafición. Busca " +
                 "por código o por significado.",

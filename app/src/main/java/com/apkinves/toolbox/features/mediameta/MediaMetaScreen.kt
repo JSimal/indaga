@@ -64,7 +64,6 @@ fun MediaMetaScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Metadatos de audio/vídeo", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text("Título, artista, duración, resolución y, si el archivo la incluye, ubicación GPS.", style = MaterialTheme.typography.bodySmall)
         Button(onClick = { picker.launch(arrayOf("audio/*", "video/*")) }, enabled = !loading, modifier = Modifier.fillMaxWidth()) {
             Text(if (loading) "Leyendo..." else "Elegir archivo")

@@ -40,8 +40,8 @@ import com.apkinves.toolbox.ui.theme.CyberColors
 import kotlinx.coroutines.delay
 
 private val SPLASH_LINES = listOf(
-    "Iniciando Indaga...",
-    "Cargando módulos OSINT...",
+    "Iniciando Indaga…",
+    "Cargando herramientas…",
     "Listo.",
 )
 
@@ -76,8 +76,8 @@ fun SplashScreen() {
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
             Box(contentAlignment = Alignment.Center, modifier = Modifier.size(180.dp)) {
+                val ringColor = CyberColors.NeonCyan
                 Canvas(modifier = Modifier.fillMaxSize()) {
-                    val ringColor = CyberColors.NeonCyan
                     val radius = size.minDimension / 2 * pulse
                     val center = Offset(size.width / 2, size.height / 2)
 
@@ -109,7 +109,7 @@ fun SplashScreen() {
                     AnimatedVisibility(visible = i < visibleLines, enter = fadeIn(tween(300))) {
                         Text(
                             SPLASH_LINES[i],
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = com.apkinves.toolbox.ui.theme.FuenteDatos,
                             style = MaterialTheme.typography.bodyMedium,
                             color = if (i == SPLASH_LINES.lastIndex) CyberColors.NeonGreen else MaterialTheme.colorScheme.onBackground,
                         )

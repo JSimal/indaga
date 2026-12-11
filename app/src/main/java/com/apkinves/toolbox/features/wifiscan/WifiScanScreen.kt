@@ -50,7 +50,6 @@ fun WifiScanScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("WiFi cercanas", style = MaterialTheme.typography.headlineSmall)
 
         if (!hasPermission) {
             Card(modifier = Modifier.fillMaxWidth()) {

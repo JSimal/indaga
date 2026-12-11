@@ -49,7 +49,7 @@ fun ApkAnalyzerScreen() {
                         it.permissions.forEach { p -> appendLine("  $p") }
                     }
                 },
-                onFailure = { "Error: ${it.message}" },
+                onFailure = { com.apkinves.toolbox.core.util.MensajesError.de(it) },
             )
         }
     }
@@ -58,7 +58,6 @@ fun ApkAnalyzerScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Analizador de APK", style = MaterialTheme.typography.headlineSmall)
         Text(
             "Analiza un archivo .apk que elijas (paquete, versión, permisos, " +
                 "firmantes). No accede a tus apps instaladas, solo al fichero " +

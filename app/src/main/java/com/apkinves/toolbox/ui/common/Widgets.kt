@@ -20,6 +20,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
@@ -34,6 +36,8 @@ fun ToolScreenScaffold(
     onRun: () -> Unit,
     loading: Boolean,
     runEnabled: Boolean = inputValue.isNotBlank(),
+    /** Texto del botón; null = sin botón (cálculos locales que se rehacen al escribir). */
+    runLabel: String? = "Consultar",
     extraControls: @Composable (() -> Unit)? = null,
     error: String? = null,
     content: @Composable () -> Unit,
@@ -45,7 +49,7 @@ fun ToolScreenScaffold(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(title, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+        // El nombre de la herramienta ya está en la barra superior: no se repite aquí.
         OutlinedTextField(
             value = inputValue,
             onValueChange = onInputChange,
@@ -54,8 +58,10 @@ fun ToolScreenScaffold(
             singleLine = true,
         )
         extraControls?.invoke()
-        Button(onClick = onRun, enabled = runEnabled && !loading, modifier = Modifier.fillMaxWidth()) {
-            Text(if (loading) "Consultando..." else "Consultar")
+        if (runLabel != null) {
+            Button(onClick = onRun, enabled = runEnabled && !loading, modifier = Modifier.fillMaxWidth()) {
+                Text(if (loading) "Consultando…" else runLabel)
+            }
         }
         if (loading) {
             CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
@@ -67,43 +73,54 @@ fun ToolScreenScaffold(
     }
 }
 
-/** Bloque de resultados con aspecto de terminal: cabecera con "semáforo" y texto monoespaciado. */
+/**
+ * Bloque de resultados en bruto: texto en la fuente de datos (se copia y
+ * compara carácter a carácter) sobre una superficie un punto más alta, con
+ * borde fino. Se puede seleccionar un trozo o copiarlo entero con «Copiar»
+ * para pegarlo en un atestado o un oficio.
+ */
 @Composable
 fun ResultBlock(text: String) {
     if (text.isBlank()) return
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+    var copiado by androidx.compose.runtime.remember(text) { androidx.compose.runtime.mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
         Column {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                TerminalDot(MaterialTheme.colorScheme.error)
-                TerminalDot(com.apkinves.toolbox.ui.theme.CyberColors.NeonAmber)
-                TerminalDot(com.apkinves.toolbox.ui.theme.CyberColors.NeonGreen)
+            androidx.compose.foundation.text.selection.SelectionContainer {
                 Text(
-                    "resultado",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 4.dp),
+                    text = text,
+                    modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 14.dp),
+                    fontFamily = com.apkinves.toolbox.ui.theme.FuenteDatos,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
             }
-            Text(
-                text = text,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).padding(bottom = 12.dp),
-                fontFamily = FontFamily.Monospace,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
+            Row(modifier = Modifier.fillMaxWidth().padding(end = 4.dp), horizontalArrangement = Arrangement.End) {
+                androidx.compose.material3.TextButton(onClick = {
+                    clipboard.setText(androidx.compose.ui.text.AnnotatedString(text))
+                    copiado = true
+                }) { Text(if (copiado) "Copiado" else "Copiar") }
+            }
         }
     }
 }
 
+/**
+ * Veredicto de una comprobación local (IBAN, NIF, tarjeta…): punto de color
+ * y frase. `ok = null` → todavía no hay nada que juzgar (no se pinta).
+ */
 @Composable
-private fun TerminalDot(color: androidx.compose.ui.graphics.Color) {
-    Box(modifier = Modifier.size(9.dp).background(color, CircleShape))
+fun Veredicto(ok: Boolean?, texto: String) {
+    if (ok == null || texto.isBlank()) return
+    val color = if (ok) com.apkinves.toolbox.ui.theme.Radar.ok else com.apkinves.toolbox.ui.theme.Radar.peligro
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(Modifier.size(9.dp).background(color, CircleShape))
+        androidx.compose.foundation.text.selection.SelectionContainer {
+            Text(texto, style = MaterialTheme.typography.bodyMedium, color = color)
+        }
+    }
 }

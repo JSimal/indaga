@@ -34,7 +34,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun UnifiedQueryScreen(navController: NavHostController? = null) {
-    var target by remember { mutableStateOf("") }
+    var target by remember { mutableStateOf(com.apkinves.toolbox.core.util.NavPrefill.tomar("unified") ?: "") }
     var report by remember { mutableStateOf<UnifiedReport?>(null) }
     var loading by remember { mutableStateOf(false) }
     var errorText by remember { mutableStateOf("") }
@@ -47,7 +47,6 @@ fun UnifiedQueryScreen(navController: NavHostController? = null) {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Info Dominios Web", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text(
             "Introduce una IP o un dominio: registrador, fechas, DNS, hosting, " +
                 "VPN/proxy, puertos comunes, dominios parecidos, enlaces de " +

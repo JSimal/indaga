@@ -27,11 +27,12 @@ import com.apkinves.toolbox.ui.theme.CyberColors
 import kotlinx.coroutines.launch
 
 private fun statusEmoji(status: ServiceHealthClient.Status): String = when (status) {
-    ServiceHealthClient.Status.UP -> "🟢"
-    ServiceHealthClient.Status.DEGRADED -> "🟡"
-    ServiceHealthClient.Status.DOWN -> "🔴"
+    ServiceHealthClient.Status.UP -> "●"
+    ServiceHealthClient.Status.DEGRADED -> "●"
+    ServiceHealthClient.Status.DOWN -> "●"
 }
 
+@androidx.compose.runtime.Composable
 private fun statusColor(status: ServiceHealthClient.Status) = when (status) {
     ServiceHealthClient.Status.UP -> CyberColors.NeonGreen
     ServiceHealthClient.Status.DEGRADED -> CyberColors.NeonAmber
@@ -58,7 +59,6 @@ fun ServiceHealthScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Estado de servicios", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text(
             "Comprueba si las APIs externas gratuitas que usa la app están respondiendo ahora mismo. " +
                 "Un servicio caído explica por qué una consulta concreta puede fallar sin que sea un fallo de Indaga.",

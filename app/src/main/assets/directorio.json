@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-11-17",
-  "aviso": "Datos tomados de las guías públicas de cada proveedor. Los canales cambian: si una ficha no tiene fecha de verificación, o es antigua, compruébala en la guía oficial antes de enviar nada. Para añadir o corregir fichas, usa el botón «Proponer cambio».",
+  "actualizado": "2026-12-11",
+  "aviso": "Datos tomados de las guías públicas de cada proveedor. Los canales cambian: si una ficha no tiene fecha de verificación, o es antigua, compruébala en la guía oficial antes de enviar nada. Para añadir o corregir fichas, usa «Proponer ficha nueva o corrección», al final de la lista.",
   "entradas": [
     {
       "id": "meta",

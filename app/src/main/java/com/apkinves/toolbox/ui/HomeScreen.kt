@@ -1,28 +1,36 @@
 package com.apkinves.toolbox.ui
 
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -35,8 +43,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -44,6 +58,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.apkinves.toolbox.BuildConfig
 import com.apkinves.toolbox.R
+import com.apkinves.toolbox.core.util.IdentifierDetector
+import com.apkinves.toolbox.core.util.IdentifierDetector.Deteccion
+import com.apkinves.toolbox.core.util.IdentifierDetector.Estado
+import com.apkinves.toolbox.core.util.NavPrefill
 import com.apkinves.toolbox.data.FavoritesRepository
 import com.apkinves.toolbox.data.RecentToolsRepository
 import com.apkinves.toolbox.features.update.ApkDownloader
@@ -51,10 +69,18 @@ import com.apkinves.toolbox.features.update.ApkInstaller
 import com.apkinves.toolbox.features.update.DownloadState
 import com.apkinves.toolbox.features.update.UpdateChecker
 import com.apkinves.toolbox.features.update.UpdateResult
-import kotlinx.coroutines.flow.collect
+import com.apkinves.toolbox.ui.theme.FuenteDatos
+import com.apkinves.toolbox.ui.theme.Radar
 import kotlinx.coroutines.launch
 import java.io.File
 
+/*
+ * Portada (tema Radar). Un único campo hace dos cosas: si lo que se escribe
+ * o pega es un dato reconocible (teléfono, IBAN, URL, wallet…) se explica
+ * qué es y con qué seguir; si no, filtra las herramientas. Debajo, lo que el
+ * usuario ya usa (recientes y favoritas) y el catálogo completo por
+ * categorías, en filas sobrias en vez de tarjetas de colores.
+ */
 @Composable
 fun HomeScreenContent(tools: List<ToolEntry>, onToolClick: (String) -> Unit) {
     val context = LocalContext.current
@@ -62,162 +88,343 @@ fun HomeScreenContent(tools: List<ToolEntry>, onToolClick: (String) -> Unit) {
     val favorites by favoritesRepo.favorites.collectAsState()
     val recentToolsRepo = remember { RecentToolsRepository(context) }
     val recentRoutes by recentToolsRepo.recent.collectAsState()
-    // null mientras se comprueba. Antes solo se guardaba "hay actualización":
-    // estar al día y que la comprobación fallara (sin red, GitHub bloqueado,
-    // límite de peticiones) se veían igual — sin nada en pantalla.
+
     var updateResult by remember { mutableStateOf<UpdateResult?>(null) }
     val updateScope = rememberCoroutineScope()
     fun buscarActualizaciones(forzar: Boolean) {
         updateResult = null
         updateScope.launch { updateResult = UpdateChecker.checkForUpdate(BuildConfig.VERSION_NAME, forzar) }
     }
+    LaunchedEffect(Unit) { updateResult = UpdateChecker.checkForUpdate(BuildConfig.VERSION_NAME) }
+
     var query by remember { mutableStateOf("") }
-    val expandedCategories = remember { mutableStateOf(setOf<String>()) }
+    var abiertas by remember { mutableStateOf(setOf<String>()) }
 
-    LaunchedEffect(Unit) {
-        updateResult = UpdateChecker.checkForUpdate(BuildConfig.VERSION_NAME)
+    val detecciones = remember(query) { IdentifierDetector.detectar(query) }
+    val herramientasFiltradas = if (query.isBlank()) emptyList() else tools.filter {
+        it.title.contains(query.trim(), ignoreCase = true) || it.description.contains(query.trim(), ignoreCase = true)
+    }
+    val favoritas = tools.filter { it.route in favorites }
+    val recientes = recentRoutes.mapNotNull { r -> tools.firstOrNull { it.route == r } }.take(6)
+
+    fun abrir(a: IdentifierDetector.Accion) {
+        when {
+            a.url != null -> runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(a.url))) }
+            a.ruta != null -> {
+                a.prefill?.let { NavPrefill.dejar(a.ruta, it) }
+                onToolClick(a.ruta)
+            }
+        }
     }
 
-    val filtered = if (query.isBlank()) tools else tools.filter {
-        it.title.contains(query, ignoreCase = true) || it.description.contains(query, ignoreCase = true)
-    }
-    val favoriteTools = tools.filter { it.route in favorites }
-    val recentTools = recentRoutes.mapNotNull { route -> tools.firstOrNull { it.route == route } }
-    val priorityRoutes = listOf(Routes.UNIFIED, Routes.NAME_GENERATOR)
-    val priorityTools = priorityRoutes.mapNotNull { route -> tools.firstOrNull { it.route == route } }
-    val grouped = filtered.groupBy { it.category }
-
-    fun toggleCategory(category: String) {
-        val current = expandedCategories.value
-        expandedCategories.value = if (category in current) current - category else current + category
-    }
-
-    LazyColumn(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        item { androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 8.dp)) }
-
+    LazyColumn(modifier = Modifier.fillMaxWidth()) {
         item {
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                label = { Text("Buscar herramienta...") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+            QueTienes(
+                query = query,
+                onQuery = { query = it },
+                hayDeteccion = detecciones.isNotEmpty(),
             )
+        }
+
+        if (detecciones.isNotEmpty()) {
+            items(detecciones) { d -> TarjetaDeteccion(d, onAccion = ::abrir) }
+        }
+
+        if (query.isNotBlank()) {
+            if (herramientasFiltradas.isNotEmpty()) {
+                item { RotuloSeccion(if (detecciones.isEmpty()) "Herramientas" else "Herramientas que coinciden") }
+                items(herramientasFiltradas) { t ->
+                    FilaHerramienta(t, t.route in favorites, onToolClick) { favoritesRepo.toggle(t.route) }
+                }
+            } else if (detecciones.isEmpty()) {
+                item {
+                    Text(
+                        "No reconozco «${query.trim()}» como dato ni hay una herramienta con ese nombre. " +
+                            "Prueba con un teléfono con prefijo, un IBAN completo, un enlace o el nombre de una herramienta.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+                    )
+                }
+            }
         }
 
         (updateResult as? UpdateResult.UpdateAvailable)?.let { update ->
             item { UpdateBanner(update) }
         }
 
-        if (query.isBlank() && priorityTools.isNotEmpty()) {
-            item {
-                CategoryHeader(
-                    emoji = "🎯",
-                    title = "Acceso directo",
-                    color = com.apkinves.toolbox.ui.theme.CyberColors.NeonPurple,
-                    expanded = true,
-                    onClick = {},
-                )
-            }
-            items(priorityTools.chunked(2)) { pair ->
-                ToolCardRow(pair, com.apkinves.toolbox.ui.theme.CyberColors.NeonPurple, favorites, onToolClick) { favoritesRepo.toggle(it) }
-            }
-        }
-
-        if (query.isBlank() && favoriteTools.isNotEmpty()) {
-            item {
-                CategoryHeader(
-                    emoji = "⭐",
-                    title = "Favoritos",
-                    color = com.apkinves.toolbox.ui.theme.CyberColors.NeonAmber,
-                    expanded = true,
-                    onClick = {},
-                )
-            }
-            items(favoriteTools.chunked(2)) { pair ->
-                ToolCardRow(pair, com.apkinves.toolbox.ui.theme.CyberColors.NeonAmber, favorites, onToolClick) { favoritesRepo.toggle(it) }
-            }
-        }
-
-        if (query.isBlank() && recentTools.isNotEmpty()) {
-            item {
-                CategoryHeader(
-                    emoji = "🕘",
-                    title = "Usadas recientemente",
-                    color = com.apkinves.toolbox.ui.theme.CyberColors.NeonCyan,
-                    expanded = true,
-                    onClick = {},
-                )
-            }
-            items(recentTools.chunked(2)) { pair ->
-                ToolCardRow(pair, com.apkinves.toolbox.ui.theme.CyberColors.NeonCyan, favorites, onToolClick) { favoritesRepo.toggle(it) }
-            }
-        }
-
         if (query.isBlank()) {
-            // Modo normal: categorías plegables, todo colapsado salvo lo que el usuario abra.
-            grouped.forEach { (category, toolsInCategory) ->
-                val style = CATEGORY_STYLES[category]
-                val isExpanded = category in expandedCategories.value
+            if (recientes.isNotEmpty()) {
                 item {
-                    CategoryHeader(
-                        emoji = style?.emoji ?: "",
-                        title = "$category (${toolsInCategory.size})",
-                        color = style?.color ?: MaterialTheme.colorScheme.primary,
-                        expanded = isExpanded,
-                        onClick = { toggleCategory(category) },
-                    )
-                }
-                if (isExpanded) {
-                    items(toolsInCategory.chunked(2)) { pair ->
-                        val accent = style?.color ?: MaterialTheme.colorScheme.primary
-                        ToolCardRow(pair, accent, favorites, onToolClick) { favoritesRepo.toggle(it) }
+                    RotuloSeccion("Seguir donde lo dejaste")
+                    Row(
+                        modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        recientes.forEach { t ->
+                            AssistChip(onClick = { onToolClick(t.route) }, label = { Text(t.title) })
+                        }
                     }
                 }
             }
-        } else {
-            // Modo búsqueda: resultados planos, sin agrupar ni plegar (feedback inmediato).
-            items(filtered.chunked(2)) { pair ->
-                val style = CATEGORY_STYLES[pair.first().category]
-                ToolCardRow(pair, style?.color ?: MaterialTheme.colorScheme.primary, favorites, onToolClick) { favoritesRepo.toggle(it) }
+
+            if (favoritas.isNotEmpty()) {
+                item { RotuloSeccion("Tus favoritas") }
+                items(favoritas) { t -> FilaHerramienta(t, true, onToolClick) { favoritesRepo.toggle(t.route) } }
             }
-            if (filtered.isEmpty()) {
-                item { Text("Sin resultados para \"$query\"", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 16.dp)) }
+
+            item {
+                Text(
+                    "Todas las herramientas",
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 4.dp),
+                )
+                Text(
+                    "${tools.size} herramientas. Toca la estrella para tener una a mano arriba.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
+                )
+            }
+
+            CATEGORIAS.forEach { (categoria, subtitulo) ->
+                val enCategoria = tools.filter { it.category == categoria }
+                if (enCategoria.isEmpty()) return@forEach
+                val abierta = categoria in abiertas
+                item(key = "cat-$categoria") {
+                    CabeceraCategoria(categoria, subtitulo, enCategoria.size, abierta) {
+                        abiertas = if (abierta) abiertas - categoria else abiertas + categoria
+                    }
+                }
+                if (abierta) {
+                    items(enCategoria, key = { "t-${it.route}" }) { t ->
+                        FilaHerramienta(t, t.route in favorites, onToolClick) { favoritesRepo.toggle(t.route) }
+                    }
+                }
             }
         }
 
-        item {
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text("▸ INDAGA v${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                Text("Creado por Simal", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                val (estado, colorEstado) = when (val r = updateResult) {
-                    null -> "Buscando actualizaciones…" to MaterialTheme.colorScheme.onSurfaceVariant
-                    is UpdateResult.UpToDate -> "✓ Estás al día (v${BuildConfig.VERSION_NAME} es la última)" to MaterialTheme.colorScheme.primary
-                    is UpdateResult.UpdateAvailable -> "Hay una versión nueva: ${r.release.tag_name} (botón arriba)" to MaterialTheme.colorScheme.primary
-                    is UpdateResult.Error -> "No se pudo comprobar si hay actualizaciones: ${r.message}" to MaterialTheme.colorScheme.error
+        item { Pie(updateResult) { buscarActualizaciones(forzar = true) } }
+    }
+}
+
+// ───────────────────────── «¿Qué tienes?» ─────────────────────────
+
+@Composable
+private fun QueTienes(query: String, onQuery: (String) -> Unit, hayDeteccion: Boolean) {
+    val clipboard = LocalClipboardManager.current
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp)
+            .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.large)
+            .border(1.dp, Radar.linea, MaterialTheme.shapes.large)
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            BarridoRadar(activo = hayDeteccion, modifier = Modifier.size(40.dp))
+            Text("¿Qué tienes?", style = MaterialTheme.typography.headlineMedium)
+        }
+        Text(
+            "Pega un teléfono, IBAN, enlace, email, IP, wallet o usuario y te digo qué es y con qué seguir. " +
+                "También sirve para buscar una herramienta por su nombre.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedTextField(
+            value = query,
+            onValueChange = onQuery,
+            placeholder = { Text("Dato o herramienta") },
+            singleLine = true,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FuenteDatos),
+            shape = MaterialTheme.shapes.small,
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+            ),
+            trailingIcon = {
+                if (query.isNotEmpty()) {
+                    TextButton(onClick = { onQuery("") }) { Text("Borrar") }
+                } else {
+                    TextButton(onClick = { clipboard.getText()?.text?.let { onQuery(it.trim()) } }) { Text("Pegar") }
                 }
-                Text(
-                    estado,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = colorEstado,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = 8.dp),
-                )
-                if (updateResult != null) {
-                    TextButton(onClick = { buscarActualizaciones(forzar = true) }) {
-                        Text("Buscar actualizaciones", style = MaterialTheme.typography.labelSmall)
+            },
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+/**
+ * El único gesto de movimiento de la portada: el barrido del radar del icono
+ * da una vuelta cuando se reconoce un dato (responde a lo que hace el
+ * usuario; en reposo está quieto).
+ */
+@Composable
+private fun BarridoRadar(activo: Boolean, modifier: Modifier = Modifier) {
+    val angulo = remember { Animatable(-90f) }
+    LaunchedEffect(activo) {
+        if (activo) {
+            angulo.snapTo(-90f)
+            angulo.animateTo(270f, tween(900, easing = LinearOutSlowInEasing))
+        }
+    }
+    val senal = Radar.senal
+    val linea = Radar.linea
+    Canvas(modifier = modifier) {
+        val c = Offset(size.width / 2, size.height / 2)
+        val r = size.minDimension / 2
+        drawCircle(linea, r, c, style = Stroke(1.5.dp.toPx()))
+        drawCircle(linea, r * 0.55f, c, style = Stroke(1.dp.toPx()))
+        rotate(angulo.value, pivot = c) {
+            drawArc(
+                brush = Brush.sweepGradient(listOf(Color.Transparent, senal.copy(alpha = if (activo) 0.75f else 0.35f)), c),
+                startAngle = -60f, sweepAngle = 60f, useCenter = true,
+                topLeft = Offset(c.x - r, c.y - r), size = Size(r * 2, r * 2),
+            )
+            drawLine(senal, c, Offset(c.x + r, c.y), strokeWidth = 1.5.dp.toPx())
+        }
+        drawCircle(senal, 2.5.dp.toPx(), c)
+    }
+}
+
+@Composable
+private fun TarjetaDeteccion(d: Deteccion, onAccion: (IdentifierDetector.Accion) -> Unit) {
+    run {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 6.dp)
+                .background(MaterialTheme.colorScheme.surfaceContainerLow, MaterialTheme.shapes.medium)
+                .border(1.dp, Radar.senal.copy(alpha = 0.45f), MaterialTheme.shapes.medium)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(d.tipo, style = MaterialTheme.typography.titleLarge, color = Radar.senal, modifier = Modifier.weight(1f))
+                when (d.estado) {
+                    Estado.VALIDO -> Insignia("Válido", Radar.ok)
+                    Estado.INVALIDO -> Insignia("Revisar", Radar.peligro)
+                    Estado.NEUTRO -> Unit
+                }
+            }
+            Text(
+                d.valor,
+                style = if (d.valor.length > 28) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge,
+                fontFamily = FuenteDatos,
+            )
+            if (d.datos.isNotEmpty()) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 2.dp)) {
+                    d.datos.forEach { (k, v) ->
+                        Row {
+                            Text(k, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(132.dp))
+                            Text(v, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                        }
+                    }
+                }
+            }
+            HorizontalDivider(color = Radar.linea, modifier = Modifier.padding(vertical = 4.dp))
+            d.acciones.forEachIndexed { i, a ->
+                if (i == 0) {
+                    Button(onClick = { onAccion(a) }, modifier = Modifier.fillMaxWidth()) { Text(a.texto + if (a.url != null) " (web)" else "") }
+                } else {
+                    TextButton(onClick = { onAccion(a) }, modifier = Modifier.fillMaxWidth()) {
+                        Text(a.texto + if (a.url != null) " (web)" else "", modifier = Modifier.fillMaxWidth())
                     }
                 }
             }
         }
     }
 }
+
+@Composable
+private fun Insignia(texto: String, color: Color) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Box(Modifier.size(8.dp).background(color, CircleShape))
+        Text(texto, style = MaterialTheme.typography.labelLarge, color = color)
+    }
+}
+
+// ───────────────────────── Catálogo ─────────────────────────
+
+@Composable
+private fun RotuloSeccion(texto: String) {
+    Text(
+        texto,
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 8.dp),
+    )
+}
+
+@Composable
+private fun CabeceraCategoria(titulo: String, subtitulo: String, total: Int, abierta: Boolean, onClick: () -> Unit) {
+    Column {
+        HorizontalDivider(color = Radar.linea, modifier = Modifier.padding(horizontal = 16.dp))
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 14.dp),
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(titulo, style = MaterialTheme.typography.titleMedium)
+                Text("$subtitulo  ($total)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Icon(
+                painterResource(R.drawable.ic_chevron),
+                contentDescription = if (abierta) "Plegar $titulo" else "Desplegar $titulo",
+                tint = if (abierta) Radar.senal else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.rotate(if (abierta) 180f else 0f),
+            )
+        }
+    }
+}
+
+@Composable
+private fun FilaHerramienta(tool: ToolEntry, favorita: Boolean, onToolClick: (String) -> Unit, onFavorita: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onToolClick(tool.route) }
+            .padding(start = 20.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(tool.title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+            Text(tool.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        IconButton(onClick = onFavorita) {
+            Icon(
+                painterResource(if (favorita) R.drawable.ic_star_filled else R.drawable.ic_star_outline),
+                contentDescription = if (favorita) "Quitar ${tool.title} de favoritas" else "Añadir ${tool.title} a favoritas",
+                tint = if (favorita) Radar.aviso else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun Pie(updateResult: UpdateResult?, onBuscar: () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(top = 32.dp, bottom = 28.dp, start = 20.dp, end = 20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        HorizontalDivider(color = Radar.linea, modifier = Modifier.padding(bottom = 16.dp))
+        Text("INDAGA ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelLarge)
+        Text("Creado por Simal", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        val (estado, color) = when (val r = updateResult) {
+            null -> "Buscando actualizaciones…" to MaterialTheme.colorScheme.onSurfaceVariant
+            is UpdateResult.UpToDate -> "Estás al día: no hay versiones más nuevas." to MaterialTheme.colorScheme.onSurfaceVariant
+            is UpdateResult.UpdateAvailable -> "Hay una versión nueva: ${r.release.tag_name}. Instálala desde el aviso de arriba." to Radar.senal
+            is UpdateResult.Error -> "No se pudo comprobar si hay actualizaciones (${r.message}). Prueba de nuevo con conexión." to Radar.peligro
+        }
+        Text(estado, style = MaterialTheme.typography.labelSmall, color = color, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
+        if (updateResult != null) {
+            TextButton(onClick = onBuscar) { Text("Buscar actualizaciones") }
+        }
+    }
+}
+
+// ───────────────────────── Actualización ─────────────────────────
 
 private sealed class UpdateUiState {
     object Idle : UpdateUiState()
@@ -232,152 +439,59 @@ private fun UpdateBanner(update: UpdateResult.UpdateAvailable) {
     val scope = rememberCoroutineScope()
     var state by remember { mutableStateOf<UpdateUiState>(UpdateUiState.Idle) }
 
-    Card(
-        modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-    ) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                "🚀 Actualización disponible: ${update.release.tag_name}",
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
-
-            when (val s = state) {
-                is UpdateUiState.Idle -> {
-                    Button(onClick = {
-                        scope.launch {
-                            ApkDownloader.download(context, update.apkUrl, "indaga_update.apk").collect { ds ->
-                                state = when (ds) {
-                                    is DownloadState.Progress -> {
-                                        val total = ds.totalBytes
-                                        UpdateUiState.Downloading(if (total > 0) ds.bytesRead.toFloat() / total else 0f)
-                                    }
-                                    is DownloadState.Done -> UpdateUiState.ReadyToInstall(ds.file)
-                                    is DownloadState.Failed -> UpdateUiState.Error(ds.message)
-                                }
-                            }
-                        }
-                    }) { Text("Actualizar") }
-                }
-                is UpdateUiState.Downloading -> {
-                    LinearProgressIndicator(progress = { s.progress }, modifier = Modifier.fillMaxWidth())
-                    Text("${(s.progress * 100).toInt()}%", style = MaterialTheme.typography.bodySmall)
-                }
-                is UpdateUiState.ReadyToInstall -> {
-                    if (!ApkInstaller.canInstallPackages(context)) {
-                        Text(
-                            "Falta autorizar a Indaga a instalar apps (una sola vez).",
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                        Button(onClick = { ApkInstaller.requestInstallPermission(context) }) {
-                            Text("Autorizar instalación")
-                        }
-                    }
-                    Button(onClick = { ApkInstaller.install(context, s.file) }) {
-                        Text("Instalar ahora")
-                    }
-                }
-                is UpdateUiState.Error -> {
-                    Text("Error al descargar: ${s.message}", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                    Button(onClick = { state = UpdateUiState.Idle }) { Text("Reintentar") }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun CategoryHeader(
-    emoji: String,
-    title: String,
-    color: androidx.compose.ui.graphics.Color,
-    expanded: Boolean,
-    onClick: () -> Unit,
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(top = 16.dp, bottom = 6.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.medium)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Box(modifier = Modifier.width(4.dp).fillMaxHeight().background(color, RoundedCornerShape(2.dp)))
         Text(
-            "$emoji  $title",
+            "Versión ${update.release.tag_name} disponible",
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(start = 10.dp).weight(1f),
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
         )
-        Icon(
-            painterResource(R.drawable.ic_back),
-            contentDescription = if (expanded) "Contraer" else "Expandir",
-            tint = color,
-            modifier = Modifier.rotate(if (expanded) 90f else 270f),
+        Text(
+            "Se instala encima de la actual sin perder tu historial.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
         )
-    }
-}
-
-@Composable
-private fun ToolCardRow(
-    pair: List<ToolEntry>,
-    accent: androidx.compose.ui.graphics.Color,
-    favorites: Set<String>,
-    onToolClick: (String) -> Unit,
-    onToggleFavorite: (String) -> Unit,
-) {
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        pair.forEach { tool ->
-            ToolCard(
-                tool = tool,
-                accent = accent,
-                isFavorite = tool.route in favorites,
-                onToolClick = onToolClick,
-                onToggleFavorite = { onToggleFavorite(tool.route) },
-                modifier = Modifier.weight(1f),
-            )
-        }
-        if (pair.size == 1) Box(modifier = Modifier.weight(1f))
-    }
-}
-
-@Composable
-private fun ToolCard(
-    tool: ToolEntry,
-    accent: androidx.compose.ui.graphics.Color,
-    isFavorite: Boolean,
-    onToolClick: (String) -> Unit,
-    onToggleFavorite: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Card(
-        modifier = modifier
-            .padding(bottom = 8.dp)
-            .clip(MaterialTheme.shapes.medium)
-            .border(1.dp, accent.copy(alpha = 0.25f), MaterialTheme.shapes.medium)
-            .clickable { onToolClick(tool.route) },
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-    ) {
-        Column {
-            Box(modifier = Modifier.fillMaxWidth().height(3.dp).background(accent))
-            Column(modifier = Modifier.padding(10.dp)) {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
-                    Text(
-                        tool.title,
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.weight(1f),
-                    )
-                    IconButton(onClick = onToggleFavorite, modifier = Modifier.width(28.dp).height(28.dp)) {
-                        Icon(
-                            painterResource(if (isFavorite) R.drawable.ic_star_filled else R.drawable.ic_star_outline),
-                            contentDescription = if (isFavorite) "Quitar de favoritos" else "Añadir a favoritos",
-                            tint = if (isFavorite) com.apkinves.toolbox.ui.theme.CyberColors.NeonAmber else MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+        when (val s = state) {
+            is UpdateUiState.Idle -> {
+                Button(onClick = {
+                    scope.launch {
+                        ApkDownloader.download(context, update.apkUrl, "indaga_update.apk").collect { ds ->
+                            state = when (ds) {
+                                is DownloadState.Progress -> {
+                                    val total = ds.totalBytes
+                                    UpdateUiState.Downloading(if (total > 0) ds.bytesRead.toFloat() / total else 0f)
+                                }
+                                is DownloadState.Done -> UpdateUiState.ReadyToInstall(ds.file)
+                                is DownloadState.Failed -> UpdateUiState.Error(ds.message)
+                            }
+                        }
                     }
+                }) { Text("Actualizar") }
+            }
+            is UpdateUiState.Downloading -> {
+                LinearProgressIndicator(progress = { s.progress }, modifier = Modifier.fillMaxWidth())
+                Text("Descargando: ${(s.progress * 100).toInt()} %", style = MaterialTheme.typography.bodySmall)
+            }
+            is UpdateUiState.ReadyToInstall -> {
+                if (!ApkInstaller.canInstallPackages(context)) {
+                    Text("Antes, autoriza a Indaga a instalar apps (solo la primera vez).", style = MaterialTheme.typography.bodySmall)
+                    Button(onClick = { ApkInstaller.requestInstallPermission(context) }) { Text("Autorizar instalación") }
                 }
-                Text(tool.description, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = { ApkInstaller.install(context, s.file) }) { Text("Instalar ahora") }
+            }
+            is UpdateUiState.Error -> {
+                Text(
+                    "No se pudo descargar (${s.message}). Comprueba la conexión y vuelve a intentarlo.",
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                Button(onClick = { state = UpdateUiState.Idle }) { Text("Reintentar") }
             }
         }
     }

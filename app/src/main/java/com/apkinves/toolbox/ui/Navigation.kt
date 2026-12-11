@@ -148,18 +148,21 @@ private const val CAT_ARCHIVOS = "Archivos"
 private const val CAT_HARDWARE = "Hardware local (permisos especiales)"
 private const val CAT_UTILIDADES = "Utilidades técnicas"
 
-data class CategoryStyle(val emoji: String, val color: androidx.compose.ui.graphics.Color)
-
-val CATEGORY_STYLES = mapOf(
-    CAT_GENERAL to CategoryStyle("🧭", com.apkinves.toolbox.ui.theme.CyberColors.NeonCyan),
-    CAT_RED to CategoryStyle("🌐", com.apkinves.toolbox.ui.theme.CyberColors.NeonGreen),
-    CAT_WEB to CategoryStyle("🔗", com.apkinves.toolbox.ui.theme.CyberColors.NeonTeal),
-    CAT_IDENTIDAD to CategoryStyle("🕵️", com.apkinves.toolbox.ui.theme.CyberColors.NeonRed),
-    CAT_FINANZAS to CategoryStyle("💳", com.apkinves.toolbox.ui.theme.CyberColors.NeonAmber),
-    CAT_SEGURIDAD to CategoryStyle("🔐", com.apkinves.toolbox.ui.theme.CyberColors.NeonPink),
-    CAT_ARCHIVOS to CategoryStyle("📁", com.apkinves.toolbox.ui.theme.CyberColors.NeonPurple),
-    CAT_HARDWARE to CategoryStyle("📡", com.apkinves.toolbox.ui.theme.CyberColors.NeonOrange),
-    CAT_UTILIDADES to CategoryStyle("✨", com.apkinves.toolbox.ui.theme.CyberColors.NeonCyan),
+/**
+ * Orden y subtítulo de cada categoría en «Todas las herramientas». Sin color
+ * ni emoji por categoría (tema Radar): se distinguen por el nombre y el
+ * subtítulo, y el color queda para los estados.
+ */
+val CATEGORIAS = listOf(
+    CAT_GENERAL to "Consultas, casos y vigilancia",
+    CAT_IDENTIDAD to "Personas, teléfonos y usuarios",
+    CAT_FINANZAS to "Tarjetas, IBAN, cajeros y cripto",
+    CAT_WEB to "Correo, enlaces y feeds",
+    CAT_RED to "Conectividad, IPs y rangos",
+    CAT_ARCHIVOS to "Metadatos y manipulación",
+    CAT_SEGURIDAD to "Hashes, códigos y contraseñas",
+    CAT_HARDWARE to "Radios del propio móvil",
+    CAT_UTILIDADES to "Conversores y diccionarios",
 )
 
 val TOOLS = listOf(
@@ -257,7 +260,7 @@ private fun BlockedScreen(message: String) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("▸ INDAGA", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+        Text("INDAGA", style = MaterialTheme.typography.headlineSmall)
         Text(
             message,
             style = MaterialTheme.typography.bodyMedium,
@@ -290,7 +293,7 @@ private fun ToolboxNavigation() {
             TopAppBar(
                 title = {
                     Text(
-                        if (currentRoute == Routes.HOME) "▸ INDAGA" else currentTitle,
+                        if (currentRoute == Routes.HOME) "INDAGA" else currentTitle,
                         fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                     )
                 },
@@ -303,7 +306,11 @@ private fun ToolboxNavigation() {
                 },
                 actions = {
                     IconButton(onClick = { com.apkinves.toolbox.ui.theme.ThemePreference.cycle(context) }) {
-                        Text(com.apkinves.toolbox.ui.theme.ThemePreference.icon(), style = MaterialTheme.typography.titleMedium)
+                        Icon(
+                            painterResource(com.apkinves.toolbox.ui.theme.ThemePreference.icon()),
+                            contentDescription = com.apkinves.toolbox.ui.theme.ThemePreference.label() + ". Toca para cambiarlo",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 },
                 colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(

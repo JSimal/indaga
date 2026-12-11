@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun EmailVerifyScreen() {
-    var email by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf(com.apkinves.toolbox.core.util.NavPrefill.tomar("email_verify") ?: "") }
     var result by remember { mutableStateOf("") }
     var loading by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -45,7 +45,6 @@ fun EmailVerifyScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Verificador de email", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
 
         Text("Sintaxis y registros MX", style = MaterialTheme.typography.titleSmall)
         OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text("Correo a comprobar") }, modifier = Modifier.fillMaxWidth(), singleLine = true)

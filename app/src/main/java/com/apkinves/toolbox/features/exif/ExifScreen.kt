@@ -54,7 +54,7 @@ fun ExifScreen() {
                         else appendLine("Sin datos de ubicación GPS")
                     }
                 },
-                onFailure = { "Error: ${it.message}" },
+                onFailure = { com.apkinves.toolbox.core.util.MensajesError.de(it) },
             )
         }
     }
@@ -63,7 +63,6 @@ fun ExifScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Metadatos EXIF de imágenes", style = MaterialTheme.typography.headlineSmall)
         Button(onClick = { launcher.launch(arrayOf("image/*")) }, modifier = Modifier.fillMaxWidth()) {
             Text("Elegir imagen")
         }

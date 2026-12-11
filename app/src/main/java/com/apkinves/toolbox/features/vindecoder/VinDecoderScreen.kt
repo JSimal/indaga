@@ -11,7 +11,7 @@ import com.apkinves.toolbox.ui.common.ToolScreenScaffold
 
 @Composable
 fun VinDecoderScreen() {
-    var vin by remember { mutableStateOf("") }
+    var vin by remember { mutableStateOf(com.apkinves.toolbox.core.util.NavPrefill.tomar("vin_decoder") ?: "") }
     var result by remember { mutableStateOf("") }
 
     ToolScreenScaffold(

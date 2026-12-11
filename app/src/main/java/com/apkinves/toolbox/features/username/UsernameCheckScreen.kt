@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun UsernameCheckScreen() {
-    var username by remember { mutableStateOf("") }
+    var username by remember { mutableStateOf(com.apkinves.toolbox.core.util.NavPrefill.tomar("username_check") ?: "") }
     var results by remember { mutableStateOf<List<UsernameCheckClient.PlatformResult>>(emptyList()) }
     var loading by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -41,7 +41,6 @@ fun UsernameCheckScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Buscador de nombre de usuario", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text(
             "Comprueba si un username existe en varias plataformas. Solo se " +
                 "incluyen sitios donde se puede comprobar de forma fiable por " +

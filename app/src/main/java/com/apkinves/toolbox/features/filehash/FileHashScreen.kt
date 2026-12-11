@@ -42,7 +42,6 @@ fun FileHashScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Comparador de hashes de archivos", style = MaterialTheme.typography.headlineSmall)
         Text("Comprueba si dos archivos son idénticos byte a byte (SHA-256).", style = MaterialTheme.typography.bodySmall)
 
         Button(onClick = { pickerA.launch(arrayOf("*/*")) }, modifier = Modifier.fillMaxWidth()) {
@@ -58,8 +57,8 @@ fun FileHashScreen() {
                 val b = uriB
                 if (a == null || b == null) return@Button
                 scope.launch {
-                    hashA = FileHashUtils.hashFile(context, a).getOrElse { "Error: ${it.message}" }
-                    hashB = FileHashUtils.hashFile(context, b).getOrElse { "Error: ${it.message}" }
+                    hashA = FileHashUtils.hashFile(context, a).getOrElse { com.apkinves.toolbox.core.util.MensajesError.de(it) }
+                    hashB = FileHashUtils.hashFile(context, b).getOrElse { com.apkinves.toolbox.core.util.MensajesError.de(it) }
                     result = if (hashA == hashB) "✓ Los archivos son idénticos" else "✗ Los archivos son diferentes"
                 }
             },

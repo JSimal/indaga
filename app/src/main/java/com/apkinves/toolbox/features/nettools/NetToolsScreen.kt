@@ -48,7 +48,7 @@ fun NetToolsScreen() {
                 val r = PingClient.ping(pingHost.trim())
                 pingResult = r.fold(
                     onSuccess = { "Enviados: ${it.attempts}, recibidos: ${it.received}\nPérdida: ${it.lossPercent}%\nRTT medio: %.0f ms".format(it.avgMs) },
-                    onFailure = { "Error: ${it.message}" },
+                    onFailure = { com.apkinves.toolbox.core.util.MensajesError.de(it) },
                 )
             }
         }, enabled = pingHost.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Hacer ping") }

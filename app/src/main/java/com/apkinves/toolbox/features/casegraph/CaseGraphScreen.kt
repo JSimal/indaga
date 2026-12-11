@@ -28,7 +28,6 @@ fun CaseGraphScreen() {
     val correlations = remember(entries) { EntityCorrelator.correlate(entries) }
 
     Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Correlación de casos", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         Text(
             "IPs y dominios que aparecen en más de una consulta guardada del historial, para detectar conexiones entre investigaciones distintas.",
             style = MaterialTheme.typography.bodySmall,

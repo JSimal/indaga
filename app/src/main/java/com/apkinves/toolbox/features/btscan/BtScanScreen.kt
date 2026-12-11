@@ -57,7 +57,6 @@ fun BtScanScreen() {
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Dispositivos Bluetooth cercanos", style = MaterialTheme.typography.headlineSmall)
 
         if (!hasPermission) {
             Card(modifier = Modifier.fillMaxWidth()) {
@@ -85,7 +84,7 @@ fun BtScanScreen() {
                             BluetoothScanner.discover(context).collect { device ->
                                 if (devices.none { it.address == device.address }) devices.add(device)
                             }
-                        }.onFailure { error = it.message ?: "Error desconocido" }
+                        }.onFailure { error = com.apkinves.toolbox.core.util.MensajesError.de(it) }
                         loading = false
                     }
                 },
