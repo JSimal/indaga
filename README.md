@@ -21,6 +21,14 @@ repositorio y se actualiza sola desde la propia app.
 - **Captura de evidencias:** fotos o archivos con su SHA-256 y hora de
   incorporación, y un acta en PDF + paquete ZIP con los originales y el
   manifiesto de hashes.
+- **Chuletas por delito**: qué hacer ya, qué preguntar, qué conservar y qué
+  comprobar, con casillas para ir marcando y accesos a las herramientas. Van
+  en `assets/chuletas.json` y se actualizan desde GitHub como el directorio
+  (sin publicar versión). Solo pautas genéricas: el repo es público. Una
+  chuleta lleva `"estado": "borrador"` hasta que la revisa alguien con
+  experiencia; entonces `"revisada"` y la fecha en `revisada`. El test
+  `ChuletasTest` valida el formato y que cada acción lleve a una pantalla
+  que existe.
 - **Hora y zona horaria** (Unix/UTC/Península/Canarias, avisa de las horas
   que no existen o se repiten con el cambio de hora) y **Consulta de wallet**
   (BTC, Ethereum, TRON y TON con saldo USDT, vía exploradores públicos sin

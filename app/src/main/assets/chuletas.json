@@ -1,0 +1,2051 @@
+{
+  "actualizado": "2026-12-14",
+  "aviso": "Pautas generales de apoyo: no sustituyen las instrucciones de tu unidad ni el criterio del instructor y del juzgado. La tipificación es orientativa. Este fichero es público: no añadas procedimientos internos ni datos de casos. Para proponer cambios, usa «Proponer ficha nueva o corrección» en «¿A quién requerir?».",
+  "chuletas": [
+    {
+      "id": "inversion_cripto",
+      "titulo": "Estafa de inversión en criptomonedas",
+      "resumen": "Falsa plataforma o «asesor» que promete rentabilidad. La víctima transfiere dinero o compra cripto y la envía a una dirección que le indican; luego no puede retirar.",
+      "estado": "borrador",
+      "revisada": "",
+      "secciones": [
+        {
+          "titulo": "Qué hacer ya (lo que caduca)",
+          "pasos": [
+            {
+              "texto": "Que la víctima no haga ningún pago más",
+              "detalle": "Es habitual que pidan «comisiones», «impuestos», «liquidez» o un «depósito de verificación» para poder retirar. Ningún pago desbloquea el dinero."
+            },
+            {
+              "texto": "Que llame ya a su banco: bloqueo de tarjetas y banca online y petición de retrocesión",
+              "detalle": "Las primeras horas son las que cuentan. Que pida al banco que avise al banco de destino y que le den número de incidencia o reclamación."
+            },
+            {
+              "texto": "Si dio acceso remoto (AnyDesk, TeamViewer, RustDesk…): desinstalar y cambiar claves desde otro dispositivo",
+              "detalle": "Banca, correo y exchange. Que revise préstamos, tarjetas o cuentas abiertas a su nombre y active la verificación en dos pasos."
+            },
+            {
+              "texto": "Localiza el exchange donde acaban los fondos y pide bloqueo cautelar y conservación",
+              "detalle": "Muchas direcciones de destino son depósitos de un exchange: ahí está la identidad del titular y el dinero puede seguir retenido. Cuanto antes, más probable que quede saldo.",
+              "accion": {
+                "texto": "¿A qué exchange se le pide?",
+                "ruta": "directory",
+                "valor": "exchange"
+              }
+            },
+            {
+              "texto": "Si compró la cripto en un exchange a su nombre, pide a ese exchange el historial de retiradas",
+              "detalle": "Da direcciones de destino, red, TxID e IP de las sesiones (por si los autores entraban en su cuenta)."
+            },
+            {
+              "texto": "Pide la conservación de los perfiles, cuentas y números usados",
+              "detalle": "Las cuentas de los autores se borran o cambian en días. La conservación no necesita esperar a la orden judicial.",
+              "accion": {
+                "texto": "Abrir «¿A quién requerir?»",
+                "ruta": "directory"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Qué preguntar",
+          "pasos": [
+            {
+              "texto": "Cómo empezó el contacto",
+              "detalle": "Anuncio en redes con un famoso, llamada, WhatsApp o Telegram, web de inversión, alguien conocido en una app de citas."
+            },
+            {
+              "texto": "Nombres, alias, cargos, teléfonos, correos y perfiles de quienes le atendieron",
+              "detalle": "Suele haber varios: el captador, el «gestor de cuenta» y el que pide pagos al final."
+            },
+            {
+              "texto": "Dirección (URL) exacta de la plataforma, usuario y si había app instalada",
+              "detalle": "Si había app instalada fuera de Google Play, consérvala: lleva dominios y servidores dentro.",
+              "accion": {
+                "texto": "Abrir Analizador de APK",
+                "ruta": "apk_analyzer"
+              }
+            },
+            {
+              "texto": "Cada hecho con fecha, hora exacta y zona horaria",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "accion": {
+                "texto": "Abrir Hora y zona horaria",
+                "ruta": "time"
+              }
+            },
+            {
+              "texto": "Cada pago: importe, medio, ordenante y destino",
+              "detalle": "Transferencia (IBAN y beneficiario), tarjeta (comercio que aparece en el extracto), Bizum o compra de cripto."
+            },
+            {
+              "texto": "Si compró cripto: exchange, red, dirección de destino y TxID",
+              "detalle": "Red usada (TRON, Ethereum, Bitcoin, BNB Chain, TON…). Los correos de «retirada completada» del exchange traen el TxID."
+            },
+            {
+              "texto": "Si llegó a retirar algo de dinero al principio",
+              "detalle": "Es la técnica para ganarse la confianza; ese pago viene de una cuenta de los autores o de una mula y es una pista."
+            },
+            {
+              "texto": "Si le pidieron DNI, selfie o vídeo",
+              "detalle": "Pueden haber abierto cuentas o pedido préstamos a su nombre."
+            },
+            {
+              "texto": "Si después le han ofrecido «recuperar» el dinero",
+              "detalle": "La estafa de recuperación (falsos abogados, «agentes» o «Interpol») es muy frecuente y suele venir de los mismos autores."
+            }
+          ]
+        },
+        {
+          "titulo": "Qué conservar",
+          "pasos": [
+            {
+              "texto": "Capturas con el perfil, el número y la fecha visibles, y el chat exportado",
+              "detalle": "WhatsApp: «Más > Exportar chat» con archivos. Telegram (escritorio): «Exportar historial». Las capturas solas se discuten; el export conserva fechas y orden.",
+              "accion": {
+                "texto": "Abrir Captura de evidencias",
+                "ruta": "evidence"
+              }
+            },
+            {
+              "texto": "La web de la plataforma: URL, capturas del panel con el «saldo» y copia descargada",
+              "detalle": "En Captura de evidencias, «Añadir página web». La descarga sale con la IP del móvil: si no quieres alertar, hazlo con proxy.",
+              "accion": {
+                "texto": "Abrir Captura de evidencias",
+                "ruta": "evidence"
+              }
+            },
+            {
+              "texto": "Justificantes bancarios, extractos y todos los correos del exchange"
+            },
+            {
+              "texto": "Direcciones de wallet y TxID copiados como texto, no solo en captura",
+              "detalle": "Un carácter mal copiado invalida la dirección."
+            },
+            {
+              "texto": "Contratos, «certificados» o documentos con sellos que le enviaron",
+              "detalle": "Mira sus metadatos: autor, programa y fecha de creación.",
+              "accion": {
+                "texto": "Abrir Metadatos PDF",
+                "ruta": "pdf_meta"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar con INDAGA",
+          "pasos": [
+            {
+              "texto": "Saldo, fechas y etiqueta de la dirección de destino",
+              "detalle": "Si el explorador la etiqueta como exchange, es un depósito: pide al exchange. Las etiquetas son de terceros, no una identificación.",
+              "accion": {
+                "texto": "Abrir Consulta de wallet",
+                "ruta": "wallet"
+              }
+            },
+            {
+              "texto": "IBAN de destino: si es válido y de qué entidad",
+              "detalle": "Con la entidad se sabe a quién pedir titularidad, movimientos y bloqueo.",
+              "accion": {
+                "texto": "Abrir Validadores",
+                "ruta": "validators"
+              }
+            },
+            {
+              "texto": "Dominio o web usada: fecha de alta, registrador, hosting y listas de fraude",
+              "detalle": "Un dominio creado días antes del hecho es un indicio fuerte. El hosting y el registrador son a quien pedir datos.",
+              "accion": {
+                "texto": "Abrir Info Dominios",
+                "ruta": "unified"
+              }
+            },
+            {
+              "texto": "Número del autor: país y tipo",
+              "detalle": "Un prefijo extranjero o un número virtual cambia a quién se le puede pedir datos.",
+              "accion": {
+                "texto": "Abrir Prefijo telefónico",
+                "ruta": "phone_prefix"
+              }
+            },
+            {
+              "texto": "Perjuicio en euros y en cripto a la fecha de cada pago",
+              "accion": {
+                "texto": "Abrir Divisas y cripto",
+                "ruta": "currency"
+              }
+            },
+            {
+              "texto": "Lo que vayas reuniendo, al historial del caso",
+              "detalle": "Números, IBAN, wallets, dominios y perfiles, para cruzarlos con otros casos.",
+              "accion": {
+                "texto": "Abrir Historial / Caso",
+                "ruta": "history"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Tipificación orientativa",
+          "pasos": [
+            {
+              "texto": "Estafa (arts. 248 y 249 CP)",
+              "detalle": "Agravada (art. 250 CP) según importe o especial gravedad. La valoración corresponde al instructor y al juzgado."
+            },
+            {
+              "texto": "Quienes recibieron y movieron el dinero: posible blanqueo (art. 301 CP)",
+              "detalle": "Incluida la modalidad imprudente para las «mulas»."
+            }
+          ]
+        },
+        {
+          "titulo": "Errores frecuentes",
+          "pasos": [
+            {
+              "texto": "Confundir la red",
+              "detalle": "USDT existe en TRON, Ethereum y otras redes: la misma moneda en redes distintas son direcciones y exploradores distintos."
+            },
+            {
+              "texto": "Dar por hecho que la dirección de destino es del estafador",
+              "detalle": "A menudo es un depósito de exchange o un intermediario: es una pista para requerir, no una identificación."
+            },
+            {
+              "texto": "Requerir a un exchange sin dirección ni TxID",
+              "detalle": "Sin esos datos no pueden localizar la operación."
+            },
+            {
+              "texto": "Esperar a la orden judicial para pedir el bloqueo",
+              "detalle": "Muchos exchanges bloquean de forma cautelar con una petición policial; el dinero se mueve en horas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bizum_compraventa",
+      "titulo": "Estafa en compraventa online y Bizum",
+      "resumen": "Anuncio falso (Wallapop, Milanuncios, Vinted, redes) o comprador falso. Pago por Bizum o transferencia, o enlace a un falso «envío» o «pago seguro» que roba la tarjeta.",
+      "estado": "borrador",
+      "revisada": "",
+      "secciones": [
+        {
+          "titulo": "Qué hacer ya",
+          "pasos": [
+            {
+              "texto": "Que llame ya a su banco: bloqueo de tarjetas y banca online y petición de retrocesión",
+              "detalle": "Las primeras horas son las que cuentan. Que pida al banco que avise al banco de destino y que le den número de incidencia o reclamación."
+            },
+            {
+              "texto": "Si metió la tarjeta en un enlace de «envío» o «cobro»: bloquear la tarjeta ya",
+              "detalle": "Es phishing: lo normal es que lleguen cargos después. Que mire si se ha dado de alta en un Apple Pay o Google Pay que no es suyo."
+            },
+            {
+              "texto": "Bizum enviado: que lo comunique a su banco aunque no se pueda anular",
+              "detalle": "El Bizum va a un teléfono asociado a una cuenta: el banco de destino tiene el IBAN y el titular."
+            },
+            {
+              "texto": "Que denuncie el anuncio y el perfil en la plataforma, después de capturarlos",
+              "detalle": "Si lo borran antes, se pierde el identificador."
+            },
+            {
+              "texto": "Pide la conservación de los perfiles, cuentas y números usados",
+              "detalle": "Las cuentas de los autores se borran o cambian en días. La conservación no necesita esperar a la orden judicial.",
+              "accion": {
+                "texto": "Abrir «¿A quién requerir?»",
+                "ruta": "directory"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Qué preguntar",
+          "pasos": [
+            {
+              "texto": "Plataforma, enlace al anuncio y al perfil",
+              "detalle": "La URL identifica la cuenta aunque cambie el nombre."
+            },
+            {
+              "texto": "Si la conversación siguió fuera de la plataforma (WhatsApp, correo)",
+              "detalle": "Es la señal típica de la estafa y da un número o correo del autor."
+            },
+            {
+              "texto": "Teléfono al que hizo el Bizum y nombre que mostró la app",
+              "detalle": "Anótalo tal cual lo mostró Bizum."
+            },
+            {
+              "texto": "Cada hecho con fecha, hora exacta y zona horaria",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "accion": {
+                "texto": "Abrir Hora y zona horaria",
+                "ruta": "time"
+              }
+            },
+            {
+              "texto": "Si había envío: empresa, número de seguimiento y direcciones",
+              "detalle": "Una dirección de entrega o una taquilla de recogida tienen registros."
+            },
+            {
+              "texto": "Si la víctima era vendedora: si recibió un enlace «para cobrar»",
+              "detalle": "Variante frecuente: el falso comprador manda un enlace de cobro que en realidad pide la tarjeta."
+            }
+          ]
+        },
+        {
+          "titulo": "Qué conservar",
+          "pasos": [
+            {
+              "texto": "Capturas con el perfil, el número y la fecha visibles, y el chat exportado",
+              "detalle": "WhatsApp: «Más > Exportar chat» con archivos. Telegram (escritorio): «Exportar historial». Las capturas solas se discuten; el export conserva fechas y orden.",
+              "accion": {
+                "texto": "Abrir Captura de evidencias",
+                "ruta": "evidence"
+              }
+            },
+            {
+              "texto": "Captura del anuncio y del perfil con su URL",
+              "accion": {
+                "texto": "Abrir Captura de evidencias",
+                "ruta": "evidence"
+              }
+            },
+            {
+              "texto": "Justificante del Bizum o transferencia y el SMS o correo con el enlace"
+            },
+            {
+              "texto": "Si hubo enlace de pago: la URL completa, sin volver a abrirla",
+              "accion": {
+                "texto": "Abrir Expansor de enlaces",
+                "ruta": "url_expander"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar con INDAGA",
+          "pasos": [
+            {
+              "texto": "Número del autor: país y tipo",
+              "detalle": "Un prefijo extranjero o un número virtual cambia a quién se le puede pedir datos.",
+              "accion": {
+                "texto": "Abrir Prefijo telefónico",
+                "ruta": "phone_prefix"
+              }
+            },
+            {
+              "texto": "IBAN de destino: si es válido y de qué entidad",
+              "detalle": "Con la entidad se sabe a quién pedir titularidad, movimientos y bloqueo.",
+              "accion": {
+                "texto": "Abrir Validadores",
+                "ruta": "validators"
+              }
+            },
+            {
+              "texto": "Dominio o web usada: fecha de alta, registrador, hosting y listas de fraude",
+              "detalle": "Un dominio creado días antes del hecho es un indicio fuerte. El hosting y el registrador son a quien pedir datos.",
+              "accion": {
+                "texto": "Abrir Info Dominios",
+                "ruta": "unified"
+              }
+            },
+            {
+              "texto": "Enlaces acortados o recibidos por SMS: a dónde llevan realmente",
+              "detalle": "Sin abrirlos en el móvil de la víctima.",
+              "accion": {
+                "texto": "Abrir Expansor de enlaces",
+                "ruta": "url_expander"
+              }
+            },
+            {
+              "texto": "Fotos del «producto» o del DNI que enviaron: búsqueda inversa",
+              "detalle": "Las fotos robadas de otros anuncios aparecen en la búsqueda inversa.",
+              "accion": {
+                "texto": "Abrir Búsqueda inversa",
+                "ruta": "reverse_img"
+              }
+            },
+            {
+              "texto": "Lo que vayas reuniendo, al historial del caso",
+              "detalle": "Números, IBAN, wallets, dominios y perfiles, para cruzarlos con otros casos.",
+              "accion": {
+                "texto": "Abrir Historial / Caso",
+                "ruta": "history"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "A quién pedir datos",
+          "pasos": [
+            {
+              "texto": "Banco de destino: titularidad, movimientos, IP y dispositivo de alta y de acceso, y bloqueo",
+              "detalle": "Pide también el destino de los fondos que salen de esa cuenta: suele ser una cuenta puente.",
+              "accion": {
+                "texto": "Ver ficha de banco",
+                "ruta": "directory",
+                "valor": "banco"
+              }
+            },
+            {
+              "texto": "Plataforma de anuncios: datos de alta del perfil, IP, teléfono y correo",
+              "accion": {
+                "texto": "Abrir «¿A quién requerir?»",
+                "ruta": "directory"
+              }
+            },
+            {
+              "texto": "Operadora del número del autor: titular, alta, punto de venta e IMEI",
+              "detalle": "Y, si procede, repetidores en las horas del hecho.",
+              "accion": {
+                "texto": "Ver ficha de operadora",
+                "ruta": "directory",
+                "valor": "operadora"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Tipificación orientativa",
+          "pasos": [
+            {
+              "texto": "Estafa (arts. 248 y 249 CP)",
+              "detalle": "Si roban la tarjeta mediante un enlace y luego la usan: art. 249 CP. Varias víctimas con importes pequeños pueden ser delito continuado."
+            },
+            {
+              "texto": "Titulares de las cuentas receptoras: posible blanqueo (art. 301 CP)"
+            }
+          ]
+        },
+        {
+          "titulo": "Errores frecuentes",
+          "pasos": [
+            {
+              "texto": "Quedarse solo con el nombre que muestra Bizum",
+              "detalle": "Puede ser una mula o una cuenta a nombre de otra víctima suplantada."
+            },
+            {
+              "texto": "No buscar más víctimas",
+              "detalle": "El mismo número o IBAN suele aparecer en muchas denuncias: búscalo en vuestras bases antes de requerir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phishing_bancario",
+      "titulo": "Phishing, smishing y vishing bancario",
+      "resumen": "SMS, correo o llamada que suplanta al banco (a veces desde su número real). La víctima da claves o códigos, o le hacen «mover el dinero a una cuenta segura».",
+      "estado": "borrador",
+      "revisada": "",
+      "secciones": [
+        {
+          "titulo": "Qué hacer ya",
+          "pasos": [
+            {
+              "texto": "Que llame ya a su banco: bloqueo de tarjetas y banca online y petición de retrocesión",
+              "detalle": "Las primeras horas son las que cuentan. Que pida al banco que avise al banco de destino y que le den número de incidencia o reclamación."
+            },
+            {
+              "texto": "Cambiar claves de banca y correo y revisar dispositivos vinculados",
+              "detalle": "Que el banco dé de baja dispositivos o apps de firma que no reconozca: los autores suelen dar de alta su propio móvil."
+            },
+            {
+              "texto": "Revisar Apple Pay, Google Pay y tarjetas virtuales",
+              "detalle": "Una tarjeta dada de alta en el móvil del autor se usa en tiendas aunque se cambie la clave de la banca."
+            },
+            {
+              "texto": "Si dio el código de un SMS para «cancelar una operación», era la autorización",
+              "detalle": "Anota el texto exacto del SMS: dice qué autorizó (alta de dispositivo, transferencia, tarjeta)."
+            }
+          ]
+        },
+        {
+          "titulo": "Qué preguntar",
+          "pasos": [
+            {
+              "texto": "Primer contacto: SMS, correo o llamada, con el número o remitente exacto",
+              "detalle": "Si el SMS aparecía en el mismo hilo que los del banco, es suplantación del remitente, no un fallo del banco."
+            },
+            {
+              "texto": "Enlace en el que entró y qué datos metió",
+              "detalle": "Usuario, clave, tarjeta completa, CVV, códigos SMS, DNI."
+            },
+            {
+              "texto": "Si hubo llamada: número que aparecía, hora y duración",
+              "detalle": "Que no borre el registro de llamadas: haz captura."
+            },
+            {
+              "texto": "Cada hecho con fecha, hora exacta y zona horaria",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "accion": {
+                "texto": "Abrir Hora y zona horaria",
+                "ruta": "time"
+              }
+            },
+            {
+              "texto": "Operaciones que no reconoce: importe, fecha y destino de cada una",
+              "detalle": "Transferencias (IBAN de destino), compras con tarjeta (comercio), Bizum, retiradas en cajero."
+            },
+            {
+              "texto": "Si le pidieron instalar una app o dar acceso remoto"
+            }
+          ]
+        },
+        {
+          "titulo": "Qué conservar",
+          "pasos": [
+            {
+              "texto": "Captura del SMS o correo, con remitente y fecha",
+              "accion": {
+                "texto": "Abrir Captura de evidencias",
+                "ruta": "evidence"
+              }
+            },
+            {
+              "texto": "Correos con cabeceras completas, no reenviados",
+              "detalle": "Gmail: «Mostrar original». Outlook: guardar como .msg o «Ver origen del mensaje». Un reenvío pierde servidores e IP."
+            },
+            {
+              "texto": "Registro de llamadas con número y duración"
+            },
+            {
+              "texto": "Extracto con las operaciones no reconocidas y la respuesta del banco"
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar con INDAGA",
+          "pasos": [
+            {
+              "texto": "Dominio o web usada: fecha de alta, registrador, hosting y listas de fraude",
+              "detalle": "Un dominio creado días antes del hecho es un indicio fuerte. El hosting y el registrador son a quien pedir datos.",
+              "accion": {
+                "texto": "Abrir Info Dominios",
+                "ruta": "unified"
+              }
+            },
+            {
+              "texto": "Enlaces acortados o recibidos por SMS: a dónde llevan realmente",
+              "detalle": "Sin abrirlos en el móvil de la víctima.",
+              "accion": {
+                "texto": "Abrir Expansor de enlaces",
+                "ruta": "url_expander"
+              }
+            },
+            {
+              "texto": "IBAN de destino: si es válido y de qué entidad",
+              "detalle": "Con la entidad se sabe a quién pedir titularidad, movimientos y bloqueo.",
+              "accion": {
+                "texto": "Abrir Validadores",
+                "ruta": "validators"
+              }
+            },
+            {
+              "texto": "Comercio desconocido en un cargo: búscalo como dominio",
+              "accion": {
+                "texto": "Abrir Info Dominios",
+                "ruta": "unified"
+              }
+            },
+            {
+              "texto": "Lo que vayas reuniendo, al historial del caso",
+              "detalle": "Números, IBAN, wallets, dominios y perfiles, para cruzarlos con otros casos.",
+              "accion": {
+                "texto": "Abrir Historial / Caso",
+                "ruta": "history"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "A quién pedir datos",
+          "pasos": [
+            {
+              "texto": "Banco de la víctima: IP, dispositivo y sesiones fraudulentas, altas de dispositivo y tokenizaciones",
+              "detalle": "Es lo que identifica al autor: desde dónde y con qué móvil se operó.",
+              "accion": {
+                "texto": "Ver ficha de banco",
+                "ruta": "directory",
+                "valor": "banco"
+              }
+            },
+            {
+              "texto": "Banco de destino: titularidad, movimientos, IP y dispositivo de alta y de acceso, y bloqueo",
+              "detalle": "Pide también el destino de los fondos que salen de esa cuenta: suele ser una cuenta puente.",
+              "accion": {
+                "texto": "Ver ficha de banco",
+                "ruta": "directory",
+                "valor": "banco"
+              }
+            },
+            {
+              "texto": "Comercio o pasarela de los cargos con tarjeta: dirección de entrega, IP y cuenta del comprador"
+            },
+            {
+              "texto": "Hosting y registrador del dominio de phishing",
+              "accion": {
+                "texto": "Abrir Info Dominios",
+                "ruta": "unified"
+              }
+            },
+            {
+              "texto": "Operadora del número del autor: titular, alta, punto de venta e IMEI",
+              "detalle": "Y, si procede, repetidores en las horas del hecho.",
+              "accion": {
+                "texto": "Ver ficha de operadora",
+                "ruta": "directory",
+                "valor": "operadora"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Tipificación orientativa",
+          "pasos": [
+            {
+              "texto": "Estafa informática (art. 249 CP)",
+              "detalle": "Incluye el uso no autorizado de tarjetas. La obtención de las claves puede encajar además en el art. 197 CP."
+            },
+            {
+              "texto": "Titulares de las cuentas receptoras: posible blanqueo (art. 301 CP)"
+            }
+          ]
+        },
+        {
+          "titulo": "Errores frecuentes",
+          "pasos": [
+            {
+              "texto": "Pedir al banco «los datos de la operación» sin pedir IP y dispositivo",
+              "detalle": "Lo que interesa es la sesión y el móvil que operó, no solo el movimiento."
+            },
+            {
+              "texto": "Olvidar las tokenizaciones",
+              "detalle": "Pregunta al banco en qué dispositivos está dada de alta la tarjeta."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hijo_en_apuros",
+      "titulo": "«Hijo en apuros» y suplantación de familiares",
+      "resumen": "Mensaje de un número desconocido: «mamá, se me ha roto el móvil, este es mi número nuevo». Pide pagar una factura urgente o hacer un Bizum.",
+      "estado": "borrador",
+      "revisada": "",
+      "secciones": [
+        {
+          "titulo": "Qué hacer ya",
+          "pasos": [
+            {
+              "texto": "Que llame ya a su banco: bloqueo de tarjetas y banca online y petición de retrocesión",
+              "detalle": "Las primeras horas son las que cuentan. Que pida al banco que avise al banco de destino y que le den número de incidencia o reclamación."
+            },
+            {
+              "texto": "Que confirme con el familiar real en su número de siempre",
+              "detalle": "Muchas víctimas siguen pagando hasta que hablan con él."
+            },
+            {
+              "texto": "Que la víctima no borre nada ni bloquee todavía al autor",
+              "detalle": "Borrar el chat o bloquear antes de conservar puede hacer perder mensajes, el identificador del perfil o el número."
+            },
+            {
+              "texto": "Pide la conservación de los perfiles, cuentas y números usados",
+              "detalle": "Las cuentas de los autores se borran o cambian en días. La conservación no necesita esperar a la orden judicial.",
+              "accion": {
+                "texto": "Abrir «¿A quién requerir?»",
+                "ruta": "directory"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Qué preguntar",
+          "pasos": [
+            {
+              "texto": "Número que escribió, foto de perfil y nombre que usaba",
+              "detalle": "La foto suele estar sacada de las redes del familiar: mira si sus perfiles son públicos."
+            },
+            {
+              "texto": "Cuántos pagos, a qué IBAN o número de Bizum y a nombre de quién",
+              "detalle": "El beneficiario casi nunca es el autor: suele ser una mula."
+            },
+            {
+              "texto": "Cada hecho con fecha, hora exacta y zona horaria",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "accion": {
+                "texto": "Abrir Hora y zona horaria",
+                "ruta": "time"
+              }
+            },
+            {
+              "texto": "Si los autores sabían datos de la familia",
+              "detalle": "Indica que los sacaron de redes o de una filtración."
+            }
+          ]
+        },
+        {
+          "titulo": "Qué conservar",
+          "pasos": [
+            {
+              "texto": "Capturas con el perfil, el número y la fecha visibles, y el chat exportado",
+              "detalle": "WhatsApp: «Más > Exportar chat» con archivos. Telegram (escritorio): «Exportar historial». Las capturas solas se discuten; el export conserva fechas y orden.",
+              "accion": {
+                "texto": "Abrir Captura de evidencias",
+                "ruta": "evidence"
+              }
+            },
+            {
+              "texto": "Justificantes de cada pago"
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar con INDAGA",
+          "pasos": [
+            {
+              "texto": "Número del autor: país y tipo",
+              "detalle": "Un prefijo extranjero o un número virtual cambia a quién se le puede pedir datos.",
+              "accion": {
+                "texto": "Abrir Prefijo telefónico",
+                "ruta": "phone_prefix"
+              }
+            },
+            {
+              "texto": "IBAN de destino: si es válido y de qué entidad",
+              "detalle": "Con la entidad se sabe a quién pedir titularidad, movimientos y bloqueo.",
+              "accion": {
+                "texto": "Abrir Validadores",
+                "ruta": "validators"
+              }
+            },
+            {
+              "texto": "Lo que vayas reuniendo, al historial del caso",
+              "detalle": "Números, IBAN, wallets, dominios y perfiles, para cruzarlos con otros casos.",
+              "accion": {
+                "texto": "Abrir Historial / Caso",
+                "ruta": "history"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "A quién pedir datos",
+          "pasos": [
+            {
+              "texto": "Banco de destino: titularidad, movimientos, IP y dispositivo de alta y de acceso, y bloqueo",
+              "detalle": "Pide también el destino de los fondos que salen de esa cuenta: suele ser una cuenta puente.",
+              "accion": {
+                "texto": "Ver ficha de banco",
+                "ruta": "directory",
+                "valor": "banco"
+              }
+            },
+            {
+              "texto": "WhatsApp: datos de la cuenta del número del autor",
+              "accion": {
+                "texto": "Ver ficha de WhatsApp",
+                "ruta": "directory",
+                "valor": "WhatsApp"
+              }
+            },
+            {
+              "texto": "Operadora del número del autor: titular, alta, punto de venta e IMEI",
+              "detalle": "Y, si procede, repetidores en las horas del hecho.",
+              "accion": {
+                "texto": "Ver ficha de operadora",
+                "ruta": "directory",
+                "valor": "operadora"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Tipificación orientativa",
+          "pasos": [
+            {
+              "texto": "Estafa (arts. 248 y 249 CP)"
+            },
+            {
+              "texto": "Titulares de las cuentas receptoras: posible blanqueo (art. 301 CP)"
+            }
+          ]
+        },
+        {
+          "titulo": "Errores frecuentes",
+          "pasos": [
+            {
+              "texto": "Centrarse solo en el número de WhatsApp",
+              "detalle": "Suelen ser números extranjeros o de prepago a nombre de terceros: el camino más productivo es el IBAN de destino."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "romance",
+      "titulo": "Estafa romántica",
+      "resumen": "Relación a distancia por redes o apps de citas con una identidad falsa. Tras semanas o meses aparecen urgencias económicas, paquetes retenidos en aduanas o una «inversión».",
+      "estado": "borrador",
+      "revisada": "",
+      "secciones": [
+        {
+          "titulo": "Qué hacer ya",
+          "pasos": [
+            {
+              "texto": "Que no haga más pagos ni envíe documentos o fotos íntimas",
+              "detalle": "Si ya envió fotos íntimas, mira también la chuleta de sextorsión."
+            },
+            {
+              "texto": "Que llame ya a su banco: bloqueo de tarjetas y banca online y petición de retrocesión",
+              "detalle": "Las primeras horas son las que cuentan. Que pida al banco que avise al banco de destino y que le den número de incidencia o reclamación."
+            },
+            {
+              "texto": "Que la víctima no borre nada ni bloquee todavía al autor",
+              "detalle": "Borrar el chat o bloquear antes de conservar puede hacer perder mensajes, el identificador del perfil o el número."
+            },
+            {
+              "texto": "Pide la conservación de los perfiles, cuentas y números usados",
+              "detalle": "Las cuentas de los autores se borran o cambian en días. La conservación no necesita esperar a la orden judicial.",
+              "accion": {
+                "texto": "Abrir «¿A quién requerir?»",
+                "ruta": "directory"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Qué preguntar",
+          "pasos": [
+            {
+              "texto": "Dónde se conocieron y por dónde siguieron hablando",
+              "detalle": "Plataformas, perfiles y números, en orden."
+            },
+            {
+              "texto": "Identidad que decía tener: nombre, profesión, país",
+              "detalle": "Militar en misión, médico de ONG o ingeniero en una plataforma petrolífera son los clásicos."
+            },
+            {
+              "texto": "Fotos, vídeos y documentos que le mandó",
+              "detalle": "Pasaportes, billetes, papeles de aduanas: suelen ser falsos y a veces llevan metadatos."
+            },
+            {
+              "texto": "Cada pago: importe, medio, destino y motivo que le dieron"
+            },
+            {
+              "texto": "Cada hecho con fecha, hora exacta y zona horaria",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "accion": {
+                "texto": "Abrir Hora y zona horaria",
+                "ruta": "time"
+              }
+            },
+            {
+              "texto": "Si alguna vez hicieron videollamada",
+              "detalle": "Si siempre había una excusa, refuerza que la identidad es falsa."
+            }
+          ]
+        },
+        {
+          "titulo": "Qué conservar",
+          "pasos": [
+            {
+              "texto": "Capturas con el perfil, el número y la fecha visibles, y el chat exportado",
+              "detalle": "WhatsApp: «Más > Exportar chat» con archivos. Telegram (escritorio): «Exportar historial». Las capturas solas se discuten; el export conserva fechas y orden.",
+              "accion": {
+                "texto": "Abrir Captura de evidencias",
+                "ruta": "evidence"
+              }
+            },
+            {
+              "texto": "Las fotos y documentos recibidos, como archivo original",
+              "accion": {
+                "texto": "Abrir Captura de evidencias",
+                "ruta": "evidence"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar con INDAGA",
+          "pasos": [
+            {
+              "texto": "Búsqueda inversa de las fotos del perfil",
+              "detalle": "Suelen ser de otra persona real.",
+              "accion": {
+                "texto": "Abrir Búsqueda inversa",
+                "ruta": "reverse_img"
+              }
+            },
+            {
+              "texto": "Metadatos de las fotos recibidas",
+              "accion": {
+                "texto": "Abrir Metadatos EXIF",
+                "ruta": "exif"
+              }
+            },
+            {
+              "texto": "Documento que parece manipulado: análisis ELA",
+              "detalle": "Es una ayuda, no una prueba de manipulación.",
+              "accion": {
+                "texto": "Abrir Análisis ELA",
+                "ruta": "image_forensics"
+              }
+            },
+            {
+              "texto": "Nombre de usuario en otras plataformas",
+              "accion": {
+                "texto": "Abrir Buscador de username",
+                "ruta": "username_check"
+              }
+            },
+            {
+              "texto": "IBAN de destino: si es válido y de qué entidad",
+              "detalle": "Con la entidad se sabe a quién pedir titularidad, movimientos y bloqueo.",
+              "accion": {
+                "texto": "Abrir Validadores",
+                "ruta": "validators"
+              }
+            },
+            {
+              "texto": "Número del autor: país y tipo",
+              "detalle": "Un prefijo extranjero o un número virtual cambia a quién se le puede pedir datos.",
+              "accion": {
+                "texto": "Abrir Prefijo telefónico",
+                "ruta": "phone_prefix"
+              }
+            },
+            {
+              "texto": "Lo que vayas reuniendo, al historial del caso",
+              "detalle": "Números, IBAN, wallets, dominios y perfiles, para cruzarlos con otros casos.",
+              "accion": {
+                "texto": "Abrir Historial / Caso",
+                "ruta": "history"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "A quién pedir datos",
+          "pasos": [
+            {
+              "texto": "Plataformas donde estaba el perfil: datos de alta, IP y correo",
+              "accion": {
+                "texto": "Abrir «¿A quién requerir?»",
+                "ruta": "directory"
+              }
+            },
+            {
+              "texto": "Banco de destino: titularidad, movimientos, IP y dispositivo de alta y de acceso, y bloqueo",
+              "detalle": "Pide también el destino de los fondos que salen de esa cuenta: suele ser una cuenta puente.",
+              "accion": {
+                "texto": "Ver ficha de banco",
+                "ruta": "directory",
+                "valor": "banco"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Tipificación orientativa",
+          "pasos": [
+            {
+              "texto": "Estafa (arts. 248 y 249 CP)"
+            },
+            {
+              "texto": "Uso de la identidad de una persona real: posible usurpación de estado civil (art. 401 CP)"
+            }
+          ]
+        },
+        {
+          "titulo": "Errores frecuentes",
+          "pasos": [
+            {
+              "texto": "Juzgar a la víctima",
+              "detalle": "Es un fraude basado en manipulación emocional durante meses; si se siente juzgada, oculta pagos y conversaciones."
+            },
+            {
+              "texto": "Tratar como sospechoso a quien aparece en las fotos",
+              "detalle": "Normalmente es otra víctima cuya imagen han robado."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sextorsion",
+      "titulo": "Sextorsión",
+      "resumen": "Amenazan con difundir imágenes o vídeos íntimos (reales, robados o inventados) si no paga o envía más contenido. Si la víctima es menor, la prioridad cambia.",
+      "estado": "borrador",
+      "revisada": "",
+      "secciones": [
+        {
+          "titulo": "Qué hacer ya",
+          "pasos": [
+            {
+              "texto": "Si la víctima es menor: protección del menor primero",
+              "detalle": "Avisa a padres o tutores salvo que haya motivo para no hacerlo, y aplica el protocolo de menores de tu unidad. El contenido sexual de menores no se descarga ni se reenvía: se describe."
+            },
+            {
+              "texto": "Que no pague ni envíe nada más",
+              "detalle": "Pagar casi nunca acaba la extorsión: suele traer más peticiones."
+            },
+            {
+              "texto": "Que la víctima no borre nada ni bloquee todavía al autor",
+              "detalle": "Borrar el chat o bloquear antes de conservar puede hacer perder mensajes, el identificador del perfil o el número."
+            },
+            {
+              "texto": "Que proteja sus cuentas: claves, verificación en dos pasos y sesiones abiertas",
+              "detalle": "Si el contenido salió de una cuenta suya, revisar sesiones y dispositivos vinculados."
+            },
+            {
+              "texto": "Evitar la difusión: StopNCII.org (adultos) y Take It Down (menores)",
+              "detalle": "Generan una huella en el propio móvil sin subir la imagen; las plataformas adheridas bloquean las coincidencias."
+            },
+            {
+              "texto": "Pide la conservación de los perfiles, cuentas y números usados",
+              "detalle": "Las cuentas de los autores se borran o cambian en días. La conservación no necesita esperar a la orden judicial.",
+              "accion": {
+                "texto": "Abrir «¿A quién requerir?»",
+                "ruta": "directory"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Qué preguntar",
+          "pasos": [
+            {
+              "texto": "Cómo consiguieron el contenido",
+              "detalle": "Lo envió la víctima, videollamada grabada, cuenta hackeada, montaje, o ninguno («dicen que tienen un vídeo»)."
+            },
+            {
+              "texto": "Perfiles, números, correos y wallets del extorsionador"
+            },
+            {
+              "texto": "Qué piden, cuánto y por qué medio",
+              "detalle": "Bizum, transferencia, tarjetas regalo, cripto."
+            },
+            {
+              "texto": "Si ya ha difundido algo y a quién",
+              "detalle": "Los contactos a los que ha escrito son testigos."
+            },
+            {
+              "texto": "Cada hecho con fecha, hora exacta y zona horaria",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "accion": {
+                "texto": "Abrir Hora y zona horaria",
+                "ruta": "time"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Qué conservar",
+          "pasos": [
+            {
+              "texto": "Capturas de las amenazas, perfiles y peticiones de pago",
+              "detalle": "Sin capturar el contenido íntimo: basta con describirlo.",
+              "accion": {
+                "texto": "Abrir Captura de evidencias",
+                "ruta": "evidence"
+              }
+            },
+            {
+              "texto": "Si es un correo masivo («te he grabado con tu webcam»): cabeceras completas",
+              "detalle": "Es una estafa genérica; suele incluir una contraseña filtrada de la víctima para dar credibilidad."
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar con INDAGA",
+          "pasos": [
+            {
+              "texto": "Wallet a la que piden el pago",
+              "detalle": "En el correo masivo la misma dirección aparece en muchas denuncias.",
+              "accion": {
+                "texto": "Abrir Consulta de wallet",
+                "ruta": "wallet"
+              }
+            },
+            {
+              "texto": "Nombre de usuario del extorsionador en otras plataformas",
+              "accion": {
+                "texto": "Abrir Buscador de username",
+                "ruta": "username_check"
+              }
+            },
+            {
+              "texto": "Número del autor: país y tipo",
+              "detalle": "Un prefijo extranjero o un número virtual cambia a quién se le puede pedir datos.",
+              "accion": {
+                "texto": "Abrir Prefijo telefónico",
+                "ruta": "phone_prefix"
+              }
+            },
+            {
+              "texto": "IBAN de destino: si es válido y de qué entidad",
+              "detalle": "Con la entidad se sabe a quién pedir titularidad, movimientos y bloqueo.",
+              "accion": {
+                "texto": "Abrir Validadores",
+                "ruta": "validators"
+              }
+            },
+            {
+              "texto": "Lo que vayas reuniendo, al historial del caso",
+              "detalle": "Números, IBAN, wallets, dominios y perfiles, para cruzarlos con otros casos.",
+              "accion": {
+                "texto": "Abrir Historial / Caso",
+                "ruta": "history"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "A quién pedir datos",
+          "pasos": [
+            {
+              "texto": "Plataforma donde contactó: datos de la cuenta, IP de conexión y conservación",
+              "accion": {
+                "texto": "Abrir «¿A quién requerir?»",
+                "ruta": "directory"
+              }
+            },
+            {
+              "texto": "Banco de destino: titularidad, movimientos, IP y dispositivo de alta y de acceso, y bloqueo",
+              "detalle": "Pide también el destino de los fondos que salen de esa cuenta: suele ser una cuenta puente.",
+              "accion": {
+                "texto": "Ver ficha de banco",
+                "ruta": "directory",
+                "valor": "banco"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Tipificación orientativa",
+          "pasos": [
+            {
+              "texto": "Amenazas condicionales o extorsión (arts. 169, 171 o 243 CP, según el caso)"
+            },
+            {
+              "texto": "Difusión sin consentimiento de imágenes íntimas (art. 197.7 CP)"
+            },
+            {
+              "texto": "Víctima menor: arts. 183 y 189 CP",
+              "detalle": "La calificación corresponde al instructor y a la autoridad judicial."
+            }
+          ]
+        },
+        {
+          "titulo": "Errores frecuentes",
+          "pasos": [
+            {
+              "texto": "Descargar o reenviar el contenido íntimo «como prueba»",
+              "detalle": "Con menores puede ser delito y siempre revictimiza: describe y conserva solo lo necesario."
+            },
+            {
+              "texto": "Recomendar a la víctima que «negocie»",
+              "detalle": "Cualquier respuesta confirma que la cuenta es suya y que está asustada."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sim_swapping",
+      "titulo": "SIM swapping (duplicado de SIM)",
+      "resumen": "El móvil de la víctima se queda sin línea de repente: alguien ha conseguido un duplicado de su SIM y recibe sus SMS de la banca.",
+      "estado": "borrador",
+      "revisada": "",
+      "secciones": [
+        {
+          "titulo": "Qué hacer ya",
+          "pasos": [
+            {
+              "texto": "Que llame a su operadora desde otro teléfono: bloqueo del duplicado y nueva SIM",
+              "detalle": "Y que pida por escrito la fecha, la hora y el punto de venta o canal del duplicado."
+            },
+            {
+              "texto": "Que llame ya a su banco: bloqueo de tarjetas y banca online y petición de retrocesión",
+              "detalle": "Las primeras horas son las que cuentan. Que pida al banco que avise al banco de destino y que le den número de incidencia o reclamación."
+            },
+            {
+              "texto": "Cambiar claves de correo y banca y revisar el correo de recuperación",
+              "detalle": "Con el SMS se resetean cuentas: correo, redes, exchanges."
+            },
+            {
+              "texto": "Pide a la operadora que conserve la documentación del duplicado",
+              "detalle": "Copia del DNI presentado, grabación si fue por teléfono, imágenes si fue en tienda.",
+              "accion": {
+                "texto": "Ver ficha de operadora",
+                "ruta": "directory",
+                "valor": "operadora"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Qué preguntar",
+          "pasos": [
+            {
+              "texto": "Hora exacta en que se quedó sin línea",
+              "detalle": "Es la hora del duplicado: con ella la operadora localiza la operación.",
+              "accion": {
+                "texto": "Abrir Hora y zona horaria",
+                "ruta": "time"
+              }
+            },
+            {
+              "texto": "Si antes recibió llamadas, SMS o correos raros",
+              "detalle": "Suele haber phishing previo para conseguir DNI, claves o datos personales."
+            },
+            {
+              "texto": "Qué cuentas tiene asociadas a ese número",
+              "detalle": "Banca, correo, redes, exchanges."
+            },
+            {
+              "texto": "Operaciones no reconocidas tras perder la línea"
+            }
+          ]
+        },
+        {
+          "titulo": "Qué conservar",
+          "pasos": [
+            {
+              "texto": "Comunicaciones de la operadora y del banco"
+            },
+            {
+              "texto": "Extractos y avisos de cambio de clave o de dispositivo"
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar con INDAGA",
+          "pasos": [
+            {
+              "texto": "IBAN de destino: si es válido y de qué entidad",
+              "detalle": "Con la entidad se sabe a quién pedir titularidad, movimientos y bloqueo.",
+              "accion": {
+                "texto": "Abrir Validadores",
+                "ruta": "validators"
+              }
+            },
+            {
+              "texto": "Lo que vayas reuniendo, al historial del caso",
+              "detalle": "Números, IBAN, wallets, dominios y perfiles, para cruzarlos con otros casos.",
+              "accion": {
+                "texto": "Abrir Historial / Caso",
+                "ruta": "history"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "A quién pedir datos",
+          "pasos": [
+            {
+              "texto": "Operadora de la víctima: canal, punto de venta, empleado, documentación presentada e IMEI donde se activó el duplicado",
+              "accion": {
+                "texto": "Ver ficha de operadora",
+                "ruta": "directory",
+                "valor": "operadora"
+              }
+            },
+            {
+              "texto": "Banco de la víctima: sesiones, IP y dispositivos usados tras el duplicado",
+              "accion": {
+                "texto": "Ver ficha de banco",
+                "ruta": "directory",
+                "valor": "banco"
+              }
+            },
+            {
+              "texto": "Banco de destino: titularidad, movimientos, IP y dispositivo de alta y de acceso, y bloqueo",
+              "detalle": "Pide también el destino de los fondos que salen de esa cuenta: suele ser una cuenta puente.",
+              "accion": {
+                "texto": "Ver ficha de banco",
+                "ruta": "directory",
+                "valor": "banco"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Tipificación orientativa",
+          "pasos": [
+            {
+              "texto": "Estafa informática (art. 249 CP)"
+            },
+            {
+              "texto": "Si presentaron documentación falsa: falsedad documental y posible usurpación de estado civil (art. 401 CP)"
+            }
+          ]
+        },
+        {
+          "titulo": "Errores frecuentes",
+          "pasos": [
+            {
+              "texto": "Pedir el IMEI tarde",
+              "detalle": "Con el IMEI del móvil donde se activó la SIM duplicada se pueden pedir otras líneas usadas en ese terminal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bec_ceo",
+      "titulo": "Fraude del CEO y cambio de IBAN en facturas",
+      "resumen": "Una empresa paga a un IBAN falso: correo que suplanta al director o a un proveedor real pidiendo una transferencia urgente o avisando de un «cambio de cuenta».",
+      "estado": "borrador",
+      "revisada": "",
+      "secciones": [
+        {
+          "titulo": "Qué hacer ya",
+          "pasos": [
+            {
+              "texto": "Que la empresa llame ya a su banco para pedir la retrocesión",
+              "detalle": "Con transferencias internacionales el margen es de horas."
+            },
+            {
+              "texto": "Que no borre los correos y que avise al proveedor real",
+              "detalle": "El proveedor puede tener su correo comprometido o ser víctima también."
+            },
+            {
+              "texto": "Revisar el correo de la empresa: reglas de reenvío, accesos y contraseñas",
+              "detalle": "Es frecuente que el autor siga dentro del buzón, leyendo y ocultando respuestas con reglas."
+            }
+          ]
+        },
+        {
+          "titulo": "Qué preguntar",
+          "pasos": [
+            {
+              "texto": "Correo exacto del remitente y del «responder a»",
+              "detalle": "Dominios parecidos (letras cambiadas, otra terminación) o el correo real comprometido."
+            },
+            {
+              "texto": "Cómo se validó el cambio de cuenta",
+              "detalle": "Si llamaron a un teléfono que venía en el propio correo, también es del autor."
+            },
+            {
+              "texto": "Importe, fecha, IBAN y país de destino de cada pago"
+            },
+            {
+              "texto": "Cada hecho con fecha, hora exacta y zona horaria",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "accion": {
+                "texto": "Abrir Hora y zona horaria",
+                "ruta": "time"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Qué conservar",
+          "pasos": [
+            {
+              "texto": "Correos con cabeceras completas, no reenviados",
+              "detalle": "Gmail: «Mostrar original». Outlook: guardar como .msg o «Ver origen del mensaje». Un reenvío pierde servidores e IP."
+            },
+            {
+              "texto": "Las facturas recibidas como archivo original",
+              "accion": {
+                "texto": "Abrir Captura de evidencias",
+                "ruta": "evidence"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar con INDAGA",
+          "pasos": [
+            {
+              "texto": "Dominio del remitente: alta, registrador y parecido con el real",
+              "detalle": "Un dominio parecido registrado días antes es casi seguro del autor.",
+              "accion": {
+                "texto": "Abrir Info Dominios",
+                "ruta": "unified"
+              }
+            },
+            {
+              "texto": "El correo del remitente",
+              "accion": {
+                "texto": "Abrir Verificador de email",
+                "ruta": "email_verify"
+              }
+            },
+            {
+              "texto": "Metadatos de la factura falsa",
+              "detalle": "Compara autor y programa con los de una factura auténtica del proveedor.",
+              "accion": {
+                "texto": "Abrir Metadatos PDF",
+                "ruta": "pdf_meta"
+              }
+            },
+            {
+              "texto": "Diferencias entre la factura falsa y una auténtica",
+              "accion": {
+                "texto": "Abrir Comparador de textos",
+                "ruta": "text_diff"
+              }
+            },
+            {
+              "texto": "IBAN de destino: si es válido y de qué entidad",
+              "detalle": "Con la entidad se sabe a quién pedir titularidad, movimientos y bloqueo.",
+              "accion": {
+                "texto": "Abrir Validadores",
+                "ruta": "validators"
+              }
+            },
+            {
+              "texto": "Lo que vayas reuniendo, al historial del caso",
+              "detalle": "Números, IBAN, wallets, dominios y perfiles, para cruzarlos con otros casos.",
+              "accion": {
+                "texto": "Abrir Historial / Caso",
+                "ruta": "history"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "A quién pedir datos",
+          "pasos": [
+            {
+              "texto": "Banco de destino: titularidad, movimientos, IP y dispositivo de alta y de acceso, y bloqueo",
+              "detalle": "Pide también el destino de los fondos que salen de esa cuenta: suele ser una cuenta puente.",
+              "accion": {
+                "texto": "Ver ficha de banco",
+                "ruta": "directory",
+                "valor": "banco"
+              }
+            },
+            {
+              "texto": "Proveedor del correo usado (Microsoft, Google…): IP de acceso y reglas del buzón",
+              "accion": {
+                "texto": "Abrir «¿A quién requerir?»",
+                "ruta": "directory"
+              }
+            },
+            {
+              "texto": "Registrador y hosting del dominio parecido",
+              "accion": {
+                "texto": "Abrir Info Dominios",
+                "ruta": "unified"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Tipificación orientativa",
+          "pasos": [
+            {
+              "texto": "Estafa (arts. 248, 249 y 250 CP según importe)"
+            },
+            {
+              "texto": "Acceso ilícito al correo (art. 197 bis CP)"
+            },
+            {
+              "texto": "Titulares de las cuentas receptoras: posible blanqueo (art. 301 CP)"
+            }
+          ]
+        },
+        {
+          "titulo": "Errores frecuentes",
+          "pasos": [
+            {
+              "texto": "Trabajar con correos reenviados",
+              "detalle": "Sin cabeceras no hay IP ni servidores."
+            },
+            {
+              "texto": "No comprobar si el buzón sigue comprometido",
+              "detalle": "Si el autor sigue dentro, verá la denuncia y moverá el dinero."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "falso_soporte",
+      "titulo": "Falso soporte técnico y acceso remoto",
+      "resumen": "Aviso o llamada de un falso técnico (Microsoft, banco, operadora) que convence a la víctima de instalar un programa de acceso remoto; luego opera en su banca.",
+      "estado": "borrador",
+      "revisada": "",
+      "secciones": [
+        {
+          "titulo": "Qué hacer ya",
+          "pasos": [
+            {
+              "texto": "Desconectar el equipo de Internet y cerrar el programa de acceso remoto",
+              "detalle": "Sin formatear todavía: el equipo guarda los registros del programa y el historial del navegador."
+            },
+            {
+              "texto": "Que llame ya a su banco: bloqueo de tarjetas y banca online y petición de retrocesión",
+              "detalle": "Las primeras horas son las que cuentan. Que pida al banco que avise al banco de destino y que le den número de incidencia o reclamación."
+            },
+            {
+              "texto": "Cambiar claves desde otro dispositivo limpio",
+              "detalle": "Banca, correo y cualquier cuenta usada en ese equipo."
+            }
+          ]
+        },
+        {
+          "titulo": "Qué preguntar",
+          "pasos": [
+            {
+              "texto": "Cómo empezó: llamada, ventana emergente en el navegador o búsqueda de un teléfono de soporte"
+            },
+            {
+              "texto": "Programa que instaló (AnyDesk, TeamViewer, RustDesk, Quick Assist…) y el ID que le dieron",
+              "detalle": "El ID de la sesión remota identifica el equipo del autor ante el proveedor del programa."
+            },
+            {
+              "texto": "Teléfono desde el que llamaban y nombre que dieron"
+            },
+            {
+              "texto": "Cada hecho con fecha, hora exacta y zona horaria",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "accion": {
+                "texto": "Abrir Hora y zona horaria",
+                "ruta": "time"
+              }
+            },
+            {
+              "texto": "Operaciones no reconocidas"
+            }
+          ]
+        },
+        {
+          "titulo": "Qué conservar",
+          "pasos": [
+            {
+              "texto": "Registros del programa remoto antes de desinstalarlo",
+              "detalle": "AnyDesk guarda ad.trace y connection_trace.txt con IDs; TeamViewer guarda Connections_incoming.txt."
+            },
+            {
+              "texto": "Captura de la ventana emergente o la web del falso aviso",
+              "accion": {
+                "texto": "Abrir Captura de evidencias",
+                "ruta": "evidence"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar con INDAGA",
+          "pasos": [
+            {
+              "texto": "Número del autor: país y tipo",
+              "detalle": "Un prefijo extranjero o un número virtual cambia a quién se le puede pedir datos.",
+              "accion": {
+                "texto": "Abrir Prefijo telefónico",
+                "ruta": "phone_prefix"
+              }
+            },
+            {
+              "texto": "Dominio o web usada: fecha de alta, registrador, hosting y listas de fraude",
+              "detalle": "Un dominio creado días antes del hecho es un indicio fuerte. El hosting y el registrador son a quien pedir datos.",
+              "accion": {
+                "texto": "Abrir Info Dominios",
+                "ruta": "unified"
+              }
+            },
+            {
+              "texto": "IBAN de destino: si es válido y de qué entidad",
+              "detalle": "Con la entidad se sabe a quién pedir titularidad, movimientos y bloqueo.",
+              "accion": {
+                "texto": "Abrir Validadores",
+                "ruta": "validators"
+              }
+            },
+            {
+              "texto": "Lo que vayas reuniendo, al historial del caso",
+              "detalle": "Números, IBAN, wallets, dominios y perfiles, para cruzarlos con otros casos.",
+              "accion": {
+                "texto": "Abrir Historial / Caso",
+                "ruta": "history"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "A quién pedir datos",
+          "pasos": [
+            {
+              "texto": "Proveedor del programa remoto: IP y datos del ID que se conectó"
+            },
+            {
+              "texto": "Banco de la víctima: IP y dispositivo de las operaciones",
+              "accion": {
+                "texto": "Ver ficha de banco",
+                "ruta": "directory",
+                "valor": "banco"
+              }
+            },
+            {
+              "texto": "Banco de destino: titularidad, movimientos, IP y dispositivo de alta y de acceso, y bloqueo",
+              "detalle": "Pide también el destino de los fondos que salen de esa cuenta: suele ser una cuenta puente.",
+              "accion": {
+                "texto": "Ver ficha de banco",
+                "ruta": "directory",
+                "valor": "banco"
+              }
+            },
+            {
+              "texto": "Operadora del número del autor: titular, alta, punto de venta e IMEI",
+              "detalle": "Y, si procede, repetidores en las horas del hecho.",
+              "accion": {
+                "texto": "Ver ficha de operadora",
+                "ruta": "directory",
+                "valor": "operadora"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Tipificación orientativa",
+          "pasos": [
+            {
+              "texto": "Estafa informática (art. 249 CP)"
+            },
+            {
+              "texto": "Acceso ilícito a sistema informático (art. 197 bis CP)"
+            }
+          ]
+        },
+        {
+          "titulo": "Errores frecuentes",
+          "pasos": [
+            {
+              "texto": "Formatear el equipo antes de sacar los registros",
+              "detalle": "Se pierden el ID y la IP del autor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alquiler_falso",
+      "titulo": "Alquiler falso (vivienda o vacacional)",
+      "resumen": "Anuncio de un piso o apartamento que no existe o no es del anunciante. Piden una señal o fianza por transferencia o Bizum antes de ver la vivienda.",
+      "estado": "borrador",
+      "revisada": "",
+      "secciones": [
+        {
+          "titulo": "Qué hacer ya",
+          "pasos": [
+            {
+              "texto": "Que llame ya a su banco: bloqueo de tarjetas y banca online y petición de retrocesión",
+              "detalle": "Las primeras horas son las que cuentan. Que pida al banco que avise al banco de destino y que le den número de incidencia o reclamación."
+            },
+            {
+              "texto": "Pide la conservación de los perfiles, cuentas y números usados",
+              "detalle": "Las cuentas de los autores se borran o cambian en días. La conservación no necesita esperar a la orden judicial.",
+              "accion": {
+                "texto": "Abrir «¿A quién requerir?»",
+                "ruta": "directory"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Qué preguntar",
+          "pasos": [
+            {
+              "texto": "Portal o red del anuncio, URL y perfil del anunciante"
+            },
+            {
+              "texto": "Si pasaron a otro canal (WhatsApp, correo) y con qué datos"
+            },
+            {
+              "texto": "Documentos que le enviaron: DNI, contrato, «escrituras»",
+              "detalle": "Suelen ser documentos de otra víctima: no des por hecho que es el autor."
+            },
+            {
+              "texto": "Pagos, IBAN y beneficiario"
+            },
+            {
+              "texto": "Cada hecho con fecha, hora exacta y zona horaria",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "accion": {
+                "texto": "Abrir Hora y zona horaria",
+                "ruta": "time"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Qué conservar",
+          "pasos": [
+            {
+              "texto": "Capturas con el perfil, el número y la fecha visibles, y el chat exportado",
+              "detalle": "WhatsApp: «Más > Exportar chat» con archivos. Telegram (escritorio): «Exportar historial». Las capturas solas se discuten; el export conserva fechas y orden.",
+              "accion": {
+                "texto": "Abrir Captura de evidencias",
+                "ruta": "evidence"
+              }
+            },
+            {
+              "texto": "Captura del anuncio con su URL",
+              "accion": {
+                "texto": "Abrir Captura de evidencias",
+                "ruta": "evidence"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar con INDAGA",
+          "pasos": [
+            {
+              "texto": "Búsqueda inversa de las fotos del piso",
+              "detalle": "Suelen estar copiadas de otro anuncio o de webs de alquiler turístico.",
+              "accion": {
+                "texto": "Abrir Búsqueda inversa",
+                "ruta": "reverse_img"
+              }
+            },
+            {
+              "texto": "Metadatos de las fotos y documentos recibidos",
+              "accion": {
+                "texto": "Abrir Metadatos EXIF",
+                "ruta": "exif"
+              }
+            },
+            {
+              "texto": "IBAN de destino: si es válido y de qué entidad",
+              "detalle": "Con la entidad se sabe a quién pedir titularidad, movimientos y bloqueo.",
+              "accion": {
+                "texto": "Abrir Validadores",
+                "ruta": "validators"
+              }
+            },
+            {
+              "texto": "Número del autor: país y tipo",
+              "detalle": "Un prefijo extranjero o un número virtual cambia a quién se le puede pedir datos.",
+              "accion": {
+                "texto": "Abrir Prefijo telefónico",
+                "ruta": "phone_prefix"
+              }
+            },
+            {
+              "texto": "Lo que vayas reuniendo, al historial del caso",
+              "detalle": "Números, IBAN, wallets, dominios y perfiles, para cruzarlos con otros casos.",
+              "accion": {
+                "texto": "Abrir Historial / Caso",
+                "ruta": "history"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "A quién pedir datos",
+          "pasos": [
+            {
+              "texto": "Portal del anuncio: datos de alta, IP y otros anuncios de la misma cuenta",
+              "accion": {
+                "texto": "Abrir «¿A quién requerir?»",
+                "ruta": "directory"
+              }
+            },
+            {
+              "texto": "Banco de destino: titularidad, movimientos, IP y dispositivo de alta y de acceso, y bloqueo",
+              "detalle": "Pide también el destino de los fondos que salen de esa cuenta: suele ser una cuenta puente.",
+              "accion": {
+                "texto": "Ver ficha de banco",
+                "ruta": "directory",
+                "valor": "banco"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Tipificación orientativa",
+          "pasos": [
+            {
+              "texto": "Estafa (arts. 248 y 249 CP)"
+            },
+            {
+              "texto": "Uso del DNI de un tercero: usurpación de estado civil (art. 401 CP) o falsedad, según el caso"
+            }
+          ]
+        },
+        {
+          "titulo": "Errores frecuentes",
+          "pasos": [
+            {
+              "texto": "Investigar al titular del DNI que enviaron",
+              "detalle": "Normalmente es otra víctima cuyo documento circula desde una estafa anterior."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mulas",
+      "titulo": "Mulas y cuentas receptoras",
+      "resumen": "Persona que recibe en su cuenta dinero de una estafa y lo reenvía (como «trabajo desde casa» o a cambio de comisión), o que cede su cuenta o su identidad.",
+      "estado": "borrador",
+      "revisada": "",
+      "secciones": [
+        {
+          "titulo": "Qué hacer ya",
+          "pasos": [
+            {
+              "texto": "Pide al banco el bloqueo de la cuenta y el destino de los fondos que salieron",
+              "detalle": "El dinero casi siempre sale el mismo día: retiradas, cripto, Bizum o transferencias a otra cuenta.",
+              "accion": {
+                "texto": "Ver ficha de banco",
+                "ruta": "directory",
+                "valor": "banco"
+              }
+            },
+            {
+              "texto": "Si la mula es a su vez víctima de un falso empleo: conserva la oferta y las conversaciones"
+            }
+          ]
+        },
+        {
+          "titulo": "Qué preguntar (en declaración, con las garantías que procedan)",
+          "pasos": [
+            {
+              "texto": "Cómo llegó a recibir el dinero",
+              "detalle": "Oferta de empleo, «agente financiero», pareja sentimental, venta o préstamo de la cuenta."
+            },
+            {
+              "texto": "Quién le daba las instrucciones y por qué canal",
+              "detalle": "Teléfonos, perfiles, correos."
+            },
+            {
+              "texto": "A dónde reenvió el dinero",
+              "detalle": "IBAN, wallets, exchanges, retiradas en cajero."
+            },
+            {
+              "texto": "Si cedió sus claves o la app del banco, o abrió cuentas por encargo",
+              "detalle": "Lo más habitual son neobancos y cuentas abiertas en remoto."
+            },
+            {
+              "texto": "Cada hecho con fecha, hora exacta y zona horaria",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "accion": {
+                "texto": "Abrir Hora y zona horaria",
+                "ruta": "time"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar con INDAGA",
+          "pasos": [
+            {
+              "texto": "Wallets a las que reenvió",
+              "accion": {
+                "texto": "Abrir Consulta de wallet",
+                "ruta": "wallet"
+              }
+            },
+            {
+              "texto": "Cajeros donde se retiró el dinero",
+              "accion": {
+                "texto": "Abrir Cajeros cercanos",
+                "ruta": "atm_finder"
+              }
+            },
+            {
+              "texto": "IBAN de destino: si es válido y de qué entidad",
+              "detalle": "Con la entidad se sabe a quién pedir titularidad, movimientos y bloqueo.",
+              "accion": {
+                "texto": "Abrir Validadores",
+                "ruta": "validators"
+              }
+            },
+            {
+              "texto": "Lo que vayas reuniendo, al historial del caso",
+              "detalle": "Números, IBAN, wallets, dominios y perfiles, para cruzarlos con otros casos.",
+              "accion": {
+                "texto": "Abrir Historial / Caso",
+                "ruta": "history"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "A quién pedir datos",
+          "pasos": [
+            {
+              "texto": "Banco de destino: titularidad, movimientos, IP y dispositivo de alta y de acceso, y bloqueo",
+              "detalle": "Pide también el destino de los fondos que salen de esa cuenta: suele ser una cuenta puente.",
+              "accion": {
+                "texto": "Ver ficha de banco",
+                "ruta": "directory",
+                "valor": "banco"
+              }
+            },
+            {
+              "texto": "Exchange al que envió los fondos",
+              "accion": {
+                "texto": "Ver exchanges",
+                "ruta": "directory",
+                "valor": "exchange"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Tipificación orientativa",
+          "pasos": [
+            {
+              "texto": "Blanqueo de capitales (art. 301 CP), incluida la modalidad imprudente"
+            },
+            {
+              "texto": "Según su papel, partícipe en la estafa"
+            }
+          ]
+        },
+        {
+          "titulo": "Errores frecuentes",
+          "pasos": [
+            {
+              "texto": "Cerrar el caso en la mula",
+              "detalle": "Es el primer eslabón: lo útil es quién le captó y a dónde mandó el dinero."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ransomware",
+      "titulo": "Ransomware",
+      "resumen": "Los archivos aparecen cifrados con una nota que pide un rescate, normalmente en cripto. A menudo también roban datos y amenazan con publicarlos.",
+      "estado": "borrador",
+      "revisada": "",
+      "secciones": [
+        {
+          "titulo": "Qué hacer ya",
+          "pasos": [
+            {
+              "texto": "Aislar los equipos de la red sin apagarlos, si se puede",
+              "detalle": "Desconectar cable o WiFi para que no se extienda; mantener encendido conserva la memoria para el análisis."
+            },
+            {
+              "texto": "No pagar ni contactar con los autores sin asesoramiento",
+              "detalle": "Pagar no garantiza recuperar los datos y financia nuevos ataques."
+            },
+            {
+              "texto": "Empresas: avisar a INCIBE-CERT. Particulares: línea 017 de INCIBE",
+              "detalle": "Si hay datos personales afectados, la empresa debe notificarlo a la AEPD en 72 horas."
+            },
+            {
+              "texto": "Buscar descifrador gratuito en nomoreransom.org",
+              "detalle": "Identificando la familia por la extensión de los archivos o la nota."
+            }
+          ]
+        },
+        {
+          "titulo": "Qué preguntar",
+          "pasos": [
+            {
+              "texto": "Cuándo se detectó y qué equipos y datos están afectados"
+            },
+            {
+              "texto": "Nota de rescate: texto, extensión de los archivos, wallet, web de contacto (.onion) o correo"
+            },
+            {
+              "texto": "Cómo pudieron entrar",
+              "detalle": "Escritorio remoto expuesto, VPN sin actualizar, correo con adjunto, credenciales robadas."
+            },
+            {
+              "texto": "Si han publicado o amenazado con publicar datos robados"
+            },
+            {
+              "texto": "Cada hecho con fecha, hora exacta y zona horaria",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "accion": {
+                "texto": "Abrir Hora y zona horaria",
+                "ruta": "time"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Qué conservar",
+          "pasos": [
+            {
+              "texto": "La nota de rescate y un par de archivos cifrados de muestra",
+              "accion": {
+                "texto": "Abrir Captura de evidencias",
+                "ruta": "evidence"
+              }
+            },
+            {
+              "texto": "Registros del cortafuegos, VPN, escritorio remoto y antivirus",
+              "detalle": "Antes de reinstalar nada."
+            },
+            {
+              "texto": "Imagen forense de los equipos clave, si hay capacidad"
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar con INDAGA",
+          "pasos": [
+            {
+              "texto": "Wallet del rescate",
+              "accion": {
+                "texto": "Abrir Consulta de wallet",
+                "ruta": "wallet"
+              }
+            },
+            {
+              "texto": "Hash de un ejecutable sospechoso",
+              "detalle": "Se puede buscar en bases públicas de malware sin subir el archivo.",
+              "accion": {
+                "texto": "Abrir Hashes",
+                "ruta": "hash"
+              }
+            },
+            {
+              "texto": "Vulnerabilidades del software expuesto (VPN, cortafuegos)",
+              "accion": {
+                "texto": "Abrir Vulnerabilidades (CVE)",
+                "ruta": "cve"
+              }
+            },
+            {
+              "texto": "Lo que vayas reuniendo, al historial del caso",
+              "detalle": "Números, IBAN, wallets, dominios y perfiles, para cruzarlos con otros casos.",
+              "accion": {
+                "texto": "Abrir Historial / Caso",
+                "ruta": "history"
+              }
+            }
+          ]
+        },
+        {
+          "titulo": "Tipificación orientativa",
+          "pasos": [
+            {
+              "texto": "Daños informáticos (art. 264 CP)"
+            },
+            {
+              "texto": "Extorsión (art. 243 CP)"
+            },
+            {
+              "texto": "Acceso ilícito (art. 197 bis CP) y, si hay robo de datos, art. 197 CP"
+            }
+          ]
+        },
+        {
+          "titulo": "Errores frecuentes",
+          "pasos": [
+            {
+              "texto": "Reinstalar antes de conservar registros",
+              "detalle": "Se pierden el punto de entrada y las IP."
+            },
+            {
+              "texto": "Restaurar sin cambiar credenciales",
+              "detalle": "Suelen volver por el mismo acceso."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
