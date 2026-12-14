@@ -229,7 +229,10 @@ val TOOLS = listOf(
 @Composable
 fun ToolboxApp() {
     var status by remember { mutableStateOf<AppStatus?>(null) }
-    var showSplash by remember { mutableStateOf(true) }
+    // Si se llega desde «Compartir», no se hace esperar la animación de inicio.
+    var showSplash by remember {
+        mutableStateOf(com.apkinves.toolbox.core.util.Compartido.archivos.isEmpty() && com.apkinves.toolbox.core.util.Compartido.texto == null)
+    }
 
     LaunchedEffect(Unit) {
         status = AppStatusClient.fetch()
@@ -288,6 +291,20 @@ private fun ToolboxNavigation() {
 
     LaunchedEffect(currentRoute) {
         if (currentRoute != Routes.HOME) recentToolsRepo.recordVisit(currentRoute)
+    }
+
+    // «Compartir → INDAGA»: archivos a Captura de evidencias, texto a «¿Qué tienes?».
+    val compartido = com.apkinves.toolbox.core.util.Compartido
+    LaunchedEffect(compartido.archivos.size, compartido.texto) {
+        if (compartido.archivos.isNotEmpty() && navController.currentDestination?.route != Routes.EVIDENCE) {
+            navController.navigate(Routes.EVIDENCE) { launchSingleTop = true }
+        }
+        compartido.texto?.let { t ->
+            compartido.texto = null
+            com.apkinves.toolbox.core.util.NavPrefill.dejar(Routes.HOME, t)
+            navController.popBackStack(Routes.HOME, inclusive = true)
+            navController.navigate(Routes.HOME)
+        }
     }
 
     Scaffold(

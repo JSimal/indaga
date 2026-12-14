@@ -104,7 +104,7 @@ class EvidenceRepository(private val context: Context) {
     }
 
     /** Copia un archivo elegido por el usuario calculando su SHA-256 al vuelo. */
-    fun incorporarArchivo(acta: Acta, uri: Uri): Acta {
+    fun incorporarArchivo(acta: Acta, uri: Uri, origen: String = ORIGEN_ARCHIVO): Acta {
         val resolver = context.contentResolver
         var nombre = "archivo"
         resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
@@ -112,7 +112,7 @@ class EvidenceRepository(private val context: Context) {
         }
         val mime = resolver.getType(uri) ?: "application/octet-stream"
         val entrada = resolver.openInputStream(uri) ?: error("No se puede leer el archivo")
-        return entrada.use { incorporarFlujo(acta, it, nombre, mime, ORIGEN_ARCHIVO) }
+        return entrada.use { incorporarFlujo(acta, it, nombre, mime, origen) }
     }
 
     fun incorporarFlujo(acta: Acta, entrada: InputStream, nombre: String, mime: String, origen: String): Acta {
@@ -159,6 +159,7 @@ class EvidenceRepository(private val context: Context) {
     companion object {
         const val ORIGEN_CAMARA = "Cámara de INDAGA"
         const val ORIGEN_ARCHIVO = "Archivo del móvil"
+        const val ORIGEN_COMPARTIDO = "Compartido desde otra app"
 
         fun sha256De(entrada: InputStream): String {
             val md = MessageDigest.getInstance("SHA-256")

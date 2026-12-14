@@ -97,7 +97,8 @@ fun HomeScreenContent(tools: List<ToolEntry>, onToolClick: (String) -> Unit) {
     }
     LaunchedEffect(Unit) { updateResult = UpdateChecker.checkForUpdate(BuildConfig.VERSION_NAME) }
 
-    var query by remember { mutableStateOf("") }
+    // Texto compartido desde otra app («Compartir → INDAGA»).
+    var query by remember { mutableStateOf(com.apkinves.toolbox.core.util.NavPrefill.tomar(Routes.HOME) ?: "") }
     var abiertas by remember { mutableStateOf(setOf<String>()) }
 
     val detecciones = remember(query) { IdentifierDetector.detectar(query) }

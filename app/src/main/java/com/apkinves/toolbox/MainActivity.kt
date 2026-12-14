@@ -27,6 +27,7 @@ class MainActivity : ComponentActivity() {
         ThemePreference.init(this)
         ProxyPreference.init(this)
         enableEdgeToEdge()
+        com.apkinves.toolbox.core.util.Compartido.recibir(intent)
         setContent {
             ToolboxTheme {
                 ToolboxApp()
@@ -54,6 +55,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        com.apkinves.toolbox.core.util.Compartido.recibir(intent)
         handleNfcIntent(intent)
     }
 

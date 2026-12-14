@@ -48,6 +48,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.apkinves.toolbox.core.util.ActaEvidencias
+import com.apkinves.toolbox.core.util.Compartido
 import com.apkinves.toolbox.core.util.ExportUtils
 import com.apkinves.toolbox.core.util.MensajesError
 import com.apkinves.toolbox.data.Acta
@@ -81,17 +82,34 @@ fun EvidenceScreen(abrir: String? = null) {
     var actas by remember { mutableStateOf(repo.listar()) }
     var abiertaId by rememberSaveable { mutableStateOf(abrir) }
 
+    fun crearActa(): Acta {
+        val f = FirmanteRepository(context).cargar()
+        return repo.guardar(repo.nueva().copy(actuante = listOf(f.nombre, f.unidad).filter { it.isNotBlank() }.joinToString(", ")))
+    }
+
+    // «Compartir → INDAGA»: primero se elige el acta; hasta entonces no se copia nada.
+    val compartidos = Compartido.archivos
+    if (compartidos.isNotEmpty()) {
+        RecibirCompartidos(
+            n = compartidos.size,
+            actas = actas,
+            repo = repo,
+            uris = compartidos.toList(),
+            crearActa = ::crearActa,
+            onHecho = { id ->
+                Compartido.descartarArchivos()
+                actas = repo.listar()
+                if (id != null) abiertaId = id
+            },
+        )
+        return
+    }
+
     val abierta = abiertaId?.let { id -> repo.leer(id) }
     if (abierta == null) {
         ListaActas(
             actas = actas,
-            onNueva = {
-                val f = FirmanteRepository(context).cargar()
-                val acta = repo.guardar(
-                    repo.nueva().copy(actuante = listOf(f.nombre, f.unidad).filter { it.isNotBlank() }.joinToString(", ")),
-                )
-                abiertaId = acta.id
-            },
+            onNueva = { abiertaId = crearActa().id },
             onAbrir = { abiertaId = it.id },
         )
     } else {
@@ -101,6 +119,88 @@ fun EvidenceScreen(abrir: String? = null) {
             repo = repo,
             onCerrar = { abiertaId = null; actas = repo.listar() },
         )
+    }
+}
+
+@Composable
+private fun RecibirCompartidos(
+    n: Int,
+    actas: List<Acta>,
+    repo: EvidenceRepository,
+    uris: List<Uri>,
+    crearActa: () -> Acta,
+    onHecho: (String?) -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    var copiando by remember { mutableStateOf(false) }
+    var fallos by remember { mutableStateOf<List<String>>(emptyList()) }
+    var actaHecha by remember { mutableStateOf<String?>(null) }
+
+    fun anadirA(destino: () -> Acta) {
+        copiando = true
+        scope.launch {
+            val malos = mutableListOf<String>()
+            val acta = withContext(Dispatchers.IO) {
+                var a = destino()
+                uris.forEach { u ->
+                    runCatching { a = repo.incorporarArchivo(a, u, EvidenceRepository.ORIGEN_COMPARTIDO) }
+                        .onFailure { malos += (u.lastPathSegment ?: u.toString()) + ": " + MensajesError.de(it) }
+                }
+                a
+            }
+            copiando = false
+            actaHecha = acta.id
+            fallos = malos
+            if (malos.isEmpty()) onHecho(acta.id)
+        }
+    }
+
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            if (n == 1) "Has compartido 1 archivo" else "Has compartido $n archivos",
+            style = MaterialTheme.typography.titleLarge,
+        )
+        Text(
+            "Elige el acta a la que se añaden. Se guarda una copia exacta de cada archivo con su huella SHA-256 y la hora de ahora.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (copiando) Text("Copiando y calculando huellas…", style = MaterialTheme.typography.bodyMedium, color = Radar.senal)
+        if (fallos.isNotEmpty()) {
+            Text(
+                "No se ha podido copiar:\n" + fallos.joinToString("\n") +
+                    "\nLos demás sí se han añadido. Prueba a compartir esos de nuevo o añádelos desde el acta.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = Radar.peligro,
+            )
+            TextButton(onClick = { onHecho(actaHecha) }) { Text("Ver el acta") }
+        }
+        if (fallos.isEmpty()) Button(onClick = { anadirA(crearActa) }, enabled = !copiando, modifier = Modifier.fillMaxWidth()) {
+            Text("Añadir a un acta nueva")
+        }
+        if (actas.isNotEmpty() && fallos.isEmpty()) {
+            Text("O a una que ya tienes", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
+            actas.forEach { a ->
+                Card(
+                    modifier = Modifier.fillMaxWidth().clickable(enabled = !copiando) { anadirA { repo.leer(a.id) ?: a } },
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                ) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(a.referencia.ifBlank { "Sin referencia" }, style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "${a.evidencias.size} archivo(s) · creada el ${fecha(a.creada).take(10)}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+        TextButton(onClick = { onHecho(null) }, enabled = !copiando) { Text("No añadir nada") }
     }
 }
 
@@ -250,7 +350,7 @@ private fun FichaActa(inicial: Acta, repo: EvidenceRepository, onCerrar: () -> U
             ) { Text("Añadir archivos") }
         }
         Text(
-            "Para una captura de pantalla: hazla con el móvil y añádela aquí. Se copia el archivo tal cual, sin recomprimir.",
+            "Para una captura de pantalla o un archivo de otra app: compártelo y elige INDAGA. Se copia tal cual, sin recomprimir.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

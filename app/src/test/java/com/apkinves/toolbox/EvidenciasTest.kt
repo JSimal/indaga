@@ -103,6 +103,55 @@ class EvidenciasTest {
         paginas.forEachIndexed { i, b -> File("build/capturas/acta_p${i + 1}.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }
     }
 
+    @Test fun recibeCompartidos() {
+        val uno = android.net.Uri.parse("content://galeria/1")
+        val dos = android.net.Uri.parse("content://galeria/2")
+        assertTrue(com.apkinves.toolbox.core.util.Compartido.recibir(
+            android.content.Intent(android.content.Intent.ACTION_SEND_MULTIPLE)
+                .putParcelableArrayListExtra(android.content.Intent.EXTRA_STREAM, arrayListOf(uno, dos)),
+        ))
+        assertEquals(listOf(uno, dos), com.apkinves.toolbox.core.util.Compartido.archivos.toList())
+        com.apkinves.toolbox.core.util.Compartido.descartarArchivos()
+
+        val txt = android.content.Intent(android.content.Intent.ACTION_SEND).putExtra(android.content.Intent.EXTRA_TEXT, " +34 600 000 000 ")
+        assertTrue(com.apkinves.toolbox.core.util.Compartido.recibir(txt))
+        assertEquals("+34 600 000 000", com.apkinves.toolbox.core.util.Compartido.texto)
+        assertFalse("no se procesa dos veces", com.apkinves.toolbox.core.util.Compartido.recibir(txt))
+        com.apkinves.toolbox.core.util.Compartido.texto = null
+        assertFalse(com.apkinves.toolbox.core.util.Compartido.recibir(android.content.Intent(android.content.Intent.ACTION_MAIN)))
+    }
+
+    @Test fun incorporaArchivoCompartido() {
+        val repo = EvidenceRepository(ctx)
+        val f = File(ctx.cacheDir, "captura.png").apply { writeBytes(png(Color.BLUE, "x")) }
+        val a = repo.incorporarArchivo(repo.nueva(), android.net.Uri.fromFile(f), EvidenceRepository.ORIGEN_COMPARTIDO)
+        val e = a.evidencias.single()
+        assertEquals(f.inputStream().use { EvidenceRepository.sha256De(it) }, e.sha256)
+        assertEquals(EvidenceRepository.ORIGEN_COMPARTIDO, e.origen)
+    }
+
+    @Test fun capturaRecibirCompartidos() {
+        val repo = EvidenceRepository(ctx)
+        actaDePrueba(repo)
+        com.apkinves.toolbox.core.util.Compartido.archivos += listOf(android.net.Uri.parse("content://galeria/1"), android.net.Uri.parse("content://galeria/2"))
+        try {
+            compose.setContent {
+                ToolboxThemeFijo(false) {
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { EvidenceScreen() }
+                }
+            }
+            compose.mainClock.advanceTimeBy(800)
+            compose.waitForIdle()
+            val vista = compose.activity.window.decorView
+            val bmp = Bitmap.createBitmap(vista.width, vista.height, Bitmap.Config.ARGB_8888)
+            vista.draw(Canvas(bmp))
+            File("build/capturas").mkdirs()
+            File("build/capturas/evidencias_compartidos.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        } finally {
+            com.apkinves.toolbox.core.util.Compartido.descartarArchivos()
+        }
+    }
+
     @Test fun capturaFicha() {
         val repo = EvidenceRepository(ctx)
         val a = actaDePrueba(repo)
