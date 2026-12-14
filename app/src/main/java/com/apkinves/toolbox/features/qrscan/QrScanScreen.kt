@@ -34,9 +34,7 @@ fun QrScanScreen() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            "Usa el escáner gestionado de Google Play Services: la cámara la " +
-                "abre su propia pantalla, no la nuestra, así que esta app no " +
-                "necesita declarar permiso de cámara.",
+            "Usa el escáner de Google Play Services, así que INDAGA no necesita permiso de cámara.",
             style = MaterialTheme.typography.bodySmall,
         )
         Button(
@@ -54,7 +52,7 @@ fun QrScanScreen() {
             modifier = Modifier.fillMaxWidth(),
         ) { Text("Escanear") }
 
-        if (error.isNotBlank()) Text("Error: $error", color = MaterialTheme.colorScheme.error)
+        if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
 
         if (content.isNotBlank()) {
             ResultBlock(content)

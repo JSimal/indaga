@@ -3,6 +3,8 @@ package com.apkinves.toolbox.features.directory
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import com.apkinves.toolbox.ui.theme.Radar
 import androidx.compose.ui.draw.rotate
 import androidx.compose.foundation.layout.size
@@ -131,7 +133,9 @@ private fun EntryCard(entrada: DirectoryEntry, expandida: Boolean, onClick: () -
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     Card(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
+        modifier = Modifier.fillMaxWidth()
+            .clickable(onClickLabel = if (expandida) "plegar la ficha" else "ver la ficha", role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .semantics { stateDescription = if (expandida) "Ficha abierta" else "Ficha cerrada" },
         colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         border = androidx.compose.foundation.BorderStroke(1.dp, if (expandida) Radar.senal.copy(alpha = 0.5f) else Radar.linea),
     ) {
@@ -143,7 +147,7 @@ private fun EntryCard(entrada: DirectoryEntry, expandida: Boolean, onClick: () -
                 }
                 androidx.compose.material3.Icon(
                     androidx.compose.ui.res.painterResource(com.apkinves.toolbox.R.drawable.ic_chevron),
-                    contentDescription = if (expandida) "Plegar ficha" else "Ver ficha",
+                    contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.rotate(if (expandida) 180f else 0f),
                 )
@@ -225,7 +229,7 @@ private fun PreservationRequestPanel(entrada: DirectoryEntry, onVolver: () -> Un
         modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        TextButton(onClick = onVolver) { Text("← Volver al directorio") }
+        TextButton(onClick = onVolver) { Text("Volver al directorio") }
         Text("Petición de conservación", style = MaterialTheme.typography.headlineSmall)
         Text(entrada.nombre, style = MaterialTheme.typography.titleSmall)
         if (entrada.conservacion.isNotBlank()) {

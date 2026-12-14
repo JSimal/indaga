@@ -99,10 +99,7 @@ fun NameGeneratorScreen() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            "Sugiere una palabra por temática (o de cualquiera) y tradúcela a un idioma poco habitual: el " +
-                "resultado suele ser un nombre corto, legible y llamativo. Se filtran los resultados con " +
-                "alfabeto no latino (cirílico, chino...), así que siempre sale en letras normales + ñ. " +
-                "Sirve para alias, proyectos, personajes o cualquier nombre en clave que necesites.",
+            "Sugiere una palabra por temática y la traduce a un idioma poco habitual. Sale un nombre corto y llamativo, siempre en letras latinas, para alias o nombres en clave.",
             style = MaterialTheme.typography.bodySmall,
         )
 

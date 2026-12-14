@@ -38,10 +38,7 @@ fun SettingsScreen() {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Proxy SOCKS5 / Tor", style = MaterialTheme.typography.titleSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
                 Text(
-                    "Enruta las consultas de red de la app (WHOIS/RDAP, DNS, puertos, WHOIS...) a través de un proxy SOCKS5, " +
-                        "en vez de salir con la IP real del dispositivo. Pensado para usarse con Orbot " +
-                        "(Tor para Android), que expone SOCKS5 en 127.0.0.1:9050 por defecto — instálalo y arráncalo aparte, " +
-                        "esto no incluye Tor en sí, solo enruta hacia él.",
+                    "Envía las consultas de la app (WHOIS, DNS, puertos…) por un proxy SOCKS5 en lugar de salir con la IP del móvil. Pensado para Orbot (Tor), que escucha en 127.0.0.1:9050. Orbot se instala y se arranca aparte.",
                     style = MaterialTheme.typography.bodySmall,
                 )
                 Row(

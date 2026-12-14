@@ -59,9 +59,7 @@ fun TracerouteScreen() {
         },
     ) {
         Text(
-            "Nota: un traceroute real (hop a hop) requiere leer paquetes ICMP de " +
-                "routers intermedios, algo que Android no permite sin root. Esta " +
-                "herramienta comprueba si el destino final es alcanzable y con qué latencia.",
+            "Comprueba si el destino responde y con qué latencia. El recorrido salto a salto (traceroute) no es posible en Android sin root.",
             modifier = Modifier.padding(vertical = 4.dp),
         )
         ResultBlock(result)

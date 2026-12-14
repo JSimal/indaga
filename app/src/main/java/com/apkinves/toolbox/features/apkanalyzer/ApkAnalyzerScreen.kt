@@ -59,9 +59,7 @@ fun ApkAnalyzerScreen() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            "Analiza un archivo .apk que elijas (paquete, versión, permisos, " +
-                "firmantes). No accede a tus apps instaladas, solo al fichero " +
-                "que selecciones.",
+            "Muestra paquete, versión, permisos y firmantes del archivo .apk que elijas. No toca las apps instaladas.",
             style = MaterialTheme.typography.bodySmall,
         )
         Button(onClick = { launcher.launch(arrayOf("application/vnd.android.package-archive")) }, modifier = Modifier.fillMaxWidth()) {

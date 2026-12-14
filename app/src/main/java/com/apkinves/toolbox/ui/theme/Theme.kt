@@ -77,9 +77,9 @@ private val RadarOscuro = RadarColors(
 )
 
 private val RadarClaro = RadarColors(
-    senal = Color(0xFF07769E),
-    ok = Color(0xFF1C7A4C),
-    aviso = Color(0xFF9A5C00),
+    senal = Color(0xFF066C91), // ≥4.5:1 también sobre superficies altas (WCAG 1.4.3)
+    ok = Color(0xFF186E44),
+    aviso = Color(0xFF8A5200),
     peligro = Color(0xFFC0322F),
     tintaSuave = Color(0xFF4A627A),
     linea = Color(0xFFC6D4E2),
@@ -141,7 +141,9 @@ private val DarkColors = darkColorScheme(
     onError = Color(0xFF3B0B0B),
     errorContainer = Color(0xFF4A1A1C),
     onErrorContainer = Color(0xFFFFDAD7),
-    outline = RadarOscuro.linea,
+    // Borde de campos y controles: ≥3:1 con el fondo (WCAG 1.4.11). Las líneas
+    // decorativas (separadores, tarjetas) siguen usando Radar.linea / outlineVariant.
+    outline = Color(0xFF5A7896),
     outlineVariant = Color(0xFF1C3249),
 )
 
@@ -170,7 +172,7 @@ private val LightColors = lightColorScheme(
     onError = Color.White,
     errorContainer = Color(0xFFFCE3E1),
     onErrorContainer = Color(0xFF5C0F0D),
-    outline = RadarClaro.linea,
+    outline = Color(0xFF6F8499),
     outlineVariant = Color(0xFFDCE5EE),
 )
 

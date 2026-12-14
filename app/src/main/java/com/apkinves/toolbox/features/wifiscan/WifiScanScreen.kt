@@ -55,10 +55,7 @@ fun WifiScanScreen() {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        "Por qué se pide ubicación: es un requisito del propio " +
-                            "Android para listar redes WiFi cercanas (los nombres de " +
-                            "red pueden usarse para inferir dónde estás). Esta app no " +
-                            "usa tu ubicación para nada más ni la envía a ningún sitio.",
+                        "Android exige el permiso de ubicación para listar redes WiFi cercanas. INDAGA no usa tu ubicación para nada más ni la envía.",
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Button(onClick = { permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION) }) {

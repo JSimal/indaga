@@ -60,8 +60,7 @@ fun ServiceHealthScreen() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            "Comprueba si las APIs externas gratuitas que usa la app están respondiendo ahora mismo. " +
-                "Un servicio caído explica por qué una consulta concreta puede fallar sin que sea un fallo de Indaga.",
+            "Comprueba si responden ahora los servicios gratuitos que usa INDAGA. Si uno está caído, fallarán las consultas que dependen de él.",
             style = MaterialTheme.typography.bodySmall,
         )
         Button(onClick = { runCheck() }, enabled = !loading, modifier = Modifier.fillMaxWidth()) {

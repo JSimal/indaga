@@ -185,7 +185,7 @@ private fun RecibirCompartidos(
             Text("O a una que ya tienes", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
             actas.forEach { a ->
                 Card(
-                    modifier = Modifier.fillMaxWidth().clickable(enabled = !copiando) { anadirA { repo.leer(a.id) ?: a } },
+                    modifier = Modifier.fillMaxWidth().clickable(enabled = !copiando, onClickLabel = "añadir aquí", role = androidx.compose.ui.semantics.Role.Button) { anadirA { repo.leer(a.id) ?: a } },
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 ) {
@@ -227,7 +227,7 @@ private fun ListaActas(actas: List<Acta>, onNueva: () -> Unit, onAbrir: (Acta) -
             Text("Actas en este móvil", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
             actas.forEach { a ->
                 Card(
-                    modifier = Modifier.fillMaxWidth().clickable { onAbrir(a) },
+                    modifier = Modifier.fillMaxWidth().clickable(onClickLabel = "abrir", role = androidx.compose.ui.semantics.Role.Button) { onAbrir(a) },
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 ) {
@@ -430,9 +430,9 @@ private fun FichaActa(inicial: Acta, repo: EvidenceRepository, onCerrar: () -> U
             title = { Text("¿Borrar el acta?") },
             text = { Text("Se borran del móvil el acta y las ${acta.evidencias.size} copias que guarda INDAGA. No se puede deshacer. Los archivos originales de tu galería no se tocan.") },
             confirmButton = {
-                TextButton(onClick = { confirmarBorrar = false; repo.borrar(acta); onCerrar() }) { Text("Borrar", color = Radar.peligro) }
+                TextButton(onClick = { confirmarBorrar = false; repo.borrar(acta); onCerrar() }) { Text("Borrar el acta", color = Radar.peligro) }
             },
-            dismissButton = { TextButton(onClick = { confirmarBorrar = false }) { Text("Cancelar") } },
+            dismissButton = { TextButton(onClick = { confirmarBorrar = false }) { Text("Mantener el acta") } },
         )
     }
     quitarEvidencia?.let { e ->
@@ -445,9 +445,9 @@ private fun FichaActa(inicial: Acta, repo: EvidenceRepository, onCerrar: () -> U
                     acta = repo.quitar(repo.leer(acta.id) ?: acta, e)
                     paquete = null
                     quitarEvidencia = null
-                }) { Text("Quitar", color = Radar.peligro) }
+                }) { Text("Quitar archivo", color = Radar.peligro) }
             },
-            dismissButton = { TextButton(onClick = { quitarEvidencia = null }) { Text("Cancelar") } },
+            dismissButton = { TextButton(onClick = { quitarEvidencia = null }) { Text("Mantenerlo") } },
         )
     }
 }

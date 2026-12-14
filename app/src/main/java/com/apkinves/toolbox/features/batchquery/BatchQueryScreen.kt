@@ -48,9 +48,7 @@ fun BatchQueryScreen() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            "Pega varios dominios o IPs, uno por línea. Se consultan uno a " +
-                "uno (no en paralelo entre sí, para no saturar la red) y puedes " +
-                "compartir un informe combinado al final.",
+            "Pega varios dominios o IPs, uno por línea. Se consultan de uno en uno y al final puedes compartir un informe conjunto.",
             style = MaterialTheme.typography.bodySmall,
         )
         OpsecWarning()

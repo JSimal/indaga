@@ -42,11 +42,7 @@ fun UsernameCheckScreen() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            "Comprueba si un username existe en varias plataformas. Solo se " +
-                "incluyen sitios donde se puede comprobar de forma fiable por " +
-                "código HTTP — muchas redes (Instagram, X, TikTok...) son apps de " +
-                "una sola página que siempre responden igual, así que se han " +
-                "dejado fuera para no dar falsos resultados.",
+            "Comprueba si un nombre de usuario existe en varias plataformas. Instagram, X o TikTok no están porque no se pueden comprobar sin dar falsos resultados.",
             style = MaterialTheme.typography.bodySmall,
         )
         OutlinedTextField(

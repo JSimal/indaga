@@ -35,9 +35,7 @@ fun LocalNetScreen() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            "Comprueba qué IPs responden en tu subred local (barrido de " +
-                "conectividad, no necesita permisos especiales). Puede tardar " +
-                "unos segundos.",
+            "Comprueba qué dispositivos responden en tu red WiFi. Tarda unos segundos.",
             style = MaterialTheme.typography.bodySmall,
         )
         Button(

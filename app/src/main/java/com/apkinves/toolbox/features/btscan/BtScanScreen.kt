@@ -62,10 +62,7 @@ fun BtScanScreen() {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        "Por qué se pide este permiso: es necesario para buscar " +
-                            "dispositivos Bluetooth cercanos. Esta app lo declara como " +
-                            "'nunca para ubicación' donde el sistema lo permite, y no " +
-                            "usa los resultados para geolocalizarte.",
+                        "Android exige este permiso para buscar dispositivos Bluetooth cercanos. INDAGA no lo usa para saber dónde estás.",
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Button(onClick = { permissionLauncher.launch(permission) }) {
@@ -94,7 +91,7 @@ fun BtScanScreen() {
         }
 
         if (loading) CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-        if (error.isNotBlank()) Text("Error: $error", color = MaterialTheme.colorScheme.error)
+        if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
 
         devices.forEach { device ->
             Card(modifier = Modifier.fillMaxWidth()) {

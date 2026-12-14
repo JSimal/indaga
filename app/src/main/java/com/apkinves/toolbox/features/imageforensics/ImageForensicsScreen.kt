@@ -71,7 +71,7 @@ fun ImageForensicsScreen() {
             Text(if (loading) "Analizando..." else "Elegir imagen")
         }
         if (loading) CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-        heatmap?.let { Image(bitmap = it, contentDescription = null, modifier = Modifier.fillMaxWidth()) }
+        heatmap?.let { Image(bitmap = it, contentDescription = "Mapa de diferencias (ELA) de la imagen analizada", modifier = Modifier.fillMaxWidth()) }
         ResultBlock(result)
     }
 }

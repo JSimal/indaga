@@ -89,9 +89,9 @@ fun CveScreen() {
         ) { Text(if (loading) "Buscando..." else "Buscar CVEs") }
 
         if (loading) CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-        if (error.isNotBlank()) Text("Error: $error", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+        if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
         if (!loading && error.isBlank() && results.isEmpty() && keyword.isNotBlank()) {
-            Text("Sin resultados (esto no garantiza que no existan CVEs, prueba con otra palabra clave).", style = MaterialTheme.typography.bodySmall)
+            Text("Ningún CVE coincide. Prueba con otro producto o versión: no encontrarlo no garantiza que no exista.", style = MaterialTheme.typography.bodySmall)
         }
 
         results.forEach { cve ->

@@ -65,10 +65,7 @@ fun WatchlistScreen() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            "Añade una web (para detectar cambios de contenido) o un dominio " +
-                "(para detectar subdominios nuevos vía Certificate Transparency). " +
-                "Se revisa automáticamente cada ~6 horas y avisa con una " +
-                "notificación si algo cambia.",
+            "Vigila una web (cambios de contenido) o un dominio (subdominios nuevos). Se revisa sola cada 6 horas aproximadamente y te avisa con una notificación si algo cambia.",
             style = MaterialTheme.typography.bodySmall,
         )
 
@@ -76,9 +73,7 @@ fun WatchlistScreen() {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        "Sin permiso de notificaciones no podrás recibir avisos de " +
-                            "cambios; la vigilancia seguirá funcionando pero tendrás que " +
-                            "venir a revisar esta pantalla manualmente.",
+                        "Sin permiso de notificaciones la vigilancia sigue funcionando, pero tendrás que entrar aquí para ver los cambios.",
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Button(onClick = { permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) }) {

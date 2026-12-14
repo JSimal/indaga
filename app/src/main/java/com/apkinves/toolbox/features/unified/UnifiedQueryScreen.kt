@@ -48,9 +48,7 @@ fun UnifiedQueryScreen(navController: NavHostController? = null) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            "Introduce una IP o un dominio: registrador, fechas, DNS, hosting, " +
-                "VPN/proxy, puertos comunes, dominios parecidos, enlaces de " +
-                "fraude/scam y de búsqueda avanzada... todo en una sola consulta.",
+            "Escribe una IP o un dominio y obtén de una vez registrador, fechas, DNS, hosting, VPN/proxy, puertos, dominios parecidos y enlaces de búsqueda.",
             style = MaterialTheme.typography.bodySmall,
         )
         com.apkinves.toolbox.ui.common.OpsecWarning()

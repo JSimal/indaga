@@ -33,7 +33,7 @@ fun NfcScreen() {
         )
 
         if (tag == null) {
-            Text("Esperando un tag NFC...", style = MaterialTheme.typography.bodyMedium)
+            Text("Esperando una tarjeta o etiqueta NFC…", style = MaterialTheme.typography.bodyMedium)
         } else {
             val t = tag!!
             ResultBlock(

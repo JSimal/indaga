@@ -43,6 +43,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -316,10 +320,20 @@ private fun TarjetaDeteccion(d: Deteccion, onAccion: (IdentifierDetector.Accion)
             )
             if (d.datos.isNotEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 2.dp)) {
+                    // Con letra grande (Ajustes › Tamaño de fuente) la columna fija partiría
+                    // las etiquetas a media palabra: se apilan etiqueta y valor.
+                    val apilar = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f
                     d.datos.forEach { (k, v) ->
-                        Row {
-                            Text(k, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(132.dp))
-                            Text(v, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                        if (apilar) {
+                            Column {
+                                Text(k, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(v, style = MaterialTheme.typography.bodySmall)
+                            }
+                        } else {
+                            Row {
+                                Text(k, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(132.dp))
+                                Text(v, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                            }
                         }
                     }
                 }
@@ -354,7 +368,8 @@ private fun RotuloSeccion(texto: String) {
         texto,
         style = MaterialTheme.typography.titleMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 8.dp),
+        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 8.dp)
+            .semantics { heading() },
     )
 }
 
@@ -364,7 +379,10 @@ private fun CabeceraCategoria(titulo: String, subtitulo: String, total: Int, abi
         HorizontalDivider(color = Radar.linea, modifier = Modifier.padding(horizontal = 16.dp))
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 14.dp),
+            modifier = Modifier.fillMaxWidth()
+                .clickable(onClickLabel = if (abierta) "plegar" else "desplegar", role = Role.Button, onClick = onClick)
+                .semantics { heading(); stateDescription = if (abierta) "Desplegada" else "Plegada" }
+                .padding(horizontal = 20.dp, vertical = 14.dp),
         ) {
             Column(Modifier.weight(1f)) {
                 Text(titulo, style = MaterialTheme.typography.titleMedium)
@@ -372,7 +390,7 @@ private fun CabeceraCategoria(titulo: String, subtitulo: String, total: Int, abi
             }
             Icon(
                 painterResource(R.drawable.ic_chevron),
-                contentDescription = if (abierta) "Plegar $titulo" else "Desplegar $titulo",
+                contentDescription = null, // el estado ya lo anuncia la fila
                 tint = if (abierta) Radar.senal else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.rotate(if (abierta) 180f else 0f),
             )
@@ -386,7 +404,7 @@ private fun FilaHerramienta(tool: ToolEntry, favorita: Boolean, onToolClick: (St
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onToolClick(tool.route) }
+            .clickable(onClickLabel = "abrir", role = Role.Button) { onToolClick(tool.route) }
             .padding(start = 20.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
     ) {
         Column(Modifier.weight(1f)) {
