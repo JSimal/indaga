@@ -19,9 +19,9 @@ private data class FrankfurterResponse(val rates: Map<String, Double> = emptyMap
 
 /**
  * Conversión EUR -> USD (Frankfurter, tipos del BCE, gratis y sin key) y
- * EUR -> USDT/USDC (CoinGecko, gratis y sin key). Si se pide una fecha
- * pasada, USD tiene histórico completo; USDT/USDC en el plan gratuito de
- * CoinGecko solo tienen histórico de los últimos 365 días.
+ * EUR -> USDT/USDC/BTC/ETH. Cripto: CoinGecko (sin key) para hoy y el último
+ * año; para fechas más antiguas, cierre diario de Yahoo Finance (no oficial,
+ * sin key). Sirve para cuantificar en cripto un perjuicio de una fecha dada.
  */
 object CurrencyClient {
 
@@ -30,6 +30,8 @@ object CurrencyClient {
         val usd: Double?,
         val usdt: Double?,
         val usdc: Double?,
+        val btc: Double? = null,
+        val eth: Double? = null,
         val dateUsed: String,
         val note: String?,
     )
@@ -42,27 +44,35 @@ object CurrencyClient {
         val moreThanAYearAgo = date != null && date.isBefore(LocalDate.now().minusDays(365))
 
         val usdJob = async { fetchUsdRate(date) }
-        val usdtJob = async { if (moreThanAYearAgo) null else fetchCoinPrice("tether", date) }
-        val usdcJob = async { if (moreThanAYearAgo) null else fetchCoinPrice("usd-coin", date) }
+        suspend fun precio(coinGecko: String, yahoo: String): Double? =
+            (if (moreThanAYearAgo) null else fetchCoinPrice(coinGecko, date)) ?: fetchYahooClose(yahoo, date)
+        val usdtJob = async { precio("tether", "USDT-EUR") }
+        val usdcJob = async { precio("usd-coin", "USDC-EUR") }
+        val btcJob = async { precio("bitcoin", "BTC-EUR") }
+        val ethJob = async { precio("ethereum", "ETH-EUR") }
 
         val usdRate = usdJob.await()
         val usdtRate = usdtJob.await()
         val usdcRate = usdcJob.await()
+        val btcRate = btcJob.await()
+        val ethRate = ethJob.await()
 
         ConversionResult(
             amountEur = amountEur,
             usd = usdRate?.let { amountEur * it },
             usdt = usdtRate?.let { amountEur / it },
             usdc = usdcRate?.let { amountEur / it },
+            btc = btcRate?.let { amountEur / it },
+            eth = ethRate?.let { amountEur / it },
             dateUsed = date?.format(dateFormatter) ?: LocalDate.now().format(dateFormatter),
-            note = if (moreThanAYearAgo) "USDT/USDC no disponibles: CoinGecko (gratis) solo da histórico de los últimos 365 días." else null,
+            note = if (moreThanAYearAgo) "Más de un año atrás: las cripto usan el cierre diario de Yahoo Finance (aproximado)." else null,
         )
     }
 
     private suspend fun fetchUsdRate(date: LocalDate?): Double? = withContext(Dispatchers.IO) {
         runCatching {
             val path = date?.format(dateFormatter) ?: "latest"
-            val conn = NetClient.openConnection("https://api.frankfurter.app/$path?from=EUR&to=USD")
+            val conn = NetClient.openConnection("https://api.frankfurter.dev/v1/$path?from=EUR&to=USD")
             conn.connectTimeout = 8000
             conn.readTimeout = 8000
             conn.instanceFollowRedirects = true
@@ -72,6 +82,37 @@ object CurrencyClient {
                 conn.disconnect()
             }
             json.decodeFromString(FrankfurterResponse.serializer(), body).rates["USD"]
+        }.getOrNull()
+    }
+
+    /** Cierre diario en EUR de un par de Yahoo Finance (hoy si date == null). */
+    private suspend fun fetchYahooClose(symbol: String, date: LocalDate?): Double? = withContext(Dispatchers.IO) {
+        runCatching {
+            val url = if (date == null) {
+                "https://query1.finance.yahoo.com/v8/finance/chart/$symbol?range=1d&interval=1d"
+            } else {
+                val desde = date.atStartOfDay(java.time.ZoneOffset.UTC).toEpochSecond()
+                "https://query1.finance.yahoo.com/v8/finance/chart/$symbol?period1=$desde&period2=${desde + 86400}&interval=1d"
+            }
+            val conn = NetClient.openConnection(url)
+            conn.connectTimeout = 10000
+            conn.readTimeout = 10000
+            conn.setRequestProperty("User-Agent", "Mozilla/5.0")
+            val body = try {
+                if (conn.responseCode !in 200..299) return@withContext null
+                conn.inputStream.bufferedReader().readText()
+            } finally {
+                conn.disconnect()
+            }
+            val r = Json.parseToJsonElement(body).jsonObject["chart"]?.jsonObject?.get("result")
+                ?.let { it as? kotlinx.serialization.json.JsonArray }?.firstOrNull()?.jsonObject ?: return@withContext null
+            if (date == null) {
+                r["meta"]?.jsonObject?.get("regularMarketPrice")?.jsonPrimitive?.content?.toDoubleOrNull()
+            } else {
+                (r["indicators"]?.jsonObject?.get("quote") as? kotlinx.serialization.json.JsonArray)?.firstOrNull()?.jsonObject
+                    ?.get("close")?.let { it as? kotlinx.serialization.json.JsonArray }
+                    ?.firstNotNullOfOrNull { it.jsonPrimitive.content.toDoubleOrNull() }
+            }
         }.getOrNull()
     }
 

@@ -10,6 +10,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.apkinves.toolbox.core.util.NavPrefill
 import com.apkinves.toolbox.features.cidr.CidrScreen
+import com.apkinves.toolbox.features.time.TimeScreen
+import com.apkinves.toolbox.features.wallet.WalletScreen
+import com.apkinves.toolbox.ui.common.Pestanas
+import com.apkinves.toolbox.features.httpcodes.HttpCodesScreen
+import com.apkinves.toolbox.features.qcodes.QCodesScreen
 import com.apkinves.toolbox.features.encoder.EncoderScreen
 import com.apkinves.toolbox.features.geoutils.GeoUtilsScreen
 import com.apkinves.toolbox.features.iban.ValidatorsScreen
@@ -59,5 +64,8 @@ class CapturasPantallasTest {
     @Test fun geo() = capturar("p_geo") { GeoUtilsScreen() }
     @Test fun usuario() = capturar("p_usuario") { UsernameCheckScreen() }
     @Test fun cidr() = capturar("p_cidr") { CidrScreen() }
+    @Test fun hora() { capturar("p_hora", oscuro = false) { TimeScreen() } }
+    @Test fun wallet() { NavPrefill.dejar("wallet", "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE"); capturar("p_wallet") { WalletScreen() } }
+    @Test fun referencias() = capturar("p_referencias") { Pestanas(listOf("Códigos HTTP" to { HttpCodesScreen() }, "Código Q" to { QCodesScreen() })) }
     @Test fun vigilancia() = capturar("p_vigilancia") { WatchlistScreen() }
 }

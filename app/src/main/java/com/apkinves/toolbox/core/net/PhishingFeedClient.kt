@@ -17,7 +17,7 @@ import java.net.URL
  */
 object PhishingFeedClient {
 
-    private const val FEED_URL = "https://openphish.com/feed.txt"
+    private const val FEED_URL = "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt"
     private val cache = TtlCache<String, String>(2 * 60 * 1000L)
 
     suspend fun checkDomain(domain: String): Result<Boolean> = runCatching {

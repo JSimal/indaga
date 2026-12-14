@@ -21,12 +21,18 @@ repositorio y se actualiza sola desde la propia app.
 - **Captura de evidencias:** fotos o archivos con su SHA-256 y hora de
   incorporación, y un acta en PDF + paquete ZIP con los originales y el
   manifiesto de hashes.
-- ~48 herramientas más por categorías: Info Dominios (WHOIS, DNS, hosting,
+- **Hora y zona horaria** (Unix/UTC/Península/Canarias, avisa de las horas
+  que no existen o se repiten con el cambio de hora) y **Consulta de wallet**
+  (BTC, Ethereum, TRON y TON con saldo USDT, vía exploradores públicos sin
+  clave).
+- ~35 herramientas más por categorías: Info Dominios (WHOIS, DNS, hosting,
   puertos, SSL, subdominios, listas negras…), consulta por lotes, historial
   cifrado del caso con exportación PDF/JSON/CSV, vigilancia de webs y
-  dominios (WorkManager), validadores, BIN, divisas/cripto, metadatos EXIF/
-  PDF/audio/vídeo, ELA, hashes, codificadores, WiFi/Bluetooth/NFC/red local,
-  etc. El catálogo completo está en `ui/Navigation.kt` (`TOOLS`).
+  dominios (WorkManager), validadores, BIN, divisas/cripto a fecha,
+  metadatos EXIF/PDF/audio/vídeo, ELA, hashes, WiFi/Bluetooth/NFC/red local,
+  etc. Las pequeñas de consulta (códigos HTTP, código Q, Morse, bandas,
+  alcance WiFi) van juntas en «Referencias». El catálogo completo está en
+  `ui/Navigation.kt` (`TOOLS`).
 
 Decisiones que se mantienen: sin APIs con clave ni cuentas; permisos
 sensibles (ubicación, Bluetooth, notificaciones) solo al entrar en la

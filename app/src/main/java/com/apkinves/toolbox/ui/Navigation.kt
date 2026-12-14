@@ -55,7 +55,6 @@ import com.apkinves.toolbox.features.imageforensics.ImageForensicsScreen
 import com.apkinves.toolbox.features.localnet.LocalNetScreen
 import com.apkinves.toolbox.features.mediameta.MediaMetaScreen
 import com.apkinves.toolbox.features.morse.MorseScreen
-import com.apkinves.toolbox.features.namegen.NameGeneratorScreen
 import com.apkinves.toolbox.features.nettools.NetToolsScreen
 import com.apkinves.toolbox.features.nfc.NfcScreen
 import com.apkinves.toolbox.features.password.PasswordScreen
@@ -68,7 +67,6 @@ import com.apkinves.toolbox.features.reverseimg.ReverseImageScreen
 import com.apkinves.toolbox.features.rss.RssScreen
 import com.apkinves.toolbox.features.servicehealth.ServiceHealthScreen
 import com.apkinves.toolbox.features.settings.SettingsScreen
-import com.apkinves.toolbox.features.stego.StegoScreen
 import com.apkinves.toolbox.features.textdiff.TextDiffScreen
 import com.apkinves.toolbox.features.textextractor.TextExtractorScreen
 import com.apkinves.toolbox.features.traceroute.TracerouteScreen
@@ -85,6 +83,8 @@ object Routes {
     const val UNIFIED = "unified"
     const val DIRECTORY = "directory"
     const val EVIDENCE = "evidence"
+    const val TIME = "time"
+    const val WALLET = "wallet"
     const val BATCH_QUERY = "batch_query"
     const val TRACEROUTE = "traceroute"
     const val CIDR = "cidr"
@@ -115,7 +115,6 @@ object Routes {
     const val FREQ_BANDS = "freq_bands"
     const val WIFI_RANGE = "wifi_range"
     const val REVERSE_IMG = "reverse_img"
-    const val STEGO = "stego"
     const val NET_TOOLS = "net_tools"
     const val PRIVACY_CHECK = "privacy_check"
     const val WATCHLIST = "watchlist"
@@ -124,7 +123,6 @@ object Routes {
     const val USERNAME_CHECK = "username_check"
     const val CURRENCY = "currency"
     const val QCODES = "qcodes"
-    const val NAME_GENERATOR = "name_generator"
     const val URL_EXPANDER = "url_expander"
     const val TEXT_EXTRACTOR = "text_extractor"
     const val MORSE = "morse"
@@ -170,18 +168,17 @@ val TOOLS = listOf(
     ToolEntry(Routes.UNIFIED, "Info Dominios Web", "WHOIS, DNS, hosting, puertos, SSL, subdominios, tecnologías, email, listas negras, dominios parecidos, fraude/scam, dorks y más", CAT_GENERAL),
     ToolEntry(Routes.DIRECTORY, "¿A quién requerir?", "Canal, plazos de conservación y requisitos de plataformas, exchanges, operadoras y bancos + petición de conservación lista para enviar", CAT_GENERAL),
     ToolEntry(Routes.EVIDENCE, "Captura de evidencias", "Fotos, capturas y archivos con su huella SHA-256 y hora, acta en PDF y paquete ZIP para adjuntar a las diligencias", CAT_GENERAL),
+    ToolEntry(Routes.TIME, "Hora y zona horaria", "Unix, UTC, Península y Canarias con el cambio de hora bien aplicado, y tiempo entre dos horas", CAT_GENERAL),
     ToolEntry(Routes.HISTORY, "Historial / Caso", "Consultas guardadas, exportación PDF/JSON/CSV con hash de custodia", CAT_GENERAL),
     ToolEntry(Routes.CASE_GRAPH, "Correlación de casos", "IPs y dominios que se repiten entre distintas consultas guardadas", CAT_GENERAL),
     ToolEntry(Routes.WATCHLIST, "Vigilancia", "Avisos si cambia una web o aparecen subdominios nuevos", CAT_GENERAL),
     ToolEntry(Routes.BATCH_QUERY, "Consulta por lotes", "Varios dominios/IPs a la vez, informe combinado", CAT_GENERAL),
 
-    ToolEntry(Routes.RSS, "Lector RSS/Atom", "Feeds de un sitio", CAT_WEB),
     ToolEntry(Routes.EMAIL_VERIFY, "Verificador de email", "Sintaxis, MX, permutador de direcciones y analizador de cabeceras", CAT_WEB),
     ToolEntry(Routes.URL_EXPANDER, "Expansor de enlaces", "Sigue redirecciones de bit.ly/tinyurl/etc. sin abrirlos", CAT_WEB),
 
-    ToolEntry(Routes.TRACEROUTE, "Conectividad y latencia", "¿Está el destino alcanzable? ¿Con qué latencia?", CAT_RED),
     ToolEntry(Routes.CIDR, "Calculadora CIDR", "Rango, máscara, hosts usables", CAT_RED),
-    ToolEntry(Routes.NET_TOOLS, "Ping / Conexión TCP", "Ping y conexión TCP en crudo", CAT_RED),
+    ToolEntry(Routes.NET_TOOLS, "Ping y puertos", "¿Responde el destino y con qué latencia? Ping y conexión TCP en crudo", CAT_RED),
     ToolEntry(Routes.PRIVACY_CHECK, "Qué expone tu conexión", "IP pública, ISP, DNS en uso", CAT_RED),
 
     ToolEntry(Routes.PHONE_PREFIX, "Prefijo telefónico", "País por prefijo internacional", CAT_IDENTIDAD),
@@ -190,17 +187,16 @@ val TOOLS = listOf(
 
     ToolEntry(Routes.VALIDATORS, "Validadores", "Tarjeta (Luhn+BIN), IBAN (+lista de países), NIF/NIE/CIF", CAT_FINANZAS),
     ToolEntry(Routes.ATM_FINDER, "Cajeros cercanos", "Mapa explorable + proximidad (OpenStreetMap)", CAT_FINANZAS),
-    ToolEntry(Routes.CURRENCY, "Divisas y cripto", "EUR→USD/USDT/USDC (con fecha) + cotizaciones BTC, ETH, oro, Nasdaq 100 y ETFs", CAT_FINANZAS),
+    ToolEntry(Routes.WALLET, "Consulta de wallet", "Saldo, movimientos y fechas de una dirección BTC, Ethereum, TRON o TON (con USDT)", CAT_FINANZAS),
+    ToolEntry(Routes.CURRENCY, "Divisas y cripto", "Euros a USD, USDT, USDC, BTC y ETH en una fecha concreta, para cuantificar el perjuicio", CAT_FINANZAS),
 
-    ToolEntry(Routes.HASH, "Hashes", "MD5, SHA-1, SHA-256, SHA-512", CAT_SEGURIDAD),
+    ToolEntry(Routes.HASH, "Hashes", "MD5, SHA-1, SHA-256 y SHA-512 de un texto, o comparar dos archivos byte a byte", CAT_SEGURIDAD),
     ToolEntry(Routes.ENCODER, "Encoder/Decoder", "Base64, Hex, URL, JWT", CAT_SEGURIDAD),
     ToolEntry(Routes.PASSWORD, "Contraseñas", "Generador + medidor de fortaleza + filtraciones (HIBP)", CAT_SEGURIDAD),
     ToolEntry(Routes.QR_SCAN, "Escáner QR", "Lee códigos QR/barras y analiza el contenido", CAT_SEGURIDAD),
-    ToolEntry(Routes.STEGO, "Esteganografía (básico)", "Heurística sobre el bit menos significativo", CAT_SEGURIDAD),
     ToolEntry(Routes.CVE, "Vulnerabilidades (CVE)", "Busca por tecnología/versión en la NVD del NIST", CAT_SEGURIDAD),
 
     ToolEntry(Routes.FILE_TYPE, "Tipo de archivo real", "Detecta por cabecera binaria", CAT_ARCHIVOS),
-    ToolEntry(Routes.FILE_HASH, "Comparar archivos", "¿Son dos archivos idénticos?", CAT_ARCHIVOS),
     ToolEntry(Routes.EXIF, "Metadatos EXIF", "Cámara, fecha, ubicación GPS + dirección aproximada", CAT_ARCHIVOS),
     ToolEntry(Routes.PDF_META, "Metadatos PDF", "Autor, creador, fechas ocultas", CAT_ARCHIVOS),
     ToolEntry(Routes.MEDIA_META, "Metadatos audio/vídeo", "Título, artista, duración, resolución, GPS si lo incluye", CAT_ARCHIVOS),
@@ -213,17 +209,11 @@ val TOOLS = listOf(
     ToolEntry(Routes.APK_ANALYZER, "Analizador de APK", "Permisos y firma de un .apk elegido", CAT_HARDWARE),
 
     ToolEntry(Routes.GEO_UTILS, "Utilidades geográficas", "Decimal↔DMS, país por TLD, orto/ocaso y fase lunar, Plus Codes", CAT_UTILIDADES),
-    ToolEntry(Routes.HTTP_CODES, "Códigos HTTP", "Diccionario buscable", CAT_UTILIDADES),
-    ToolEntry(Routes.FREQ_BANDS, "Bandas de frecuencia", "Qué servicio usa cada banda", CAT_UTILIDADES),
-    ToolEntry(Routes.WIFI_RANGE, "Alcance WiFi", "Estimación teórica en espacio libre", CAT_UTILIDADES),
-    ToolEntry(Routes.QCODES, "Código Q (radioaficionado)", "Los códigos Q más usados en radiotelegrafía", CAT_UTILIDADES),
-    ToolEntry(Routes.MORSE, "Traductor Morse", "Texto ↔ Morse", CAT_UTILIDADES),
+    ToolEntry(Routes.HTTP_CODES, "Referencias", "Códigos HTTP, código Q, Morse, bandas de frecuencia y alcance WiFi", CAT_UTILIDADES),
     ToolEntry(Routes.VIN_DECODER, "Decodificador VIN", "Fabricante, país y año de un número de bastidor", CAT_UTILIDADES),
     ToolEntry(Routes.TEXT_EXTRACTOR, "Extractor de enlaces/emails/teléfonos", "Saca esos datos de un texto pegado", CAT_UTILIDADES),
     ToolEntry(Routes.TEXT_DIFF, "Comparador de textos", "Diferencias línea a línea entre dos versiones", CAT_UTILIDADES),
-    ToolEntry(Routes.NAME_GENERATOR, "Generador de nombres", "Palabra por temática traducida a idiomas poco habituales, + traductor libre", CAT_UTILIDADES),
-    ToolEntry(Routes.SERVICE_HEALTH, "Estado de servicios", "Comprueba si las APIs externas usadas por la app están respondiendo", CAT_UTILIDADES),
-    ToolEntry(Routes.SETTINGS, "Ajustes", "Proxy SOCKS5 / Tor para las consultas de red", CAT_UTILIDADES),
+    ToolEntry(Routes.SETTINGS, "Ajustes", "Proxy SOCKS5 / Tor y estado de los servicios externos que usa la app", CAT_UTILIDADES),
 )
 
 @Composable
@@ -347,17 +337,17 @@ private fun ToolboxNavigation() {
             composable(Routes.HOME) { HomeScreen(navController) }
             composable(Routes.UNIFIED) { UnifiedQueryScreen(navController) }
             composable(Routes.DIRECTORY) { DirectoryScreen() }
+            composable(Routes.WALLET) { com.apkinves.toolbox.features.wallet.WalletScreen() }
+            composable(Routes.TIME) { com.apkinves.toolbox.features.time.TimeScreen() }
             composable(Routes.EVIDENCE) { com.apkinves.toolbox.features.evidence.EvidenceScreen() }
             composable(Routes.BATCH_QUERY) { BatchQueryScreen() }
-            composable(Routes.SERVICE_HEALTH) { ServiceHealthScreen() }
-            composable(Routes.TRACEROUTE) { TracerouteScreen() }
             composable(Routes.CIDR) { CidrScreen() }
-            composable(Routes.HASH) { HashScreen() }
+            composable(Routes.HASH) { com.apkinves.toolbox.ui.common.Pestanas(listOf("Texto" to { HashScreen() }, "Comparar archivos" to { FileHashScreen() })) }
             composable(Routes.ENCODER) { EncoderScreen() }
             composable(Routes.PASSWORD) { PasswordScreen() }
             composable(Routes.HISTORY) { HistoryScreen() }
             composable(Routes.CASE_GRAPH) { CaseGraphScreen() }
-            composable(Routes.SETTINGS) { SettingsScreen() }
+            composable(Routes.SETTINGS) { com.apkinves.toolbox.ui.common.Pestanas(listOf("Proxy / Tor" to { SettingsScreen() }, "Estado de servicios" to { ServiceHealthScreen() })) }
 
             composable(Routes.CVE) { CveScreen() }
             composable(Routes.RSS) { RssScreen() }
@@ -370,7 +360,6 @@ private fun ToolboxNavigation() {
             composable(Routes.URL_EXPANDER) { UrlExpanderScreen() }
 
             composable(Routes.FILE_TYPE) { FileTypeScreen() }
-            composable(Routes.FILE_HASH) { FileHashScreen() }
             composable(Routes.EXIF) { ExifScreen() }
             composable(Routes.PDF_META) { PdfMetaScreen() }
             composable(Routes.MEDIA_META) { MediaMetaScreen() }
@@ -383,18 +372,14 @@ private fun ToolboxNavigation() {
             composable(Routes.APK_ANALYZER) { ApkAnalyzerScreen() }
 
             composable(Routes.GEO_UTILS) { GeoUtilsScreen() }
-            composable(Routes.HTTP_CODES) { HttpCodesScreen() }
-            composable(Routes.FREQ_BANDS) { FreqBandsScreen() }
-            composable(Routes.WIFI_RANGE) { WifiRangeScreen() }
+            composable(Routes.HTTP_CODES) {
+                com.apkinves.toolbox.ui.common.Pestanas(listOf("Códigos HTTP" to { HttpCodesScreen() }, "Código Q" to { QCodesScreen() }, "Morse" to { MorseScreen() }, "Bandas" to { FreqBandsScreen() }, "Alcance WiFi" to { WifiRangeScreen() }))
+            }
             composable(Routes.REVERSE_IMG) { ReverseImageScreen() }
-            composable(Routes.STEGO) { StegoScreen() }
-            composable(Routes.NET_TOOLS) { NetToolsScreen() }
+            composable(Routes.NET_TOOLS) { com.apkinves.toolbox.ui.common.Pestanas(listOf("Latencia" to { TracerouteScreen() }, "Ping y TCP" to { NetToolsScreen() })) }
             composable(Routes.PRIVACY_CHECK) { PrivacyCheckScreen() }
             composable(Routes.WATCHLIST) { WatchlistScreen() }
             composable(Routes.QR_SCAN) { QrScanScreen() }
-            composable(Routes.QCODES) { QCodesScreen() }
-            composable(Routes.NAME_GENERATOR) { NameGeneratorScreen() }
-            composable(Routes.MORSE) { MorseScreen() }
             composable(Routes.VIN_DECODER) { VinDecoderScreen() }
             composable(Routes.TEXT_EXTRACTOR) { TextExtractorScreen() }
             composable(Routes.TEXT_DIFF) { TextDiffScreen() }

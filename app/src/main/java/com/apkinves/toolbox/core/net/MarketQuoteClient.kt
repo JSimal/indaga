@@ -15,7 +15,7 @@ import java.net.URL
 import java.net.URLEncoder
 
 /**
- * Cotizaciones de índices, ETFs y materias primas vía el endpoint de gráficos
+ * Cotizaciones de las principales cripto en euros vía el endpoint de gráficos
  * de Yahoo Finance (no oficial pero de acceso libre, sin registro ni clave;
  * como cualquier API no documentada puede cambiar sin aviso).
  */
@@ -30,15 +30,10 @@ object MarketQuoteClient {
     )
 
     private val INSTRUMENTS = listOf(
-        "BTC-USD" to "BTC/USD",
-        "ETH-USD" to "ETH/USD",
-        "GC=F" to "Oro (XAU/USD aprox.)",
-        "^NDX" to "Nasdaq 100",
-        "IWDA.AS" to "IWDA",
-        "EIMI.L" to "EIMI",
-        "IS3S.DE" to "IS3S",
-        "PPFB.DE" to "PPFB",
-        "2B7A.DE" to "2B7A",
+        // Solo lo que pesa en las estafas cripto; índices y ETF no aportan a una investigación.
+        "BTC-EUR" to "Bitcoin (BTC/EUR)",
+        "ETH-EUR" to "Ether (ETH/EUR)",
+        "USDT-EUR" to "Tether (USDT/EUR)",
     )
 
     suspend fun fetchAll(): List<Quote> = coroutineScope {

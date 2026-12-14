@@ -63,7 +63,7 @@ fun CurrencyScreen() {
         if (quotes.isNotEmpty()) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Cotizaciones (últimos días)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    Text("Cotización cripto (últimos días)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     Text(
                         "Vía Yahoo Finance (API no oficial, sin registro): puede fallar o cambiar sin aviso.",
                         style = MaterialTheme.typography.labelSmall,
@@ -95,8 +95,8 @@ fun CurrencyScreen() {
 
         // --- Conversor ---
         Text(
-            "Convierte euros a dólares y a los stablecoins USDT/USDC. Si no " +
-                "eliges fecha, usa la cotización de hoy.",
+            "Convierte euros a dólares, USDT, USDC, BTC y ETH a la fecha que elijas (por ejemplo, la de la transferencia). " +
+                "Sin fecha, usa la cotización de hoy.",
             style = MaterialTheme.typography.bodySmall,
         )
         OutlinedTextField(
@@ -142,12 +142,14 @@ fun CurrencyScreen() {
                 Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Fecha usada: ${r.dateUsed}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text("${"%,.2f".format(r.amountEur)} € =", style = MaterialTheme.typography.bodyMedium)
-                    r.usd?.let { Text("$ %,.2f USD".format(it), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
+                    r.usd?.let { Text("%,.2f USD".format(it), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
                         ?: Text("USD: no disponible", style = MaterialTheme.typography.bodySmall)
-                    r.usdt?.let { Text("₮ %,.2f USDT".format(it), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
+                    r.usdt?.let { Text("%,.2f USDT".format(it), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
                         ?: Text("USDT: no disponible", style = MaterialTheme.typography.bodySmall)
-                    r.usdc?.let { Text("Ⓤ %,.2f USDC".format(it), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
+                    r.usdc?.let { Text("%,.2f USDC".format(it), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
                         ?: Text("USDC: no disponible", style = MaterialTheme.typography.bodySmall)
+                    r.btc?.let { Text("%,.8f BTC".format(it), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
+                    r.eth?.let { Text("%,.6f ETH".format(it), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
                     r.note?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = CyberColors.NeonAmber) }
                 }
             }

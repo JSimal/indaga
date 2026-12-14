@@ -42,10 +42,10 @@ object IdentifierDetector {
     private val reIpv4 = Regex("^((25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1?\\d?\\d)$")
     private val reIpv6 = Regex("^[0-9a-f:]{2,39}$", RegexOption.IGNORE_CASE)
     private val reIban = Regex("^[A-Z]{2}\\d{2}[A-Z0-9]{11,30}$")
-    private val reBtc = Regex("^(bc1[a-z0-9]{25,62}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$")
-    private val reEth = Regex("^0x[0-9a-fA-F]{40}$")
-    private val reTron = Regex("^T[1-9A-HJ-NP-Za-km-z]{33}$")
-    private val reTon = Regex("^(EQ|UQ|kQ|0Q)[A-Za-z0-9_-]{46}$")
+    internal val reBtc = Regex("^(bc1[a-z0-9]{25,62}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$")
+    internal val reEth = Regex("^0x[0-9a-fA-F]{40}$")
+    internal val reTron = Regex("^T[1-9A-HJ-NP-Za-km-z]{33}$")
+    internal val reTon = Regex("^(EQ|UQ|kQ|0Q)[A-Za-z0-9_-]{46}$")
     private val reHash64 = Regex("^(0x)?[0-9a-fA-F]{64}$")
     private val reVin = Regex("^[A-HJ-NPR-Z0-9]{17}$")
     private val reUsuario = Regex("^@[A-Za-z0-9._]{2,30}$")
@@ -204,6 +204,7 @@ object IdentifierDetector {
             "Dirección de criptomonedas", t, Estado.NEUTRO,
             listOf("Red (por el formato)" to red),
             listOf(
+                Accion("Consultar saldo y movimientos", "wallet", t),
                 Accion("Ver movimientos en el explorador", url = explorador),
                 Accion("¿A qué exchange se le pide?", R_DIRECTORY, "exchange"),
             ),

@@ -348,6 +348,19 @@ private fun TarjetaDeteccion(d: Deteccion, onAccion: (IdentifierDetector.Accion)
                     }
                 }
             }
+            // Guardar el dato tal cual en el Historial del caso (sin consultar nada).
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val alcance = androidx.compose.runtime.rememberCoroutineScope()
+            var guardado by remember(d.valor) { mutableStateOf(false) }
+            TextButton(
+                onClick = {
+                    val texto = "${d.tipo}: ${d.valor}\n" + d.datos.joinToString("\n") { (k, v) -> "$k: $v" }
+                    alcance.launch { com.apkinves.toolbox.data.CaseRepository(ctx).add("¿Qué tienes?", d.valor, d.tipo, texto) }
+                    guardado = true
+                },
+                enabled = !guardado,
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text(if (guardado) "Guardado en el caso" else "Guardar en el caso", modifier = Modifier.fillMaxWidth()) }
         }
     }
 }

@@ -142,6 +142,57 @@ class EvidenceRepository(private val context: Context) {
         return guardar(acta.copy(evidencias = acta.evidencias + e))
     }
 
+    /**
+     * Descarga una página tal cual la sirve el servidor (HTML, sin ejecutar nada)
+     * y la incorpora con su SHA-256. La nota recoge la URL pedida, la final tras
+     * redirecciones y el código HTTP. Sale con la IP del móvil o por el proxy.
+     */
+    fun incorporarWeb(acta: Acta, url: String): Acta {
+        val pedida = url.trim().let { if (it.startsWith("http://") || it.startsWith("https://")) it else "https://$it" }
+        var actual = java.net.URL(pedida)
+        var conn: java.net.HttpURLConnection
+        var saltos = 0
+        while (true) {
+            conn = com.apkinves.toolbox.core.net.NetClient.openConnection(actual)
+            conn.instanceFollowRedirects = false
+            conn.connectTimeout = 15000
+            conn.readTimeout = 20000
+            conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/124 Mobile Safari/537.36")
+            val code = conn.responseCode
+            val destino = conn.getHeaderField("Location")
+            if (code in 300..399 && destino != null && saltos < 10) {
+                actual = java.net.URL(actual, destino); saltos++; conn.disconnect(); continue
+            }
+            break
+        }
+        val code = conn.responseCode
+        val mime = conn.contentType?.substringBefore(';')?.trim() ?: "text/html"
+        val ext = when {
+            mime.contains("html") -> "html"
+            mime == "application/pdf" -> "pdf"
+            mime.startsWith("image/") -> mime.substringAfter('/')
+            else -> "bin"
+        }
+        val nombre = "web_" + actual.host + "." + ext
+        val flujo = (if (code >= 400) conn.errorStream else conn.inputStream) ?: error("El servidor no devolvió contenido (HTTP $code)")
+        val limitado = object : java.io.FilterInputStream(flujo) {
+            var leidos = 0L
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                val n = super.read(b, off, len)
+                if (n > 0) { leidos += n; if (leidos > MAX_WEB) error("La página supera 20 MB") }
+                return n
+            }
+        }
+        val a = try { limitado.use { incorporarFlujo(acta, it, nombre, mime, ORIGEN_WEB) } } finally { conn.disconnect() }
+        val nota = buildString {
+            append("URL: $pedida")
+            if (actual.toString() != pedida) append(" · Final: $actual")
+            append(" · HTTP $code")
+        }
+        val e = a.evidencias.last()
+        return guardar(a.copy(evidencias = a.evidencias.dropLast(1) + e.copy(nota = nota)))
+    }
+
     /** Número para el prefijo de la copia; nunca reutiliza uno ya usado aunque se haya quitado un archivo. */
     private fun siguiente(acta: Acta): Int =
         (acta.evidencias.mapNotNull { it.archivo.substringBefore('_').toIntOrNull() }.maxOrNull() ?: 0) + 1
@@ -160,6 +211,8 @@ class EvidenceRepository(private val context: Context) {
         const val ORIGEN_CAMARA = "Cámara de INDAGA"
         const val ORIGEN_ARCHIVO = "Archivo del móvil"
         const val ORIGEN_COMPARTIDO = "Compartido desde otra app"
+        const val ORIGEN_WEB = "Descargada de la web"
+        private const val MAX_WEB = 20L * 1024 * 1024
 
         fun sha256De(entrada: InputStream): String {
             val md = MessageDigest.getInstance("SHA-256")

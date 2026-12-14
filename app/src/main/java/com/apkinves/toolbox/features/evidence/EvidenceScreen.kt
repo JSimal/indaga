@@ -271,6 +271,7 @@ private fun FichaActa(inicial: Acta, repo: EvidenceRepository, onCerrar: () -> U
     var confirmarBorrar by remember { mutableStateOf(false) }
     var quitarEvidencia by remember { mutableStateOf<Evidencia?>(null) }
     var mensajeIntegridad by remember { mutableStateOf<String?>(null) }
+    var pedirWeb by remember { mutableStateOf(false) }
 
     // Guardado de los campos de texto con un pequeño retardo (no en cada pulsación).
     LaunchedEffect(acta.referencia, acta.lugar, acta.actuante, acta.descripcion, acta.evidencias.map { it.nota }) {
@@ -349,6 +350,9 @@ private fun FichaActa(inicial: Acta, repo: EvidenceRepository, onCerrar: () -> U
                 modifier = Modifier.weight(1f),
             ) { Text("Añadir archivos") }
         }
+        FilledTonalButton(onClick = { pedirWeb = true }, enabled = ocupado == null, modifier = Modifier.fillMaxWidth()) {
+            Text("Añadir página web")
+        }
         Text(
             "Para una captura de pantalla o un archivo de otra app: compártelo y elige INDAGA. Se copia tal cual, sin recomprimir.",
             style = MaterialTheme.typography.bodySmall,
@@ -422,6 +426,37 @@ private fun FichaActa(inicial: Acta, repo: EvidenceRepository, onCerrar: () -> U
 
         Spacer(Modifier.size(8.dp))
         TextButton(onClick = { confirmarBorrar = true }) { Text("Borrar esta acta", color = Radar.peligro) }
+    }
+
+    if (pedirWeb) {
+        var url by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = { pedirWeb = false },
+            title = { Text("Añadir página web") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        "Se descarga la página tal cual la sirve el servidor, con su huella y la hora. " +
+                            "La descarga sale con la IP de este móvil (o por el proxy de Ajustes): quien controle la web puede verla. " +
+                            "Haz además una captura de pantalla de cómo se ve.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    OutlinedTextField(value = url, onValueChange = { url = it }, label = { Text("Dirección (URL)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    pedirWeb = false
+                    val u = url
+                    trabajo("Descargando la página…") {
+                        val actual = repo.leer(acta.id) ?: acta
+                        acta = withContext(Dispatchers.IO) { repo.incorporarWeb(actual, u) }
+                        paquete = null
+                    }
+                }, enabled = url.isNotBlank()) { Text("Descargar y añadir") }
+            },
+            dismissButton = { TextButton(onClick = { pedirWeb = false }) { Text("Cancelar") } },
+        )
     }
 
     if (confirmarBorrar) {
