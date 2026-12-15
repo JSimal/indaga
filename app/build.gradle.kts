@@ -22,8 +22,8 @@ android {
         applicationId = "com.apkinves.toolbox"
         minSdk = 26
         targetSdk = 34
-        versionCode = 43
-        versionName = "0.8.0"
+        versionCode = 45
+        versionName = "0.9.0"
 
         // La app solo tiene textos en español; esto descarta los recursos de
         // idioma que las librerías (Compose/Material3/Navigation) incluyen
@@ -115,6 +115,13 @@ dependencies {
     // CameraX ni el modelo de ML Kit en nuestro APK (los usa desde Play
     // Services), y no necesitamos declarar permiso de cámara nosotros mismos.
     implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
+
+    // OCR de «Datos de una captura»: variante de Play Services. La que lleva
+    // el modelo dentro del APK lo inflaba de 2,5 a 45 MB (librería nativa por
+    // cada procesador). Aquí el modelo lo descarga Play Services una vez (se
+    // pide al instalar, ver DEPENDENCIES en el manifest) y después funciona
+    // sin conexión; la imagen se procesa en el móvil y no sale de él.
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.12.2")

@@ -28,6 +28,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -76,7 +77,7 @@ private fun fecha(ms: Long) = SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale("es
  * manifiesto de hashes) para compartir.
  */
 @Composable
-fun EvidenceScreen(abrir: String? = null) {
+fun EvidenceScreen(abrir: String? = null, onLeerDatos: (Uri) -> Unit = {}) {
     val context = LocalContext.current
     val repo = remember { EvidenceRepository(context) }
     var actas by remember { mutableStateOf(repo.listar()) }
@@ -96,6 +97,7 @@ fun EvidenceScreen(abrir: String? = null) {
             repo = repo,
             uris = compartidos.toList(),
             crearActa = ::crearActa,
+            onLeerDatos = onLeerDatos,
             onHecho = { id ->
                 Compartido.descartarArchivos()
                 actas = repo.listar()
@@ -129,8 +131,13 @@ private fun RecibirCompartidos(
     repo: EvidenceRepository,
     uris: List<Uri>,
     crearActa: () -> Acta,
+    onLeerDatos: (Uri) -> Unit,
     onHecho: (String?) -> Unit,
 ) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    // Una sola imagen: se puede también sacar sus datos por OCR. Los archivos
+    // siguen pendientes aquí, así que al volver se puede añadir además al acta.
+    val unaImagen = uris.size == 1 && runCatching { ctx.contentResolver.getType(uris[0]) }.getOrNull()?.startsWith("image/") == true
     val scope = rememberCoroutineScope()
     var copiando by remember { mutableStateOf(false) }
     var fallos by remember { mutableStateOf<List<String>>(emptyList()) }
@@ -198,6 +205,12 @@ private fun RecibirCompartidos(
                         )
                     }
                 }
+            }
+        }
+        if (unaImagen && fallos.isEmpty()) {
+            Text("¿O solo quieres los datos?", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
+            OutlinedButton(onClick = { onLeerDatos(uris[0]) }, enabled = !copiando, modifier = Modifier.fillMaxWidth()) {
+                Text("Sacar datos de la imagen (IBAN, wallets…)")
             }
         }
         TextButton(onClick = { onHecho(null) }, enabled = !copiando) { Text("No añadir nada") }

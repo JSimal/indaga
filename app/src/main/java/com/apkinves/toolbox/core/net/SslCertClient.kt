@@ -21,7 +21,8 @@ object SslCertClient {
     suspend fun inspect(host: String, port: Int = 443): Result<List<CertInfo>> = withContext(Dispatchers.IO) {
         runCatching {
             val factory = SSLSocketFactory.getDefault() as SSLSocketFactory
-            factory.createSocket(host, port).use { socket ->
+            // TCP por el proxy (si lo hay) y TLS encima, con el nombre para SNI.
+            factory.createSocket(NetClient.socket(host, port, 8000), host, port, true).use { socket ->
                 val sslSocket = socket as javax.net.ssl.SSLSocket
                 sslSocket.soTimeout = 6000
                 sslSocket.startHandshake()

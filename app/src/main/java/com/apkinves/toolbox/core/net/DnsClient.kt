@@ -28,6 +28,9 @@ object DnsClient {
      * (puerto 443), que casi nunca está bloqueado.
      */
     suspend fun query(domain: String, type: RecordType, resolver: String = DEFAULT_RESOLVER): List<DnsRecord> {
+        // Con proxy (Tor) el DNS por UDP no puede pasar por él: se usa DoH, que
+        // va por HTTPS a través del proxy como cualquier otra consulta.
+        if (NetClient.proxyActivo) return DohClient.query(domain, type)
         return try {
             queryRaw(domain, type, resolver)
         } catch (e: Exception) {

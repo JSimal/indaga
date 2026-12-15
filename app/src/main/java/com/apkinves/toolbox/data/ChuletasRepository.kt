@@ -67,7 +67,7 @@ class ChuletasRepository(context: Context) {
 
     suspend fun actualizarDesdeRed(actual: Chuletas): Chuletas? = withContext(Dispatchers.IO) {
         runCatching {
-            val conn = URL(REMOTE_URL).openConnection() as HttpURLConnection
+            val conn = com.apkinves.toolbox.core.net.NetClient.openConnection(REMOTE_URL)
             conn.connectTimeout = 6000
             conn.readTimeout = 6000
             val body = try {

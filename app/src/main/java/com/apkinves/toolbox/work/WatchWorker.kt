@@ -42,6 +42,12 @@ class WatchWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     }
 
     override suspend fun doWork(): Result {
+        // El worker puede arrancar sin que se haya abierto la app (proceso nuevo):
+        // sin esto el ajuste de proxy estaría sin cargar y las webs vigiladas,
+        // normalmente de sospechosos, se consultarían con la IP real del móvil.
+        // Si el proxy está activado pero no responde, la consulta falla y se
+        // reintenta en la siguiente pasada: mejor eso que salir sin proxy.
+        com.apkinves.toolbox.ui.ProxyPreference.init(applicationContext)
         val repo = WatchRepository(applicationContext)
         val items = repo.snapshot()
         if (items.isEmpty()) return Result.success()
@@ -67,7 +73,7 @@ class WatchWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
 
     private fun fetchContent(url: String): String {
         val target = if (url.startsWith("http")) url else "https://$url"
-        val conn = URL(target).openConnection() as HttpURLConnection
+        val conn = com.apkinves.toolbox.core.net.NetClient.openConnection(target)
         conn.connectTimeout = 10_000
         conn.readTimeout = 10_000
         return try {

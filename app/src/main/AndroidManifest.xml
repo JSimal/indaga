@@ -50,6 +50,12 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:usesCleartextTraffic="false">
 
+        <!-- Que Play Services descargue el modelo de OCR al instalar INDAGA, no al usarlo por primera vez. -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="ocr" />
+
+
         <activity
             android:name=".MainActivity"
             android:exported="true"

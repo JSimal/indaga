@@ -19,8 +19,7 @@ object TelnetClient {
     suspend fun connect(host: String, port: Int, sendLine: String?, timeoutMs: Int = 5000): TelnetResult =
         withContext(Dispatchers.IO) {
             try {
-                Socket().use { socket ->
-                    socket.connect(InetSocketAddress(host, port), timeoutMs)
+                NetClient.socket(host, port, timeoutMs).use { socket ->
                     socket.soTimeout = timeoutMs
 
                     if (!sendLine.isNullOrBlank()) {

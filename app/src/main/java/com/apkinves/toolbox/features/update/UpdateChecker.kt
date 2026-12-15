@@ -41,22 +41,35 @@ object UpdateChecker {
     private const val GITHUB_REPO = "JSimal/indaga"
     private val json = Json { ignoreUnknownKeys = true }
 
-    // Se comprueba como mucho una vez por sesión de la app: evita relanzar la
-    // petición de red cada vez que el usuario vuelve al menú principal.
+    // Antes se comprobaba una sola vez por proceso: con la app abierta (Android
+    // la mantiene viva días) una versión publicada después no se avisaba nunca.
+    // Ahora se vuelve a mirar al volver a la pantalla principal o a la app, como
+    // mucho cada INTERVALO_MS para no repetir la petición en cada navegación.
+    // «Hay versión nueva» se guarda sin caducar (no deja de ser cierto hasta
+    // instalar) y un error no se guarda: se reintenta la siguiente vez.
+    private const val INTERVALO_MS = 30L * 60 * 1000
     private var cachedResult: UpdateResult? = null
+    private var cachedAt = 0L
 
-    /** forzar = true ignora el resultado guardado de esta sesión (botón "Buscar actualizaciones"). */
+    /** forzar = true ignora el resultado guardado (botón "Buscar actualizaciones"). */
     suspend fun checkForUpdate(currentVersionName: String, forzar: Boolean = false): UpdateResult {
-        if (!forzar) cachedResult?.let { return it }
+        val previo = cachedResult
+        if (!forzar && previo != null) {
+            if (previo is UpdateResult.UpdateAvailable) return previo
+            if (System.currentTimeMillis() - cachedAt < INTERVALO_MS) return previo
+        }
         val result = fetchUpdate(currentVersionName)
-        cachedResult = result
+        if (result !is UpdateResult.Error) {
+            cachedResult = result
+            cachedAt = System.currentTimeMillis()
+        }
         return result
     }
 
     private suspend fun fetchUpdate(currentVersionName: String): UpdateResult = withContext(Dispatchers.IO) {
         try {
             val url = URL("https://api.github.com/repos/$GITHUB_REPO/releases/latest")
-            val conn = url.openConnection() as HttpURLConnection
+            val conn = com.apkinves.toolbox.core.net.NetClient.openConnection(url)
             conn.setRequestProperty("Accept", "application/vnd.github+json")
             conn.connectTimeout = 5000
             conn.readTimeout = 5000

@@ -20,7 +20,7 @@ sealed class DownloadState {
 object ApkDownloader {
 
     fun download(context: Context, url: String, fileName: String): Flow<DownloadState> = flow {
-        val conn = URL(url).openConnection() as HttpURLConnection
+        val conn = com.apkinves.toolbox.core.net.NetClient.openConnection(url)
         conn.connectTimeout = 10_000
         conn.readTimeout = 15_000
         conn.instanceFollowRedirects = true

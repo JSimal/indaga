@@ -27,7 +27,15 @@ object BlacklistChecker {
         DNSBL_ZONES.map { zone ->
             async {
                 val listed = runCatching {
-                    InetAddress.getAllByName("$reversed.$zone").isNotEmpty()
+                    if (NetClient.proxyActivo) {
+                        // Por DoH (a través del proxy). Las listas devuelven 127.0.0.x si
+                        // la IP está listada; 127.255.255.x es su error por consultar
+                        // desde un resolvedor público, que NO significa listada.
+                        DohClient.query("$reversed.$zone", DnsClient.RecordType.A)
+                            .any { it.value.startsWith("127.") && !it.value.startsWith("127.255.255.") }
+                    } else {
+                        InetAddress.getAllByName("$reversed.$zone").isNotEmpty()
+                    }
                 }.getOrDefault(false)
                 BlacklistResult(zone, listed)
             }

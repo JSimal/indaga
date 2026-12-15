@@ -23,7 +23,7 @@ object PortScanner {
             ports.map { (port, service) ->
                 async {
                     val open = try {
-                        Socket().use { it.connect(InetSocketAddress(host, port), timeoutMs); true }
+                        NetClient.socket(host, port, timeoutMs).use { true }
                     } catch (e: Exception) {
                         false
                     }

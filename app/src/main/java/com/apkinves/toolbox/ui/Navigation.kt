@@ -84,6 +84,7 @@ object Routes {
     const val DIRECTORY = "directory"
     const val EVIDENCE = "evidence"
     const val TIME = "time"
+    const val OCR = "ocr"
     const val CHULETAS = "chuletas"
     const val WALLET = "wallet"
     const val BATCH_QUERY = "batch_query"
@@ -170,6 +171,7 @@ val TOOLS = listOf(
     ToolEntry(Routes.CHULETAS, "Chuletas por delito", "Qué preguntar, qué hacer ya, qué conservar y a quién pedir, paso a paso", CAT_GENERAL),
     ToolEntry(Routes.DIRECTORY, "¿A quién requerir?", "Canal, plazos de conservación y requisitos de plataformas, exchanges, operadoras y bancos + petición de conservación lista para enviar", CAT_GENERAL),
     ToolEntry(Routes.EVIDENCE, "Captura de evidencias", "Fotos, capturas y archivos con su huella SHA-256 y hora, acta en PDF y paquete ZIP para adjuntar a las diligencias", CAT_GENERAL),
+    ToolEntry(Routes.OCR, "Datos de una captura", "Lee una captura o foto en el propio móvil y saca IBAN, wallets, teléfonos, correos y enlaces", CAT_GENERAL),
     ToolEntry(Routes.TIME, "Hora y zona horaria", "Unix, UTC, Península y Canarias con el cambio de hora bien aplicado, y tiempo entre dos horas", CAT_GENERAL),
     ToolEntry(Routes.HISTORY, "Historial / Caso", "Consultas guardadas, exportación PDF/JSON/CSV con hash de custodia", CAT_GENERAL),
     ToolEntry(Routes.CASE_GRAPH, "Correlación de casos", "IPs y dominios que se repiten entre distintas consultas guardadas", CAT_GENERAL),
@@ -342,7 +344,13 @@ private fun ToolboxNavigation() {
             composable(Routes.WALLET) { com.apkinves.toolbox.features.wallet.WalletScreen() }
             composable(Routes.CHULETAS) { com.apkinves.toolbox.features.chuletas.ChuletasScreen(onAbrirHerramienta = { ruta -> navController.navigate(ruta) }) }
             composable(Routes.TIME) { com.apkinves.toolbox.features.time.TimeScreen() }
-            composable(Routes.EVIDENCE) { com.apkinves.toolbox.features.evidence.EvidenceScreen() }
+            composable(Routes.EVIDENCE) {
+                com.apkinves.toolbox.features.evidence.EvidenceScreen(onLeerDatos = { uri ->
+                    com.apkinves.toolbox.core.util.NavPrefill.dejar(Routes.OCR, uri.toString())
+                    navController.navigate(Routes.OCR)
+                })
+            }
+            composable(Routes.OCR) { com.apkinves.toolbox.features.ocr.OcrScreen(onAbrir = { ruta -> navController.navigate(ruta) }) }
             composable(Routes.BATCH_QUERY) { BatchQueryScreen() }
             composable(Routes.CIDR) { CidrScreen() }
             composable(Routes.HASH) { com.apkinves.toolbox.ui.common.Pestanas(listOf("Texto" to { HashScreen() }, "Comparar archivos" to { FileHashScreen() })) }

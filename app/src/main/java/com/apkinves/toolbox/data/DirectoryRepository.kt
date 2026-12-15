@@ -70,7 +70,7 @@ class DirectoryRepository(context: Context) {
     /** Devuelve el directorio remoto solo si es más nuevo que [actual]; si no, null. */
     suspend fun actualizarDesdeRed(actual: Directory): Directory? = withContext(Dispatchers.IO) {
         runCatching {
-            val conn = URL(REMOTE_URL).openConnection() as HttpURLConnection
+            val conn = com.apkinves.toolbox.core.net.NetClient.openConnection(REMOTE_URL)
             conn.connectTimeout = 6000
             conn.readTimeout = 6000
             val body = try {

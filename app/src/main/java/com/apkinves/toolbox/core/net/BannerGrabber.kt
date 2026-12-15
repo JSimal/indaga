@@ -21,8 +21,7 @@ object BannerGrabber {
         if (port in TLS_PORTS) return null
         return withContext(Dispatchers.IO) {
             runCatching {
-                Socket().use { socket ->
-                    socket.connect(InetSocketAddress(host, port), timeoutMs)
+                NetClient.socket(host, port, timeoutMs).use { socket ->
                     socket.soTimeout = timeoutMs
 
                     if (port in PLAINTEXT_HTTP_PORTS) {

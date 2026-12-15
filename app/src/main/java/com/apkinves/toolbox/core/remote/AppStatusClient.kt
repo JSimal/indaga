@@ -34,7 +34,7 @@ object AppStatusClient {
 
     suspend fun fetch(): AppStatus = withContext(Dispatchers.IO) {
         runCatching {
-            val conn = URL(STATUS_URL).openConnection() as HttpURLConnection
+            val conn = com.apkinves.toolbox.core.net.NetClient.openConnection(STATUS_URL)
             conn.connectTimeout = 5000
             conn.readTimeout = 5000
             val body = try {

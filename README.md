@@ -29,6 +29,11 @@ repositorio y se actualiza sola desde la propia app.
   experiencia; entonces `"revisada"` y la fecha en `revisada`. El test
   `ChuletasTest` valida el formato y que cada acción lleve a una pantalla
   que existe.
+- **Datos de una captura**: OCR en el propio móvil (ML Kit vía Play
+  Services: el modelo se descarga una vez al instalar; la imagen no sale del
+  móvil) que saca IBAN, wallets, teléfonos, correos y
+  enlaces de una captura o foto, con las mismas comprobaciones y accesos que
+  «¿Qué tienes?». También desde «Compartir → INDAGA» con una sola imagen.
 - **Hora y zona horaria** (Unix/UTC/Península/Canarias, avisa de las horas
   que no existen o se repiten con el cambio de hora) y **Consulta de wallet**
   (BTC, Ethereum, TRON y TON con saldo USDT, vía exploradores públicos sin

@@ -41,7 +41,7 @@ fun NetToolsScreen() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text("Ping", style = MaterialTheme.typography.headlineSmall)
-        OpsecWarning()
+        OpsecWarning(sinProxy = true)
         OutlinedTextField(value = pingHost, onValueChange = { pingHost = it }, label = { Text("Host o IP") }, modifier = Modifier.fillMaxWidth())
         Button(onClick = {
             scope.launch {

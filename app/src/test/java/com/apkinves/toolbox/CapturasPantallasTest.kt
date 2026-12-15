@@ -11,6 +11,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.apkinves.toolbox.core.util.NavPrefill
 import com.apkinves.toolbox.features.cidr.CidrScreen
 import com.apkinves.toolbox.features.time.TimeScreen
+import com.apkinves.toolbox.features.ocr.OcrScreen
 import com.apkinves.toolbox.features.chuletas.ChuletasScreen
 import com.apkinves.toolbox.features.wallet.WalletScreen
 import com.apkinves.toolbox.ui.common.Pestanas
@@ -67,6 +68,9 @@ class CapturasPantallasTest {
     @Test fun cidr() = capturar("p_cidr") { CidrScreen() }
     @Test fun chuletas() = capturar("p_chuletas") { ChuletasScreen() }
     @Test fun chuletaCripto() = capturar("p_chuleta_cripto", oscuro = false) { ChuletasScreen(inicial = "inversion_cripto") }
+    @Test fun ocr() = capturar("p_ocr") {
+        OcrScreen(textoInicial = "Bizum enviado a +34 612 345 678\nIBAN ES91 2100 0418 4502 0005 1332\nEnvía USDT a TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE\nMás info: https://cripto-invest.example.com")
+    }
     @Test fun hora() { capturar("p_hora", oscuro = false) { TimeScreen() } }
     @Test fun wallet() { NavPrefill.dejar("wallet", "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE"); capturar("p_wallet") { WalletScreen() } }
     @Test fun referencias() = capturar("p_referencias") { Pestanas(listOf("Códigos HTTP" to { HttpCodesScreen() }, "Código Q" to { QCodesScreen() })) }

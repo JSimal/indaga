@@ -75,8 +75,7 @@ object WhoisClient {
     }
 
     private fun query(server: String, target: String): String {
-        Socket().use { socket ->
-            socket.connect(InetSocketAddress(server, PORT), TIMEOUT_MS)
+        NetClient.socket(server, PORT, TIMEOUT_MS).use { socket ->
             socket.soTimeout = TIMEOUT_MS
             OutputStreamWriter(socket.getOutputStream()).apply {
                 write("$target\r\n")

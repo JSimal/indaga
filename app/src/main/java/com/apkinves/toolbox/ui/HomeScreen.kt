@@ -99,7 +99,21 @@ fun HomeScreenContent(tools: List<ToolEntry>, onToolClick: (String) -> Unit) {
         updateResult = null
         updateScope.launch { updateResult = UpdateChecker.checkForUpdate(BuildConfig.VERSION_NAME, forzar) }
     }
-    LaunchedEffect(Unit) { updateResult = UpdateChecker.checkForUpdate(BuildConfig.VERSION_NAME) }
+    // Al entrar y cada vez que la app vuelve a primer plano (el checker limita la frecuencia).
+    val lifecycleOwner = androidx.compose.ui.platform.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+                updateScope.launch {
+                    val r = UpdateChecker.checkForUpdate(BuildConfig.VERSION_NAME)
+                    // Un error de red al volver no tapa un aviso que ya se estaba mostrando.
+                    if (r !is UpdateResult.Error || updateResult == null) updateResult = r
+                }
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     // Texto compartido desde otra app («Compartir → INDAGA»).
     var query by remember { mutableStateOf(com.apkinves.toolbox.core.util.NavPrefill.tomar(Routes.HOME) ?: "") }

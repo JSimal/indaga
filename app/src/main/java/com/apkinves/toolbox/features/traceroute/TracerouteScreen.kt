@@ -34,7 +34,7 @@ fun TracerouteScreen() {
         inputValue = target,
         onInputChange = { target = it },
         loading = loading,
-        extraControls = { OpsecWarning() },
+        extraControls = { OpsecWarning(sinProxy = true) },
         error = error,
         onRun = {
             loading = true
