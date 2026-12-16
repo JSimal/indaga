@@ -34,6 +34,8 @@ repositorio y se actualiza sola desde la propia app.
   móvil) que saca IBAN, wallets, teléfonos, correos y
   enlaces de una captura o foto, con las mismas comprobaciones y accesos que
   «¿Qué tienes?». También desde «Compartir → INDAGA» con una sola imagen.
+- **Generador de nombres para operaciones**: palabra por temática traducida
+  a un idioma poco habitual (MyMemory, sin clave), solo en letras latinas.
 - **Hora y zona horaria** (Unix/UTC/Península/Canarias, avisa de las horas
   que no existen o se repiten con el cambio de hora) y **Consulta de wallet**
   (BTC, Ethereum, TRON y TON con saldo USDT, vía exploradores públicos sin

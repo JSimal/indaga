@@ -32,6 +32,7 @@ object ServiceHealthClient {
 
     private val services = listOf(
         Probe("RDAP (rdap.org)", "https://rdap.org/ip/1.1.1.1"),
+        Probe("MyMemory (traductor del generador de nombres)", "https://api.mymemory.translated.net/get?q=hola&langpair=es|en"),
         Probe("Wayback Machine", "https://archive.org/wayback/available?url=example.com"),
         Probe("Have I Been Pwned", "https://api.pwnedpasswords.com/range/00000"),
         Probe("Google DNS-over-HTTPS", "https://dns.google/resolve?name=example.com"),

@@ -85,6 +85,7 @@ object Routes {
     const val EVIDENCE = "evidence"
     const val TIME = "time"
     const val OCR = "ocr"
+    const val NAME_GENERATOR = "name_generator"
     const val CHULETAS = "chuletas"
     const val WALLET = "wallet"
     const val BATCH_QUERY = "batch_query"
@@ -173,6 +174,7 @@ val TOOLS = listOf(
     ToolEntry(Routes.EVIDENCE, "Captura de evidencias", "Fotos, capturas y archivos con su huella SHA-256 y hora, acta en PDF y paquete ZIP para adjuntar a las diligencias", CAT_GENERAL),
     ToolEntry(Routes.OCR, "Datos de una captura", "Lee una captura o foto en el propio móvil y saca IBAN, wallets, teléfonos, correos y enlaces", CAT_GENERAL),
     ToolEntry(Routes.TIME, "Hora y zona horaria", "Unix, UTC, Península y Canarias con el cambio de hora bien aplicado, y tiempo entre dos horas", CAT_GENERAL),
+    ToolEntry(Routes.NAME_GENERATOR, "Generador de nombres para operaciones", "Palabra por temática traducida a un idioma poco habitual, + traductor libre", CAT_GENERAL),
     ToolEntry(Routes.HISTORY, "Historial / Caso", "Consultas guardadas, exportación PDF/JSON/CSV con hash de custodia", CAT_GENERAL),
     ToolEntry(Routes.CASE_GRAPH, "Correlación de casos", "IPs y dominios que se repiten entre distintas consultas guardadas", CAT_GENERAL),
     ToolEntry(Routes.WATCHLIST, "Vigilancia", "Avisos si cambia una web o aparecen subdominios nuevos", CAT_GENERAL),
@@ -350,6 +352,7 @@ private fun ToolboxNavigation() {
                     navController.navigate(Routes.OCR)
                 })
             }
+            composable(Routes.NAME_GENERATOR) { com.apkinves.toolbox.features.namegen.NameGeneratorScreen() }
             composable(Routes.OCR) { com.apkinves.toolbox.features.ocr.OcrScreen(onAbrir = { ruta -> navController.navigate(ruta) }) }
             composable(Routes.BATCH_QUERY) { BatchQueryScreen() }
             composable(Routes.CIDR) { CidrScreen() }
