@@ -14,23 +14,29 @@ import androidx.compose.ui.unit.dp
 import com.apkinves.toolbox.ui.theme.CyberColors
 
 /**
- * Aviso de OPSEC: estas herramientas contactan directamente con la
- * infraestructura del objetivo (su DNS, su registrador, su servidor...) desde
- * la IP real del dispositivo, a diferencia de las que solo consultan
- * terceros (RDAP públicos, crt.sh...). Si el objetivo controla sus propios
- * logs, puede ver esa consulta.
+ * Aviso de OPSEC para las herramientas que llegan a servidores del objetivo
+ * (sus puertos, su certificado, su web, el enlace que ha mandado…) y no solo
+ * a terceros (RDAP, crt.sh, Google DNS…). El dueño de esos servidores ve la
+ * IP de quien conecta en sus registros. [contacto] dice qué se toca en cada
+ * pantalla; [sinProxy] es para lo que no puede ir por el proxy (ping, traceroute).
  */
 @Composable
-fun OpsecWarning(modifier: Modifier = Modifier, sinProxy: Boolean = false) {
+fun OpsecWarning(
+    modifier: Modifier = Modifier,
+    sinProxy: Boolean = false,
+    contacto: String = "esta consulta se conecta a servidores del objetivo (sus puertos, su certificado, su web)",
+    extra: String? = null,
+) {
     val proxy = com.apkinves.toolbox.ui.ProxyPreference
     val texto = when {
         proxy.enabled && sinProxy ->
-            "⚠ OPSEC: el ping no puede ir por el proxy. Llega al objetivo con la IP real de este móvil aunque tengas el proxy activado."
+            "⚠ OPSEC: $contacto y no puede ir por el proxy: llega con la IP real de este móvil aunque tengas el proxy activado."
         proxy.enabled ->
-            "OPSEC: la consulta sale por el proxy de Ajustes (${proxy.host}:${proxy.port}). El objetivo ve la IP de salida del proxy, no la de este móvil."
+            "OPSEC: $contacto. Sale por el proxy de Ajustes (${proxy.host}:${proxy.port}): ve la IP del proxy, no la de este móvil."
         else ->
-            "⚠ OPSEC: esta consulta puede llegar directamente a la infraestructura del objetivo (su DNS, servidor, registrador...) desde la IP real de este dispositivo. Si el objetivo revisa sus propios logs, puede detectarla. Puedes sacarla por un proxy o Tor en Ajustes."
-    }
+            "⚠ OPSEC: $contacto desde la IP real de este móvil, y su dueño puede verla en sus registros. " +
+                "Puedes sacarla por un proxy o Tor en Ajustes."
+    } + (extra?.let { " $it" } ?: "")
     Card(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = CyberColors.NeonAmber.copy(alpha = 0.12f)),

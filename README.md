@@ -36,6 +36,13 @@ repositorio y se actualiza sola desde la propia app.
   «¿Qué tienes?». También desde «Compartir → INDAGA» con una sola imagen.
 - **Generador de nombres para operaciones**: palabra por temática traducida
   a un idioma poco habitual (MyMemory, sin clave), solo en letras latinas.
+- **Búsqueda inversa de imágenes** con una foto del móvil o una URL: se
+  envía una copia sin EXIF (ni GPS, ni modelo, ni fecha) a Yandex o al menú
+  Compartir (Google Lens).
+- **Filtraciones (Have I Been Pwned)**: en Verificar email, un botón abre su
+  web con el correo ya puesto (la API de correos es de pago); las
+  filtraciones conocidas del dominio se ven dentro de la app (catálogo
+  público, sin clave), también en Info Dominios.
 - **Hora y zona horaria** (Unix/UTC/Península/Canarias, avisa de las horas
   que no existen o se repiten con el cambio de hora) y **Consulta de wallet**
   (BTC, Ethereum, TRON y TON con saldo USDT, vía exploradores públicos sin

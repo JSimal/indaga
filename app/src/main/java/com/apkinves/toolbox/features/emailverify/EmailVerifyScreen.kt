@@ -30,6 +30,8 @@ import kotlinx.coroutines.launch
 fun EmailVerifyScreen() {
     var email by remember { mutableStateOf(com.apkinves.toolbox.core.util.NavPrefill.tomar("email_verify") ?: "") }
     var result by remember { mutableStateOf("") }
+    var dominioConsultado by remember { mutableStateOf<String?>(null) }
+    val context = androidx.compose.ui.platform.LocalContext.current
     var loading by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
@@ -53,6 +55,7 @@ fun EmailVerifyScreen() {
                 loading = true
                 scope.launch {
                     val r = EmailVerifier.verify(email)
+                    dominioConsultado = r.domain?.takeIf { r.validSyntax && it.isNotBlank() }
                     result = buildString {
                         appendLine(if (r.validSyntax) "✓ Formato válido" else "✗ Formato inválido")
                         if (r.validSyntax) {
@@ -75,6 +78,27 @@ fun EmailVerifyScreen() {
         ) { Text(if (loading) "Consultando..." else "Consultar") }
         if (loading) CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
         ResultBlock(result)
+
+        // Have I Been Pwned: el correo se consulta en su web (la API de correos es de pago),
+        // abierta ya con la dirección puesta; las filtraciones del dominio, dentro de la app.
+        val correoValido = remember(email) { Regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$").matches(email.trim()) }
+        androidx.compose.material3.OutlinedButton(
+            onClick = {
+                runCatching {
+                    context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse(com.apkinves.toolbox.core.net.FiltracionesClient.urlCorreo(email))))
+                }
+            },
+            enabled = correoValido,
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("Buscar el correo en filtraciones") }
+        Text(
+            "Abre Have I Been Pwned en el navegador con el correo ya puesto (puede tardar un segundo por una verificación anti-bots). " +
+                "El correo queda en el historial del navegador y no pasa por el proxy de Ajustes.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        dominioConsultado?.let { com.apkinves.toolbox.ui.common.FiltracionesCard(it) }
 
         Text("Permutador de emails", style = MaterialTheme.typography.titleSmall)
         Text(

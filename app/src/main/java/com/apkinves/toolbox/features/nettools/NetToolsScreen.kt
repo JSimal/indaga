@@ -41,7 +41,7 @@ fun NetToolsScreen() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text("Ping", style = MaterialTheme.typography.headlineSmall)
-        OpsecWarning(sinProxy = true)
+        OpsecWarning(sinProxy = true, contacto = "el ping manda paquetes directos al servidor")
         OutlinedTextField(value = pingHost, onValueChange = { pingHost = it }, label = { Text("Host o IP") }, modifier = Modifier.fillMaxWidth())
         Button(onClick = {
             scope.launch {
@@ -55,6 +55,7 @@ fun NetToolsScreen() {
         ResultBlock(pingResult)
 
         Text("Conexión TCP en crudo (\"telnet\")", style = MaterialTheme.typography.headlineSmall)
+        OpsecWarning(contacto = "abre una conexión a un puerto del servidor, que queda en sus registros")
         Text(
             "Conecta a un puerto TCP y opcionalmente envía una línea de texto. " +
                 "Útil para probar servicios de texto plano.",

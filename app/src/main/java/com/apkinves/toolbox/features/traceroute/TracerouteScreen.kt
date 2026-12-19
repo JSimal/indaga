@@ -34,7 +34,7 @@ fun TracerouteScreen() {
         inputValue = target,
         onInputChange = { target = it },
         loading = loading,
-        extraControls = { OpsecWarning(sinProxy = true) },
+        extraControls = { OpsecWarning(sinProxy = true, contacto = "el traceroute manda paquetes directos hacia el objetivo") },
         error = error,
         onRun = {
             loading = true

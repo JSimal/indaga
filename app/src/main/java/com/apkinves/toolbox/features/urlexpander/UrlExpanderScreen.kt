@@ -24,6 +24,12 @@ fun UrlExpanderScreen() {
         inputValue = url,
         onInputChange = { url = it },
         loading = loading,
+        extraControls = {
+            com.apkinves.toolbox.ui.common.OpsecWarning(
+                contacto = "el acortador y cada web de la cadena reciben la visita",
+                extra = "Ojo con enlaces que manda el propio sospechoso: pueden ser registradores de IP (Grabify, IPLogger…) hechos para esto.",
+            )
+        },
         onRun = {
             loading = true
             scope.launch {

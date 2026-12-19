@@ -1,5 +1,7 @@
 package com.apkinves.toolbox
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
 import android.graphics.Bitmap
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.fillMaxSize
@@ -73,6 +75,22 @@ class CapturasPantallasTest {
         OcrScreen(textoInicial = "Bizum enviado a +34 612 345 678\nIBAN ES91 2100 0418 4502 0005 1332\nEnvía USDT a TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE\nMás info: https://cripto-invest.example.com")
     }
     @Test fun nombresOperacion() = capturar("p_nombres_operacion") { NameGeneratorScreen() }
+    @Test fun filtraciones() = capturar("p_filtraciones") {
+        androidx.compose.foundation.layout.Column(
+            androidx.compose.ui.Modifier.padding(16.dp),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+        ) {
+            com.apkinves.toolbox.ui.common.FiltracionesContenido("adobe.com", Result.success(listOf(
+                com.apkinves.toolbox.core.net.FiltracionesClient.Filtracion("Adobe", "2013-10-04", 152445165,
+                    listOf("Email addresses", "Password hints", "Passwords", "Usernames"), true))))
+            com.apkinves.toolbox.ui.common.FiltracionesContenido("empresa-ejemplo.es", Result.success(emptyList()))
+            com.apkinves.toolbox.ui.common.FiltracionesContenido("otra-ejemplo.es", null)
+        }
+    }
+    @Test fun verificarEmail() = capturar("p_verificar_email") { com.apkinves.toolbox.features.emailverify.EmailVerifyScreen() }
+    @Test fun expansorOpsec() = capturar("p_expansor_opsec") { com.apkinves.toolbox.features.urlexpander.UrlExpanderScreen() }
+    @Test fun vigilanciaOpsec() = capturar("p_vigilancia_opsec") { com.apkinves.toolbox.features.watchlist.WatchlistScreen() }
+    @Test fun busquedaInversa() = capturar("p_busqueda_inversa") { com.apkinves.toolbox.features.reverseimg.ReverseImageScreen() }
     @Test fun hora() { capturar("p_hora", oscuro = false) { TimeScreen() } }
     @Test fun wallet() { NavPrefill.dejar("wallet", "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE"); capturar("p_wallet") { WalletScreen() } }
     @Test fun referencias() = capturar("p_referencias") { Pestanas(listOf("Códigos HTTP" to { HttpCodesScreen() }, "Código Q" to { QCodesScreen() })) }

@@ -33,6 +33,7 @@ fun RssScreen() {
         inputValue = target,
         onInputChange = { target = it },
         loading = loading,
+        extraControls = { com.apkinves.toolbox.ui.common.OpsecWarning(contacto = "el feed se descarga de la propia web") },
         onRun = {
             loading = true
             scope.launch {

@@ -68,6 +68,10 @@ fun WatchlistScreen() {
             "Vigila una web (cambios de contenido) o un dominio (subdominios nuevos). Se revisa sola cada 6 horas aproximadamente y te avisa con una notificación si algo cambia.",
             style = MaterialTheme.typography.bodySmall,
         )
+        com.apkinves.toolbox.ui.common.OpsecWarning(
+            contacto = "«Vigilar contenido» descarga la web cada pocas horas y en segundo plano, siempre",
+            extra = "«Vigilar subdominios» no toca la web: consulta registros públicos de certificados.",
+        )
 
         if (!hasNotifPermission) {
             Card(modifier = Modifier.fillMaxWidth()) {

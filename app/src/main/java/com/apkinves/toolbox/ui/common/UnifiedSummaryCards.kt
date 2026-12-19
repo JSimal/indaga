@@ -241,6 +241,8 @@ fun UnifiedSummaryCards(
         }
     }
 
+    if (r.kind == com.apkinves.toolbox.core.unified.InputKind.DOMAIN) FiltracionesCard(r.target)
+
     if (r.kind == com.apkinves.toolbox.core.unified.InputKind.DOMAIN) {
         InfoCard(title = "Dominios parecidos (typosquatting)") {
             if (r.typosquatRegistered.isEmpty()) {

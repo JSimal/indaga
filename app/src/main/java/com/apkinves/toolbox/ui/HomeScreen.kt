@@ -43,6 +43,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -192,19 +196,7 @@ fun HomeScreenContent(tools: List<ToolEntry>, onToolClick: (String) -> Unit) {
                 items(favoritas) { t -> FilaHerramienta(t, true, onToolClick) { favoritesRepo.toggle(t.route) } }
             }
 
-            item {
-                Text(
-                    "Todas las herramientas",
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 4.dp),
-                )
-                Text(
-                    "${tools.size} herramientas. Toca la estrella para tener una a mano arriba.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
-                )
-            }
+            item { Spacer(Modifier.height(16.dp)) }
 
             CATEGORIAS.forEach { (categoria, subtitulo) ->
                 val enCategoria = tools.filter { it.category == categoria }
@@ -217,7 +209,7 @@ fun HomeScreenContent(tools: List<ToolEntry>, onToolClick: (String) -> Unit) {
                 }
                 if (abierta) {
                     items(enCategoria, key = { "t-${it.route}" }) { t ->
-                        FilaHerramienta(t, t.route in favorites, onToolClick) { favoritesRepo.toggle(t.route) }
+                        FilaHerramienta(t, t.route in favorites, onToolClick, dentro = true, ultima = t == enCategoria.last()) { favoritesRepo.toggle(t.route) }
                     }
                 }
             }
@@ -400,42 +392,68 @@ private fun RotuloSeccion(texto: String) {
     )
 }
 
+/**
+ * Cabecera de categoría: banda con fondo propio y barra de color a la izquierda
+ * (viva si está desplegada), título en negrita. Las herramientas de dentro van
+ * sangradas y colgadas de una línea vertical, para que al desplegar varias no
+ * se confunda qué es categoría y qué es herramienta.
+ */
 @Composable
 private fun CabeceraCategoria(titulo: String, subtitulo: String, total: Int, abierta: Boolean, onClick: () -> Unit) {
-    Column {
-        HorizontalDivider(color = Radar.linea, modifier = Modifier.padding(horizontal = 16.dp))
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth()
-                .clickable(onClickLabel = if (abierta) "plegar" else "desplegar", role = Role.Button, onClick = onClick)
-                .semantics { heading(); stateDescription = if (abierta) "Desplegada" else "Plegada" }
-                .padding(horizontal = 20.dp, vertical = 14.dp),
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(titulo, style = MaterialTheme.typography.titleMedium)
-                Text("$subtitulo  ($total)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Icon(
-                painterResource(R.drawable.ic_chevron),
-                contentDescription = null, // el estado ya lo anuncia la fila
-                tint = if (abierta) Radar.senal else MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.rotate(if (abierta) 180f else 0f),
-            )
-        }
-    }
-}
-
-@Composable
-private fun FilaHerramienta(tool: ToolEntry, favorita: Boolean, onToolClick: (String) -> Unit, onFavorita: () -> Unit) {
+    val barra = if (abierta) Radar.senal else MaterialTheme.colorScheme.outlineVariant
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClickLabel = "abrir", role = Role.Button) { onToolClick(tool.route) }
-            .padding(start = 20.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+            .padding(start = 12.dp, end = 12.dp, top = 6.dp)
+            .clip(MaterialTheme.shapes.medium)
+            .background(if (abierta) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainer)
+            .clickable(onClickLabel = if (abierta) "plegar" else "desplegar", role = Role.Button, onClick = onClick)
+            .semantics { heading(); stateDescription = if (abierta) "Desplegada" else "Plegada" }
+            .drawBehind { drawRect(barra, size = androidx.compose.ui.geometry.Size(4.dp.toPx(), size.height)) }
+            .padding(start = 18.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
     ) {
         Column(Modifier.weight(1f)) {
-            Text(tool.title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+            Text(titulo, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text("$subtitulo  ($total)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Icon(
+            painterResource(R.drawable.ic_chevron),
+            contentDescription = null, // el estado ya lo anuncia la fila
+            tint = if (abierta) Radar.senal else MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.rotate(if (abierta) 180f else 0f),
+        )
+    }
+}
+
+@Composable
+private fun FilaHerramienta(
+    tool: ToolEntry,
+    favorita: Boolean,
+    onToolClick: (String) -> Unit,
+    dentro: Boolean = false,
+    ultima: Boolean = false,
+    onFavorita: () -> Unit,
+) {
+    val guia = Radar.linea
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(
+                if (dentro) Modifier.drawBehind {
+                    // Línea que cuelga de la barra de la cabecera; en la última fila acaba a media altura.
+                    val x = 13.dp.toPx() + 1.dp.toPx()
+                    val fin = if (ultima) size.height / 2 else size.height
+                    drawLine(guia, androidx.compose.ui.geometry.Offset(x, 0f), androidx.compose.ui.geometry.Offset(x, fin), strokeWidth = 2.dp.toPx())
+                    drawLine(guia, androidx.compose.ui.geometry.Offset(x, size.height / 2), androidx.compose.ui.geometry.Offset(x + 10.dp.toPx(), size.height / 2), strokeWidth = 2.dp.toPx())
+                } else Modifier,
+            )
+            .clickable(onClickLabel = "abrir", role = Role.Button) { onToolClick(tool.route) }
+            .padding(start = if (dentro) 34.dp else 20.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(tool.title, style = MaterialTheme.typography.bodyLarge)
             Text(tool.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         IconButton(onClick = onFavorita) {

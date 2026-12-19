@@ -189,7 +189,7 @@ val TOOLS = listOf(
 
     ToolEntry(Routes.PHONE_PREFIX, "Prefijo telefónico", "País por prefijo internacional", CAT_IDENTIDAD),
     ToolEntry(Routes.USERNAME_CHECK, "Buscador de username", "¿Existe ese usuario en otras plataformas?", CAT_IDENTIDAD),
-    ToolEntry(Routes.REVERSE_IMG, "Búsqueda inversa de imágenes", "Abre Lens/Yandex/TinEye", CAT_IDENTIDAD),
+    ToolEntry(Routes.REVERSE_IMG, "Búsqueda inversa de imágenes", "Con una foto del móvil o una URL: Yandex, Google Lens, TinEye", CAT_IDENTIDAD),
 
     ToolEntry(Routes.VALIDATORS, "Validadores", "Tarjeta (Luhn+BIN), IBAN (+lista de países), NIF/NIE/CIF", CAT_FINANZAS),
     ToolEntry(Routes.ATM_FINDER, "Cajeros cercanos", "Mapa explorable + proximidad (OpenStreetMap)", CAT_FINANZAS),
