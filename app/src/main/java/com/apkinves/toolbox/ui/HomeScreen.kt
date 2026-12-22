@@ -90,12 +90,20 @@ import java.io.File
  * categorías, en filas sobrias en vez de tarjetas de colores.
  */
 @Composable
-fun HomeScreenContent(tools: List<ToolEntry>, onToolClick: (String) -> Unit) {
+fun HomeScreenContent(
+    tools: List<ToolEntry>,
+    entradasCaso: List<com.apkinves.toolbox.data.CaseEntry>? = null,
+    onToolClick: (String) -> Unit,
+) {
     val context = LocalContext.current
     val favoritesRepo = remember { FavoritesRepository(context) }
     val favorites by favoritesRepo.favorites.collectAsState()
     val recentToolsRepo = remember { RecentToolsRepository(context) }
     val recentRoutes by recentToolsRepo.recent.collectAsState()
+    // En las capturas se pasan entradas falsas; en la app, las del caso cifrado.
+    val casoRepo = remember { if (entradasCaso == null) com.apkinves.toolbox.data.CaseRepository(context) else null }
+    val entradasReales = casoRepo?.entries?.collectAsState()?.value
+    val caso = entradasCaso ?: entradasReales.orEmpty()
 
     var updateResult by remember { mutableStateOf<UpdateResult?>(null) }
     val updateScope = rememberCoroutineScope()
@@ -150,7 +158,11 @@ fun HomeScreenContent(tools: List<ToolEntry>, onToolClick: (String) -> Unit) {
         }
 
         if (detecciones.isNotEmpty()) {
-            items(detecciones) { d -> TarjetaDeteccion(d, onAccion = ::abrir) }
+            items(detecciones) { d ->
+                // Primera acción: la ficha, que consulta todo lo que tiene sentido y lo guarda en el caso.
+                val ficha = IdentifierDetector.Accion("Abrir ficha: consultar y guardar en el caso", com.apkinves.toolbox.features.ficha.rutaFicha(d.valor))
+                TarjetaDeteccion(d.copy(acciones = listOf(ficha) + d.acciones), onAccion = ::abrir)
+            }
         }
 
         if (query.isNotBlank()) {
@@ -177,6 +189,20 @@ fun HomeScreenContent(tools: List<ToolEntry>, onToolClick: (String) -> Unit) {
         }
 
         if (query.isBlank()) {
+            if (caso.isNotEmpty()) {
+                item {
+                    CasoActivo(
+                        caso,
+                        onAbrirCaso = { onToolClick(Routes.HISTORY) },
+                        onAbrirEntrada = { e ->
+                            onToolClick(
+                                if (IdentifierDetector.detectar(e.target).isNotEmpty()) com.apkinves.toolbox.features.ficha.rutaFicha(e.target)
+                                else Routes.HISTORY,
+                            )
+                        },
+                    )
+                }
+            }
             if (recientes.isNotEmpty()) {
                 item {
                     RotuloSeccion("Seguir donde lo dejaste")

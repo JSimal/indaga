@@ -28,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -99,7 +100,9 @@ fun SplashScreen() {
                     androidx.compose.foundation.Image(
                         painter = painterResource(R.drawable.ic_launcher_foreground),
                         contentDescription = null,
-                        modifier = Modifier.fillMaxSize(),
+                        // El logo del icono va al 74 % (zona segura de las máscaras del launcher):
+                        // aquí se amplía para que conserve su tamaño en el arranque.
+                        modifier = Modifier.fillMaxSize().scale(1f / 0.74f),
                     )
                 }
             }

@@ -46,6 +46,8 @@ object ServiceHealthClient {
         Probe("crt.sh (subdominios)", "https://crt.sh/?q=%25.example.com&output=json"),
         Probe("CertSpotter (subdominios)", "https://api.certspotter.com/v1/issuances?domain=example.com"),
         Probe("ip-api.com (geolocalización IP)", "http://ip-api.com/json/1.1.1.1"),
+        Probe("ipwho.is (respaldo de geolocalización IP)", "https://ipwho.is/1.1.1.1"),
+        Probe("Have I Been Pwned (filtraciones por dominio)", "https://haveibeenpwned.com/api/v3/breaches?domain=example.com"),
         Probe("OpenPhish (feed)", "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt"),
         Probe("Shodan InternetDB", "https://internetdb.shodan.io/1.1.1.1"),
         Probe("GitHub API (actualizaciones)", "https://api.github.com/repos/JSimal/indaga/releases/latest"),

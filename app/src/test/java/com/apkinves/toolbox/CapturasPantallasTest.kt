@@ -90,6 +90,21 @@ class CapturasPantallasTest {
     @Test fun verificarEmail() = capturar("p_verificar_email") { com.apkinves.toolbox.features.emailverify.EmailVerifyScreen() }
     @Test fun expansorOpsec() = capturar("p_expansor_opsec") { com.apkinves.toolbox.features.urlexpander.UrlExpanderScreen() }
     @Test fun vigilanciaOpsec() = capturar("p_vigilancia_opsec") { com.apkinves.toolbox.features.watchlist.WatchlistScreen() }
+    @Test fun ficha() = capturar("p_ficha") {
+        val d = com.apkinves.toolbox.core.util.IdentifierDetector.detectar("203.0.113.7")
+        com.apkinves.toolbox.features.ficha.FichaContenido(
+            detecciones = d,
+            bloques = listOf(listOf(
+                com.apkinves.toolbox.core.ficha.Bloque("Qué es", emptyList()),
+                com.apkinves.toolbox.core.ficha.Bloque("Proveedor y ubicación aproximada", listOf("Proveedor" to "Hosting Ejemplo B.V.", "Sistema autónomo" to "AS64500 Ejemplo", "Ubicación (aprox.)" to "Ámsterdam, Holanda Septentrional, Países Bajos", "Tipo" to "Servidor / centro de datos")),
+                com.apkinves.toolbox.core.ficha.Bloque("Lo que ya se sabe de esa IP (Shodan)", listOf("Puertos vistos" to "80, 443", "Nombre" to "tienda-ejemplo.com"), pivotes = listOf("tienda-ejemplo.com")),
+                com.apkinves.toolbox.core.ficha.Bloque("Registro del dominio", emptyList(), error = "Sin conexión con el servidor (tiempo agotado)"),
+            )),
+            guardado = true,
+            onPivote = {},
+            onAccion = {},
+        )
+    }
     @Test fun busquedaInversa() = capturar("p_busqueda_inversa") { com.apkinves.toolbox.features.reverseimg.ReverseImageScreen() }
     @Test fun hora() { capturar("p_hora", oscuro = false) { TimeScreen() } }
     @Test fun wallet() { NavPrefill.dejar("wallet", "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE"); capturar("p_wallet") { WalletScreen() } }

@@ -223,10 +223,10 @@ object IdentifierDetector {
         if (pais != null) datos += "País (por el prefijo)" to "${pais.country} (+${pais.prefix.trimStart('+')})"
         val nacional = if (normalizado.startsWith("+34")) normalizado.removePrefix("+34") else null
         if (nacional != null && nacional.length == 9) {
-            datos += "Tipo" to when (nacional.first()) {
-                '6', '7' -> "Móvil"
-                '8', '9' -> "Fijo o número especial"
-                else -> "Desconocido"
+            TelefonoEs.analizar(normalizado)?.let { a ->
+                datos += "Tipo de línea" to a.tipo
+                datos += "Qué significa" to a.detalle
+                a.aviso?.let { datos += "Aviso" to it }
             }
             datos += "Operadora" to "El prefijo no la dice (portabilidad): hay que requerirla"
         }

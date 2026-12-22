@@ -27,15 +27,23 @@ import java.io.File
 class CapturasCategoriasTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
-    private fun capturar(oscuro: Boolean, nombre: String) {
+    private val casoDeEjemplo = listOf(
+        com.apkinves.toolbox.data.CaseEntry("1", "Ficha del dato", "ejemplo-tienda.es", "", "", 1_766_400_000_000),
+        com.apkinves.toolbox.data.CaseEntry("2", "Consulta de wallet", "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE", "", "", 1_766_396_400_000),
+        com.apkinves.toolbox.data.CaseEntry("3", "Verificador de email", "contacto@ejemplo-tienda.es", "", "", 1_766_392_800_000),
+    )
+
+    private fun capturar(oscuro: Boolean, nombre: String, conCaso: Boolean = false) {
         compose.setContent {
             ToolboxThemeFijo(oscuro) {
-                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { HomeScreenContent(TOOLS) {} }
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    HomeScreenContent(TOOLS, entradasCaso = if (conCaso) casoDeEjemplo else emptyList()) {}
+                }
             }
         }
         compose.mainClock.advanceTimeBy(1500)
-        compose.onNodeWithText("Identidad / OSINT personal").performClick()
-        compose.onNodeWithText("General").performClick()
+        compose.onNodeWithText("Atender una denuncia").performClick()
+        compose.onNodeWithText("Dinero").performClick()
         compose.mainClock.advanceTimeBy(800)
         compose.waitForIdle()
         val vista = compose.activity.window.decorView
@@ -47,4 +55,5 @@ class CapturasCategoriasTest {
 
     @Test fun categoriasOscuro() = capturar(true, "categorias_oscuro")
     @Test fun categoriasClaro() = capturar(false, "categorias_claro")
+    @Test fun portadaConCaso() = capturar(true, "portada_caso_activo", conCaso = true)
 }

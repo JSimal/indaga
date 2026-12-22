@@ -44,6 +44,6 @@ class CapturasLetraGrandeTest {
         File("build/capturas/$nombre.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    @Test fun portada() = capturar("grande_portada", "ES91 2100 0418 4502 0005 1332") { HomeScreenContent(TOOLS) {} }
+    @Test fun portada() = capturar("grande_portada", "ES91 2100 0418 4502 0005 1332") { HomeScreenContent(TOOLS, entradasCaso = emptyList()) {} }
     @Test fun validadores() = capturar("grande_validadores") { ValidatorsScreen() }
 }

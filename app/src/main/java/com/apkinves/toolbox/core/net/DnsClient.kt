@@ -83,7 +83,7 @@ object DnsClient {
         return out.toByteArray()
     }
 
-    private fun parseResponse(buffer: ByteArray, length: Int): List<DnsRecord> {
+    internal fun parseResponse(buffer: ByteArray, length: Int): List<DnsRecord> {
         var pos = 0
         fun u8(): Int = buffer[pos++].toInt() and 0xFF
         fun u16(): Int { val v = ((buffer[pos].toInt() and 0xFF) shl 8) or (buffer[pos + 1].toInt() and 0xFF); pos += 2; return v }
@@ -94,20 +94,29 @@ object DnsClient {
             return v
         }
 
+        // Nombre DNS con compresión (RFC 1035 §4.1.4): un byte 11xxxxxx es un puntero a
+        // otro punto del mensaje donde sigue el nombre. Se siguen los punteros (máx. 20
+        // saltos, por si la respuesta viene mal formada) y la lectura continúa tras el primero.
         fun readName(): String {
             val labels = ArrayList<String>()
-            while (true) {
-                val len = u8()
-                if (len == 0) break
+            var p = pos
+            var saltos = 0
+            var finTrasPuntero = -1
+            while (p < length) {
+                val len = buffer[p].toInt() and 0xFF
+                if (len == 0) { p++; break }
                 if ((len and 0xC0) == 0xC0) {
-                    // pointer: siguiente byte completa el offset, no lo seguimos (no necesario para nuestros tipos)
-                    pos++
-                    break
+                    if (finTrasPuntero < 0) finTrasPuntero = p + 2
+                    if (++saltos > 20 || p + 1 >= length) break
+                    p = ((len and 0x3F) shl 8) or (buffer[p + 1].toInt() and 0xFF)
+                    continue
                 }
                 val sb = StringBuilder()
-                repeat(len) { sb.append(buffer[pos++].toInt().toChar()) }
+                for (k in 1..len) if (p + k < length) sb.append(buffer[p + k].toInt().toChar())
                 labels.add(sb.toString())
+                p += len + 1
             }
+            pos = if (finTrasPuntero >= 0) finTrasPuntero else p
             return labels.joinToString(".")
         }
 

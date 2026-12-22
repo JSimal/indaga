@@ -48,7 +48,7 @@ class CapturasTest {
         compose.setContent {
             ToolboxThemeFijo(oscuro) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    HomeScreenContent(TOOLS) {}
+                    HomeScreenContent(TOOLS, entradasCaso = emptyList()) {}
                 }
             }
         }
@@ -61,6 +61,7 @@ class CapturasTest {
     @Test fun portadaClara() = portada(false, null, "portada_clara")
     @Test fun ibanOscuro() = portada(true, "ES91 2100 0418 4502 0005 1332", "iban_oscuro")
     @Test fun telefonoClaro() = portada(false, "612 345 678", "telefono_claro")
+    @Test fun telefonoTarificacion() = portada(true, "806 123 456", "telefono_806")
     @Test fun walletOscura() = portada(true, "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE", "wallet_oscura")
     @Test fun sinCoincidencia() = portada(true, "zzzz", "sin_coincidencia")
 

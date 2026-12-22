@@ -36,6 +36,15 @@ repositorio y se actualiza sola desde la propia app.
   «¿Qué tienes?». También desde «Compartir → INDAGA» con una sola imagen.
 - **Generador de nombres para operaciones**: palabra por temática traducida
   a un idioma poco habitual (MyMemory, sin clave), solo en letras latinas.
+- **Ficha del dato**: desde «¿Qué tienes?» (o tocando una consulta del
+  «Caso activo»), consulta de golpe lo que tiene sentido para ese dato
+  (registro y alojamiento de un dominio, proveedor de una IP y lo que sabe
+  Shodan, servidores de correo, filtraciones, saldo de una wallet), lo guarda
+  en el caso y ofrece «Ficha de…» para seguir con los datos nuevos. Solo
+  fuentes de terceros: el objetivo no recibe ninguna visita.
+- **Teléfonos españoles**: tipo de línea por el plan de numeración, sin
+  conexión (móvil, fijo, número personal 70x, gratuitos, 901/902,
+  tarificación adicional 803/806/807/905 con aviso, corporativos y M2M).
 - **Búsqueda inversa de imágenes** con una foto del móvil o una URL: se
   envía una copia sin EXIF (ni GPS, ni modelo, ni fecha) a Yandex o al menú
   Compartir (Google Lens).

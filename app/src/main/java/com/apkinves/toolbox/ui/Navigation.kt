@@ -140,67 +140,64 @@ object Routes {
 
 data class ToolEntry(val route: String, val title: String, val description: String, val category: String)
 
-private const val CAT_GENERAL = "General"
-private const val CAT_RED = "Red"
-private const val CAT_WEB = "Web y dominios"
-private const val CAT_IDENTIDAD = "Identidad / OSINT personal"
-private const val CAT_FINANZAS = "Finanzas"
-private const val CAT_SEGURIDAD = "Seguridad"
-private const val CAT_ARCHIVOS = "Archivos"
-private const val CAT_HARDWARE = "Hardware local (permisos especiales)"
-private const val CAT_UTILIDADES = "Utilidades técnicas"
+private const val CAT_DENUNCIA = "Atender una denuncia"
+private const val CAT_DINERO = "Dinero"
+private const val CAT_PERSONAS = "Personas y cuentas"
+private const val CAT_WEB = "Web, dominios e IP"
+private const val CAT_ARCHIVOS = "Archivos e imágenes"
+private const val CAT_CASO = "El caso"
+private const val CAT_UTILIDADES = "Utilidades"
+private const val CAT_LABORATORIO = "Laboratorio (sensores del móvil)"
 
 /**
- * Orden y subtítulo de cada categoría en «Todas las herramientas». Sin color
- * ni emoji por categoría (tema Radar): se distinguen por el nombre y el
- * subtítulo, y el color queda para los estados.
+ * Grupos de la portada, por TAREA (lo que el investigador tiene entre manos),
+ * no por tipo técnico. El orden es el de la portada.
  */
 val CATEGORIAS = listOf(
-    CAT_GENERAL to "Consultas, casos y vigilancia",
-    CAT_IDENTIDAD to "Personas, teléfonos y usuarios",
-    CAT_FINANZAS to "Tarjetas, IBAN, cajeros y cripto",
-    CAT_WEB to "Correo, enlaces y feeds",
-    CAT_RED to "Conectividad, IPs y rangos",
-    CAT_ARCHIVOS to "Metadatos y manipulación",
-    CAT_SEGURIDAD to "Hashes, códigos y contraseñas",
-    CAT_HARDWARE to "Radios del propio móvil",
-    CAT_UTILIDADES to "Conversores y diccionarios",
+    CAT_DENUNCIA to "Primeros pasos, evidencias y a quién requerir",
+    CAT_DINERO to "IBAN, tarjetas, wallets y cajeros",
+    CAT_PERSONAS to "Teléfonos, correos, usuarios e imágenes",
+    CAT_WEB to "Quién está detrás de una web o una IP",
+    CAT_ARCHIVOS to "Metadatos, manipulación y huellas",
+    CAT_CASO to "Lo consultado, correlaciones y nombre de la operación",
+    CAT_UTILIDADES to "Conversores, códigos y referencias",
+    CAT_LABORATORIO to "WiFi, Bluetooth, NFC, red local y APK",
 )
 
 val TOOLS = listOf(
-    ToolEntry(Routes.UNIFIED, "Info Dominios Web", "WHOIS, DNS, hosting, puertos, SSL, subdominios, tecnologías, email, listas negras, dominios parecidos, fraude/scam, dorks y más", CAT_GENERAL),
-    ToolEntry(Routes.CHULETAS, "Chuletas por delito", "Qué preguntar, qué hacer ya, qué conservar y a quién pedir, paso a paso", CAT_GENERAL),
-    ToolEntry(Routes.DIRECTORY, "¿A quién requerir?", "Canal, plazos de conservación y requisitos de plataformas, exchanges, operadoras y bancos + petición de conservación lista para enviar", CAT_GENERAL),
-    ToolEntry(Routes.EVIDENCE, "Captura de evidencias", "Fotos, capturas y archivos con su huella SHA-256 y hora, acta en PDF y paquete ZIP para adjuntar a las diligencias", CAT_GENERAL),
-    ToolEntry(Routes.OCR, "Datos de una captura", "Lee una captura o foto en el propio móvil y saca IBAN, wallets, teléfonos, correos y enlaces", CAT_GENERAL),
-    ToolEntry(Routes.TIME, "Hora y zona horaria", "Unix, UTC, Península y Canarias con el cambio de hora bien aplicado, y tiempo entre dos horas", CAT_GENERAL),
-    ToolEntry(Routes.NAME_GENERATOR, "Generador de nombres para operaciones", "Palabra por temática traducida a un idioma poco habitual, + traductor libre", CAT_GENERAL),
-    ToolEntry(Routes.HISTORY, "Historial / Caso", "Consultas guardadas, exportación PDF/JSON/CSV con hash de custodia", CAT_GENERAL),
-    ToolEntry(Routes.CASE_GRAPH, "Correlación de casos", "IPs y dominios que se repiten entre distintas consultas guardadas", CAT_GENERAL),
-    ToolEntry(Routes.WATCHLIST, "Vigilancia", "Avisos si cambia una web o aparecen subdominios nuevos", CAT_GENERAL),
-    ToolEntry(Routes.BATCH_QUERY, "Consulta por lotes", "Varios dominios/IPs a la vez, informe combinado", CAT_GENERAL),
+    ToolEntry(Routes.UNIFIED, "Info Dominios Web", "WHOIS, DNS, hosting, puertos, SSL, subdominios, tecnologías, email, listas negras, dominios parecidos, fraude/scam, dorks y más", CAT_WEB),
+    ToolEntry(Routes.CHULETAS, "Chuletas por delito", "Qué preguntar, qué hacer ya, qué conservar y a quién pedir, paso a paso", CAT_DENUNCIA),
+    ToolEntry(Routes.DIRECTORY, "¿A quién requerir?", "Canal, plazos de conservación y requisitos de plataformas, exchanges, operadoras y bancos + petición de conservación lista para enviar", CAT_DENUNCIA),
+    ToolEntry(Routes.EVIDENCE, "Captura de evidencias", "Fotos, capturas y archivos con su huella SHA-256 y hora, acta en PDF y paquete ZIP para adjuntar a las diligencias", CAT_DENUNCIA),
+    ToolEntry(Routes.OCR, "Datos de una captura", "Lee una captura o foto en el propio móvil y saca IBAN, wallets, teléfonos, correos y enlaces", CAT_DENUNCIA),
+    ToolEntry(Routes.TIME, "Hora y zona horaria", "Unix, UTC, Península y Canarias con el cambio de hora bien aplicado, y tiempo entre dos horas", CAT_DENUNCIA),
+    ToolEntry(Routes.NAME_GENERATOR, "Generador de nombres para operaciones", "Palabra por temática traducida a un idioma poco habitual, + traductor libre", CAT_CASO),
+    ToolEntry(Routes.HISTORY, "Historial / Caso", "Consultas guardadas, exportación PDF/JSON/CSV con hash de custodia", CAT_CASO),
+    ToolEntry(Routes.CASE_GRAPH, "Correlación de casos", "IPs y dominios que se repiten entre distintas consultas guardadas", CAT_CASO),
+    ToolEntry(Routes.WATCHLIST, "Vigilancia", "Avisos si cambia una web o aparecen subdominios nuevos", CAT_WEB),
+    ToolEntry(Routes.BATCH_QUERY, "Consulta por lotes", "Varios dominios/IPs a la vez, informe combinado", CAT_WEB),
 
-    ToolEntry(Routes.EMAIL_VERIFY, "Verificador de email", "Sintaxis, MX, permutador de direcciones y analizador de cabeceras", CAT_WEB),
+    ToolEntry(Routes.EMAIL_VERIFY, "Verificador de email", "Sintaxis, MX, permutador de direcciones y analizador de cabeceras", CAT_PERSONAS),
     ToolEntry(Routes.URL_EXPANDER, "Expansor de enlaces", "Sigue redirecciones de bit.ly/tinyurl/etc. sin abrirlos", CAT_WEB),
 
-    ToolEntry(Routes.CIDR, "Calculadora CIDR", "Rango, máscara, hosts usables", CAT_RED),
-    ToolEntry(Routes.NET_TOOLS, "Ping y puertos", "¿Responde el destino y con qué latencia? Ping y conexión TCP en crudo", CAT_RED),
-    ToolEntry(Routes.PRIVACY_CHECK, "Qué expone tu conexión", "IP pública, ISP, DNS en uso", CAT_RED),
+    ToolEntry(Routes.CIDR, "Calculadora CIDR", "Rango, máscara, hosts usables", CAT_WEB),
+    ToolEntry(Routes.NET_TOOLS, "Ping y puertos", "¿Responde el destino y con qué latencia? Ping y conexión TCP en crudo", CAT_WEB),
+    ToolEntry(Routes.PRIVACY_CHECK, "Qué expone tu conexión", "IP pública, ISP, DNS en uso", CAT_UTILIDADES),
 
-    ToolEntry(Routes.PHONE_PREFIX, "Prefijo telefónico", "País por prefijo internacional", CAT_IDENTIDAD),
-    ToolEntry(Routes.USERNAME_CHECK, "Buscador de username", "¿Existe ese usuario en otras plataformas?", CAT_IDENTIDAD),
-    ToolEntry(Routes.REVERSE_IMG, "Búsqueda inversa de imágenes", "Con una foto del móvil o una URL: Yandex, Google Lens, TinEye", CAT_IDENTIDAD),
+    ToolEntry(Routes.PHONE_PREFIX, "Prefijo telefónico", "País por prefijo internacional", CAT_PERSONAS),
+    ToolEntry(Routes.USERNAME_CHECK, "Buscador de username", "¿Existe ese usuario en otras plataformas?", CAT_PERSONAS),
+    ToolEntry(Routes.REVERSE_IMG, "Búsqueda inversa de imágenes", "Con una foto del móvil o una URL: Yandex, Google Lens, TinEye", CAT_PERSONAS),
 
-    ToolEntry(Routes.VALIDATORS, "Validadores", "Tarjeta (Luhn+BIN), IBAN (+lista de países), NIF/NIE/CIF", CAT_FINANZAS),
-    ToolEntry(Routes.ATM_FINDER, "Cajeros cercanos", "Mapa explorable + proximidad (OpenStreetMap)", CAT_FINANZAS),
-    ToolEntry(Routes.WALLET, "Consulta de wallet", "Saldo, movimientos y fechas de una dirección BTC, Ethereum, TRON o TON (con USDT)", CAT_FINANZAS),
-    ToolEntry(Routes.CURRENCY, "Divisas y cripto", "Euros a USD, USDT, USDC, BTC y ETH en una fecha concreta, para cuantificar el perjuicio", CAT_FINANZAS),
+    ToolEntry(Routes.VALIDATORS, "Validadores", "Tarjeta (Luhn+BIN), IBAN (+lista de países), NIF/NIE/CIF", CAT_DINERO),
+    ToolEntry(Routes.ATM_FINDER, "Cajeros cercanos", "Mapa explorable + proximidad (OpenStreetMap)", CAT_DINERO),
+    ToolEntry(Routes.WALLET, "Consulta de wallet", "Saldo, movimientos y fechas de una dirección BTC, Ethereum, TRON o TON (con USDT)", CAT_DINERO),
+    ToolEntry(Routes.CURRENCY, "Divisas y cripto", "Euros a USD, USDT, USDC, BTC y ETH en una fecha concreta, para cuantificar el perjuicio", CAT_DENUNCIA),
 
-    ToolEntry(Routes.HASH, "Hashes", "MD5, SHA-1, SHA-256 y SHA-512 de un texto, o comparar dos archivos byte a byte", CAT_SEGURIDAD),
-    ToolEntry(Routes.ENCODER, "Encoder/Decoder", "Base64, Hex, URL, JWT", CAT_SEGURIDAD),
-    ToolEntry(Routes.PASSWORD, "Contraseñas", "Generador + medidor de fortaleza + filtraciones (HIBP)", CAT_SEGURIDAD),
-    ToolEntry(Routes.QR_SCAN, "Escáner QR", "Lee códigos QR/barras y analiza el contenido", CAT_SEGURIDAD),
-    ToolEntry(Routes.CVE, "Vulnerabilidades (CVE)", "Busca por tecnología/versión en la NVD del NIST", CAT_SEGURIDAD),
+    ToolEntry(Routes.HASH, "Hashes", "MD5, SHA-1, SHA-256 y SHA-512 de un texto, o comparar dos archivos byte a byte", CAT_ARCHIVOS),
+    ToolEntry(Routes.ENCODER, "Encoder/Decoder", "Base64, Hex, URL, JWT", CAT_UTILIDADES),
+    ToolEntry(Routes.PASSWORD, "Contraseñas", "Generador + medidor de fortaleza + filtraciones (HIBP)", CAT_UTILIDADES),
+    ToolEntry(Routes.QR_SCAN, "Escáner QR", "Lee códigos QR/barras y analiza el contenido", CAT_UTILIDADES),
+    ToolEntry(Routes.CVE, "Vulnerabilidades (CVE)", "Busca por tecnología/versión en la NVD del NIST", CAT_WEB),
 
     ToolEntry(Routes.FILE_TYPE, "Tipo de archivo real", "Detecta por cabecera binaria", CAT_ARCHIVOS),
     ToolEntry(Routes.EXIF, "Metadatos EXIF", "Cámara, fecha, ubicación GPS + dirección aproximada", CAT_ARCHIVOS),
@@ -208,11 +205,11 @@ val TOOLS = listOf(
     ToolEntry(Routes.MEDIA_META, "Metadatos audio/vídeo", "Título, artista, duración, resolución, GPS si lo incluye", CAT_ARCHIVOS),
     ToolEntry(Routes.IMAGE_FORENSICS, "Análisis de manipulación (ELA)", "Detecta zonas recomprimidas de forma distinta en un JPEG", CAT_ARCHIVOS),
 
-    ToolEntry(Routes.LOCAL_NET, "Red local", "Dispositivos activos en tu WiFi", CAT_HARDWARE),
-    ToolEntry(Routes.WIFI_SCAN, "WiFi cercanas", "Redes visibles + detector de evil twin (pide ubicación)", CAT_HARDWARE),
-    ToolEntry(Routes.BT_SCAN, "Bluetooth cercano", "Dispositivos BT alrededor (pide permiso)", CAT_HARDWARE),
-    ToolEntry(Routes.NFC, "Lector NFC", "Lee tags/tarjetas NFC", CAT_HARDWARE),
-    ToolEntry(Routes.APK_ANALYZER, "Analizador de APK", "Permisos y firma de un .apk elegido", CAT_HARDWARE),
+    ToolEntry(Routes.LOCAL_NET, "Red local", "Dispositivos activos en tu WiFi", CAT_LABORATORIO),
+    ToolEntry(Routes.WIFI_SCAN, "WiFi cercanas", "Redes visibles + detector de evil twin (pide ubicación)", CAT_LABORATORIO),
+    ToolEntry(Routes.BT_SCAN, "Bluetooth cercano", "Dispositivos BT alrededor (pide permiso)", CAT_LABORATORIO),
+    ToolEntry(Routes.NFC, "Lector NFC", "Lee tags/tarjetas NFC", CAT_LABORATORIO),
+    ToolEntry(Routes.APK_ANALYZER, "Analizador de APK", "Permisos y firma de un .apk elegido", CAT_LABORATORIO),
 
     ToolEntry(Routes.GEO_UTILS, "Utilidades geográficas", "Decimal↔DMS, país por TLD, orto/ocaso y fase lunar, Plus Codes", CAT_UTILIDADES),
     ToolEntry(Routes.HTTP_CODES, "Referencias", "Códigos HTTP, código Q, Morse, bandas de frecuencia y alcance WiFi", CAT_UTILIDADES),
@@ -281,12 +278,13 @@ private fun ToolboxNavigation() {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route ?: Routes.HOME
-    val currentTitle = TOOLS.firstOrNull { it.route == currentRoute }?.title ?: "Indaga"
+    val currentTitle = if (currentRoute.startsWith("ficha/")) "Ficha del dato"
+    else TOOLS.firstOrNull { it.route == currentRoute }?.title ?: "Indaga"
     val context = androidx.compose.ui.platform.LocalContext.current
     val recentToolsRepo = remember { com.apkinves.toolbox.data.RecentToolsRepository(context) }
 
     LaunchedEffect(currentRoute) {
-        if (currentRoute != Routes.HOME) recentToolsRepo.recordVisit(currentRoute)
+        if (currentRoute != Routes.HOME && !currentRoute.startsWith("ficha/")) recentToolsRepo.recordVisit(currentRoute)
     }
 
     // «Compartir → INDAGA»: archivos a Captura de evidencias, texto a «¿Qué tienes?».
@@ -341,6 +339,12 @@ private fun ToolboxNavigation() {
             modifier = Modifier.padding(padding),
         ) {
             composable(Routes.HOME) { HomeScreen(navController) }
+            composable("ficha/{valor}") { entrada ->
+                com.apkinves.toolbox.features.ficha.FichaDatoScreen(
+                    valor = entrada.arguments?.getString("valor").orEmpty(),
+                    onAbrirRuta = { navController.navigate(it) },
+                )
+            }
             composable(Routes.UNIFIED) { UnifiedQueryScreen(navController) }
             composable(Routes.DIRECTORY) { DirectoryScreen() }
             composable(Routes.WALLET) { com.apkinves.toolbox.features.wallet.WalletScreen() }
