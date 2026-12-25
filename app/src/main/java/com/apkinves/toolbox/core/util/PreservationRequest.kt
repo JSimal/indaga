@@ -52,7 +52,8 @@ object PreservationRequest {
                 appendLine()
                 appendLine(
                     "including subscriber and registration information, IP addresses and connection logs, " +
-                        "and stored content, for the maximum period your policy allows, pending formal legal " +
+                        "and stored content, even if the account is deleted or deactivated in the meantime, " +
+                        "for the maximum period your policy allows, pending formal legal " +
                         "process (judicial order, European Investigation Order or MLAT request, as applicable).",
                 )
                 appendLine()
@@ -87,7 +88,8 @@ object PreservationRequest {
                 appendLine()
                 appendLine(
                     "incluidos los datos de registro y de abonado, las direcciones IP y los registros de conexión, " +
-                        "y el contenido almacenado, durante el máximo plazo que permita su política, a la espera " +
+                        "y el contenido almacenado, incluso si la cuenta se elimina o desactiva entretanto, " +
+                        "durante el máximo plazo que permita su política, a la espera " +
                         "del requerimiento formal (mandamiento judicial, Orden Europea de Investigación o comisión " +
                         "rogatoria, según proceda).",
                 )

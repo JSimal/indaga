@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-14",
+  "actualizado": "2026-12-24",
   "aviso": "Pautas generales de apoyo: no sustituyen las instrucciones de tu unidad ni el criterio del instructor y del juzgado. La tipificación es orientativa. Este fichero es público: no añadas procedimientos internos ni datos de casos. Para proponer cambios, usa «Proponer ficha nueva o corrección» en «¿A quién requerir?».",
   "chuletas": [
     {
@@ -14,15 +14,19 @@
           "pasos": [
             {
               "texto": "Que la víctima no haga ningún pago más",
-              "detalle": "Es habitual que pidan «comisiones», «impuestos», «liquidez» o un «depósito de verificación» para poder retirar. Ningún pago desbloquea el dinero."
+              "detalle": "Es habitual que pidan «comisiones», «impuestos», «liquidez» o un «depósito de verificación» para poder retirar. Ningún pago desbloquea el dinero. Tampoco a quien después le ofrezca recuperarlo (falsos abogados, «agentes» o «Interpol»)."
+            },
+            {
+              "texto": "Que la víctima no borre nada, no bloquee todavía al autor ni le diga que ha denunciado",
+              "detalle": "Ni chats, ni correos, ni la app o el perfil que usó con ellos. Borrar o bloquear antes de conservar puede hacer perder mensajes, el identificador del perfil o el número. En WhatsApp y Telegram el autor puede borrar los mensajes para los dos: cuanto antes se exporte el chat, mejor. Si sabe que hay denuncia, borra cuentas y mueve el dinero."
             },
             {
               "texto": "Que llame ya a su banco: bloqueo de tarjetas y banca online y petición de retrocesión",
               "detalle": "Las primeras horas son las que cuentan. Que pida al banco que avise al banco de destino y que le den número de incidencia o reclamación."
             },
             {
-              "texto": "Si dio acceso remoto (AnyDesk, TeamViewer, RustDesk…): desinstalar y cambiar claves desde otro dispositivo",
-              "detalle": "Banca, correo y exchange. Que revise préstamos, tarjetas o cuentas abiertas a su nombre y active la verificación en dos pasos."
+              "texto": "Si dio acceso remoto (AnyDesk, TeamViewer, RustDesk…): cerrar el programa, desconectar el equipo de Internet y cambiar claves desde otro dispositivo",
+              "detalle": "No desinstalar el programa: se perderían sus registros, que guardan el ID y la IP del equipo del autor. Cambiar claves de banca, correo y exchange; que revise préstamos, tarjetas o cuentas abiertas a su nombre y active la verificación en dos pasos."
             },
             {
               "texto": "Localiza el exchange donde acaban los fondos y pide bloqueo cautelar y conservación",
@@ -68,7 +72,7 @@
             },
             {
               "texto": "Cada hecho con fecha, hora exacta y zona horaria",
-              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) la operadora no puede decir quién tenía una IP; si es de CGNAT, hace falta además el puerto. Si la hora viene de un justificante o un correo, cópiala tal cual.",
               "accion": {
                 "texto": "Abrir Hora y zona horaria",
                 "ruta": "time"
@@ -243,8 +247,12 @@
               "detalle": "El Bizum va a un teléfono asociado a una cuenta: el banco de destino tiene el IBAN y el titular."
             },
             {
-              "texto": "Que denuncie el anuncio y el perfil en la plataforma, después de capturarlos",
-              "detalle": "Si lo borran antes, se pierde el identificador."
+              "texto": "Que la víctima no borre nada, no bloquee todavía al autor ni le diga que ha denunciado",
+              "detalle": "Ni chats, ni correos, ni la app o el perfil que usó con ellos. Borrar o bloquear antes de conservar puede hacer perder mensajes, el identificador del perfil o el número. En WhatsApp y Telegram el autor puede borrar los mensajes para los dos: cuanto antes se exporte el chat, mejor. Si sabe que hay denuncia, borra cuentas y mueve el dinero."
+            },
+            {
+              "texto": "Que denuncie el anuncio y el perfil en la plataforma solo después de capturarlos con su URL",
+              "detalle": "Al denunciarlo la plataforma suele retirarlo y la víctima pierde el perfil, el chat y el identificador. Mejor cuando ya hayas pedido tú la conservación."
             },
             {
               "texto": "Pide la conservación de los perfiles, cuentas y números usados",
@@ -273,7 +281,7 @@
             },
             {
               "texto": "Cada hecho con fecha, hora exacta y zona horaria",
-              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) la operadora no puede decir quién tenía una IP; si es de CGNAT, hace falta además el puerto. Si la hora viene de un justificante o un correo, cópiala tal cual.",
               "accion": {
                 "texto": "Abrir Hora y zona horaria",
                 "ruta": "time"
@@ -445,11 +453,15 @@
             },
             {
               "texto": "Cambiar claves de banca y correo y revisar dispositivos vinculados",
-              "detalle": "Que el banco dé de baja dispositivos o apps de firma que no reconozca: los autores suelen dar de alta su propio móvil."
+              "detalle": "Los autores suelen dar de alta su propio móvil. Que el banco lo dé de baja, pero que antes conserve los datos de cada alta (fecha, modelo e IP): es lo que identifica al autor."
             },
             {
               "texto": "Revisar Apple Pay, Google Pay y tarjetas virtuales",
               "detalle": "Una tarjeta dada de alta en el móvil del autor se usa en tiendas aunque se cambie la clave de la banca."
+            },
+            {
+              "texto": "Que no borre el SMS, el correo ni el registro de llamadas",
+              "detalle": "Si le hicieron instalar una app, que no la desinstale ni restablezca el móvil: modo avión y no usarlo para la banca. La app lleva dentro los servidores del autor."
             },
             {
               "texto": "Si dio el código de un SMS para «cancelar una operación», era la autorización",
@@ -474,7 +486,7 @@
             },
             {
               "texto": "Cada hecho con fecha, hora exacta y zona horaria",
-              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) la operadora no puede decir quién tenía una IP; si es de CGNAT, hace falta además el puerto. Si la hora viene de un justificante o un correo, cópiala tal cual.",
               "accion": {
                 "texto": "Abrir Hora y zona horaria",
                 "ruta": "time"
@@ -577,6 +589,10 @@
               }
             },
             {
+              "texto": "Si hubo retiradas en cajero: imágenes de la cámara, cuanto antes",
+              "detalle": "Las grabaciones de videovigilancia se borran en un mes como máximo (art. 22 LOPDGDD) si nadie pide conservarlas. Indica cajero, fecha y hora exacta de cada retirada."
+            },
+            {
               "texto": "Comercio o pasarela de los cargos con tarjeta: dirección de entrega, IP y cuenta del comprador"
             },
             {
@@ -643,8 +659,8 @@
               "detalle": "Muchas víctimas siguen pagando hasta que hablan con él."
             },
             {
-              "texto": "Que la víctima no borre nada ni bloquee todavía al autor",
-              "detalle": "Borrar el chat o bloquear antes de conservar puede hacer perder mensajes, el identificador del perfil o el número."
+              "texto": "Que la víctima no borre nada, no bloquee todavía al autor ni le diga que ha denunciado",
+              "detalle": "Ni chats, ni correos, ni la app o el perfil que usó con ellos. Borrar o bloquear antes de conservar puede hacer perder mensajes, el identificador del perfil o el número. En WhatsApp y Telegram el autor puede borrar los mensajes para los dos: cuanto antes se exporte el chat, mejor. Si sabe que hay denuncia, borra cuentas y mueve el dinero."
             },
             {
               "texto": "Pide la conservación de los perfiles, cuentas y números usados",
@@ -669,7 +685,7 @@
             },
             {
               "texto": "Cada hecho con fecha, hora exacta y zona horaria",
-              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) la operadora no puede decir quién tenía una IP; si es de CGNAT, hace falta además el puerto. Si la hora viene de un justificante o un correo, cópiala tal cual.",
               "accion": {
                 "texto": "Abrir Hora y zona horaria",
                 "ruta": "time"
@@ -798,8 +814,8 @@
               "detalle": "Las primeras horas son las que cuentan. Que pida al banco que avise al banco de destino y que le den número de incidencia o reclamación."
             },
             {
-              "texto": "Que la víctima no borre nada ni bloquee todavía al autor",
-              "detalle": "Borrar el chat o bloquear antes de conservar puede hacer perder mensajes, el identificador del perfil o el número."
+              "texto": "Que la víctima no borre nada, no bloquee todavía al autor ni le diga que ha denunciado",
+              "detalle": "Ni chats, ni correos, ni la app o el perfil que usó con ellos. Borrar o bloquear antes de conservar puede hacer perder mensajes, el identificador del perfil o el número. En WhatsApp y Telegram el autor puede borrar los mensajes para los dos: cuanto antes se exporte el chat, mejor. Si sabe que hay denuncia, borra cuentas y mueve el dinero."
             },
             {
               "texto": "Pide la conservación de los perfiles, cuentas y números usados",
@@ -831,7 +847,7 @@
             },
             {
               "texto": "Cada hecho con fecha, hora exacta y zona horaria",
-              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) la operadora no puede decir quién tenía una IP; si es de CGNAT, hace falta además el puerto. Si la hora viene de un justificante o un correo, cópiala tal cual.",
               "accion": {
                 "texto": "Abrir Hora y zona horaria",
                 "ruta": "time"
@@ -988,12 +1004,12 @@
               "detalle": "Pagar casi nunca acaba la extorsión: suele traer más peticiones."
             },
             {
-              "texto": "Que la víctima no borre nada ni bloquee todavía al autor",
-              "detalle": "Borrar el chat o bloquear antes de conservar puede hacer perder mensajes, el identificador del perfil o el número."
+              "texto": "Que la víctima no borre nada, no bloquee todavía al autor ni le diga que ha denunciado",
+              "detalle": "Ni chats, ni correos, ni la app o el perfil que usó con ellos. Borrar o bloquear antes de conservar puede hacer perder mensajes, el identificador del perfil o el número. En WhatsApp y Telegram el autor puede borrar los mensajes para los dos: cuanto antes se exporte el chat, mejor. Si sabe que hay denuncia, borra cuentas y mueve el dinero."
             },
             {
-              "texto": "Que proteja sus cuentas: claves, verificación en dos pasos y sesiones abiertas",
-              "detalle": "Si el contenido salió de una cuenta suya, revisar sesiones y dispositivos vinculados."
+              "texto": "Que proteja sus cuentas: primero captura de las sesiones abiertas, luego claves y verificación en dos pasos",
+              "detalle": "La lista de sesiones y dispositivos vinculados trae fecha, lugar e IP: es el rastro del intruso y desaparece al cerrarlas."
             },
             {
               "texto": "Evitar la difusión: StopNCII.org (adultos) y Take It Down (menores)",
@@ -1029,7 +1045,7 @@
             },
             {
               "texto": "Cada hecho con fecha, hora exacta y zona horaria",
-              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) la operadora no puede decir quién tenía una IP; si es de CGNAT, hace falta además el puerto. Si la hora viene de un justificante o un correo, cópiala tal cual.",
               "accion": {
                 "texto": "Abrir Hora y zona horaria",
                 "ruta": "time"
@@ -1161,7 +1177,7 @@
           "pasos": [
             {
               "texto": "Que llame a su operadora desde otro teléfono: bloqueo del duplicado y nueva SIM",
-              "detalle": "Y que pida por escrito la fecha, la hora y el punto de venta o canal del duplicado."
+              "detalle": "Y que pida por escrito la fecha, la hora y el punto de venta o canal del duplicado. Que guarde la SIM antigua: no la tire."
             },
             {
               "texto": "Que llame ya a su banco: bloqueo de tarjetas y banca online y petición de retrocesión",
@@ -1169,11 +1185,11 @@
             },
             {
               "texto": "Cambiar claves de correo y banca y revisar el correo de recuperación",
-              "detalle": "Con el SMS se resetean cuentas: correo, redes, exchanges."
+              "detalle": "Con el SMS se resetean cuentas: correo, redes, exchanges. Antes de cambiar nada, capturas de los avisos de seguridad y de la actividad reciente: traen IP y dispositivo."
             },
             {
               "texto": "Pide a la operadora que conserve la documentación del duplicado",
-              "detalle": "Copia del DNI presentado, grabación si fue por teléfono, imágenes si fue en tienda.",
+              "detalle": "Copia del DNI presentado, grabación si fue por teléfono e imágenes si fue en tienda: las de videovigilancia se borran en un mes como máximo (art. 22 LOPDGDD).",
               "accion": {
                 "texto": "Ver ficha de operadora",
                 "ruta": "directory",
@@ -1305,12 +1321,12 @@
               "detalle": "Con transferencias internacionales el margen es de horas."
             },
             {
-              "texto": "Que no borre los correos y que avise al proveedor real",
-              "detalle": "El proveedor puede tener su correo comprometido o ser víctima también."
+              "texto": "Que no borre los correos y que avise al proveedor real por un teléfono que ya tuviera",
+              "detalle": "No respondiendo al correo ni al teléfono que venía en él: son del autor. El proveedor puede tener su correo comprometido o ser víctima también."
             },
             {
-              "texto": "Revisar el correo de la empresa: reglas de reenvío, accesos y contraseñas",
-              "detalle": "Es frecuente que el autor siga dentro del buzón, leyendo y ocultando respuestas con reglas."
+              "texto": "Exportar las reglas del buzón y los registros de acceso; después quitar las reglas y cambiar contraseñas",
+              "detalle": "Es frecuente que el autor siga dentro del buzón, leyendo y ocultando respuestas con reglas. Si se borran sin exportarlas, o se espera, se pierden: algunos registros de acceso solo se guardan días o semanas."
             }
           ]
         },
@@ -1330,7 +1346,7 @@
             },
             {
               "texto": "Cada hecho con fecha, hora exacta y zona horaria",
-              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) la operadora no puede decir quién tenía una IP; si es de CGNAT, hace falta además el puerto. Si la hora viene de un justificante o un correo, cópiala tal cual.",
               "accion": {
                 "texto": "Abrir Hora y zona horaria",
                 "ruta": "time"
@@ -1474,7 +1490,7 @@
           "pasos": [
             {
               "texto": "Desconectar el equipo de Internet y cerrar el programa de acceso remoto",
-              "detalle": "Sin formatear todavía: el equipo guarda los registros del programa y el historial del navegador."
+              "detalle": "Sin desinstalar el programa, formatear ni pasar programas de limpieza: el equipo guarda los registros del programa y el historial del navegador."
             },
             {
               "texto": "Que llame ya a su banco: bloqueo de tarjetas y banca online y petición de retrocesión",
@@ -1501,7 +1517,7 @@
             },
             {
               "texto": "Cada hecho con fecha, hora exacta y zona horaria",
-              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) la operadora no puede decir quién tenía una IP; si es de CGNAT, hace falta además el puerto. Si la hora viene de un justificante o un correo, cópiala tal cual.",
               "accion": {
                 "texto": "Abrir Hora y zona horaria",
                 "ruta": "time"
@@ -1516,7 +1532,7 @@
           "titulo": "Qué conservar",
           "pasos": [
             {
-              "texto": "Registros del programa remoto antes de desinstalarlo",
+              "texto": "Registros del programa remoto (no desinstalarlo: se pierden)",
               "detalle": "AnyDesk guarda ad.trace y connection_trace.txt con IDs; TeamViewer guarda Connections_incoming.txt."
             },
             {
@@ -1632,6 +1648,14 @@
           "titulo": "Qué hacer ya",
           "pasos": [
             {
+              "texto": "Que la víctima no borre nada, no bloquee todavía al autor ni le diga que ha denunciado",
+              "detalle": "Ni chats, ni correos, ni la app o el perfil que usó con ellos. Borrar o bloquear antes de conservar puede hacer perder mensajes, el identificador del perfil o el número. En WhatsApp y Telegram el autor puede borrar los mensajes para los dos: cuanto antes se exporte el chat, mejor. Si sabe que hay denuncia, borra cuentas y mueve el dinero."
+            },
+            {
+              "texto": "Que denuncie el anuncio en el portal solo después de capturarlo con su URL",
+              "detalle": "Al denunciarlo el portal suele retirarlo y se pierden el anuncio y el perfil. Mejor cuando ya hayas pedido tú la conservación."
+            },
+            {
               "texto": "Que llame ya a su banco: bloqueo de tarjetas y banca online y petición de retrocesión",
               "detalle": "Las primeras horas son las que cuentan. Que pida al banco que avise al banco de destino y que le den número de incidencia o reclamación."
             },
@@ -1663,7 +1687,7 @@
             },
             {
               "texto": "Cada hecho con fecha, hora exacta y zona horaria",
-              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) la operadora no puede decir quién tenía una IP; si es de CGNAT, hace falta además el puerto. Si la hora viene de un justificante o un correo, cópiala tal cual.",
               "accion": {
                 "texto": "Abrir Hora y zona horaria",
                 "ruta": "time"
@@ -1798,6 +1822,14 @@
               }
             },
             {
+              "texto": "Si hubo retiradas en cajero: pide ya las imágenes de la cámara",
+              "detalle": "Las grabaciones de videovigilancia se borran en un mes como máximo (art. 22 LOPDGDD) si nadie pide conservarlas. Indica cajero, fecha y hora exacta de cada retirada.",
+              "accion": {
+                "texto": "Abrir Cajeros cercanos",
+                "ruta": "atm_finder"
+              }
+            },
+            {
               "texto": "Si la mula es a su vez víctima de un falso empleo: conserva la oferta y las conversaciones"
             }
           ]
@@ -1823,7 +1855,7 @@
             },
             {
               "texto": "Cada hecho con fecha, hora exacta y zona horaria",
-              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) la operadora no puede decir quién tenía una IP; si es de CGNAT, hace falta además el puerto. Si la hora viene de un justificante o un correo, cópiala tal cual.",
               "accion": {
                 "texto": "Abrir Hora y zona horaria",
                 "ruta": "time"
@@ -1929,12 +1961,16 @@
               "detalle": "Pagar no garantiza recuperar los datos y financia nuevos ataques."
             },
             {
+              "texto": "Antes de reinstalar o restaurar copias: conservar la nota de rescate, archivos cifrados de muestra y los registros",
+              "detalle": "Sin la nota ni los archivos no se identifica la familia ni se puede probar un descifrador más adelante. Los registros dicen por dónde entraron."
+            },
+            {
               "texto": "Empresas: avisar a INCIBE-CERT. Particulares: línea 017 de INCIBE",
               "detalle": "Si hay datos personales afectados, la empresa debe notificarlo a la AEPD en 72 horas."
             },
             {
               "texto": "Buscar descifrador gratuito en nomoreransom.org",
-              "detalle": "Identificando la familia por la extensión de los archivos o la nota."
+              "detalle": "Identificando la familia por la extensión de los archivos o la nota. Probarlo sobre copias de los archivos, nunca sobre los originales."
             }
           ]
         },
@@ -1956,7 +1992,7 @@
             },
             {
               "texto": "Cada hecho con fecha, hora exacta y zona horaria",
-              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) una IP de CGNAT no identifica a nadie. Si la hora viene de un justificante o un correo, cópiala tal cual.",
+              "detalle": "Sin la zona (o con la hora del móvil de la víctima mal puesta) la operadora no puede decir quién tenía una IP; si es de CGNAT, hace falta además el puerto. Si la hora viene de un justificante o un correo, cópiala tal cual.",
               "accion": {
                 "texto": "Abrir Hora y zona horaria",
                 "ruta": "time"
